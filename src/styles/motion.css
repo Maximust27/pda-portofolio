@@ -1,0 +1,6 @@
+/* Shared motion policy. Page choreography is implemented in a later phase. */
+.pda-transition { transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out); }
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-normal: 0ms; --duration-slow: 0ms; --duration-reveal: 0ms; }
+  html { scroll-behavior: auto; }
+}

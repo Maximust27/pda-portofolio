@@ -15,3 +15,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## PDA. implementation contract
+
+Read `docs/PDA_MASTER_BLUEPRINT.md` before work and `docs/FOUNDATION_STATUS.md` for the current gate. Work phase by phase; do not claim unexecuted checks passed. Keep Next.js generated instructions above intact.
+
+- Use semantic tokens from src/styles; global type roles, 4-point spacing, editorial grid, and squircle progressive enhancement. No ad hoc page-level font, colors, padding, gap or radius. Art-directed exceptions must be documented.
+- Server Components by default. Add client boundaries only for necessary interactivity. Keep primary content in semantic HTML and respect reduced motion.
+- EN/ID/DE/JA must share hierarchy and layout; use Japanese optical adjustments and German wrapping. Theme default is system; explicit theme preference will be persisted in Phase 01B.
+- Keep preview development-only and unfinished site noindex. Do not publish invented project metrics, personal information, unapproved portrait, or placeholder case studies.
+- No paid dependencies or unnecessary backend. Commit package and lockfile together when adding dependencies. Validate lint, types, production build and browser checks before release.
