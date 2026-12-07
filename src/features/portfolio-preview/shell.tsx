@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { FoundationControls } from "@/components/navigation/foundation-controls";
 import { SiteHeader, type NavigationItem } from "@/components/navigation/site-header";
 import { SiteFooter } from "@/components/navigation/site-footer";
-import { FooterReveal } from "@/components/navigation/footer-reveal";
+import { FooterOverlay } from "@/components/navigation/footer-overlay";
 import { localizedPath, type LocalizedPath } from "@/i18n/paths";
 import type { Locale } from "@/i18n/routing";
 
@@ -30,7 +30,7 @@ export async function PrototypeShell({ locale, path, children }: {
     <>
       <SiteHeader homeHref={home} homeLabel={t("home")} navigationLabel={t("primary")} menuLabel={t("menu")} skipLabel={t("skip")} items={items}
         controls={<FoundationControls locale={locale} path={path} placement="inline" />} />
-      {artDirection ? <FooterReveal footer={footer}>{children}</FooterReveal> : <>{children}{footer}</>}
+      {artDirection ? <FooterOverlay footer={footer}>{children}</FooterOverlay> : <>{children}{footer}</>}
     </>
   );
 }

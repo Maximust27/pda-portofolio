@@ -36,7 +36,6 @@
   --art-perspective: 70rem;
   --deck-height: clamp(11rem, 28svh, 19rem);
   --deck-step-space: clamp(15rem, 54svh, 32rem);
-  --footer-reveal-radius: var(--radius-lg);
   --art-feature-stage: min(72svh, 48rem);
   --art-feature-track: max(34rem, 128svh);
   --art-film-travel: var(--space-20);

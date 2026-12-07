@@ -127,7 +127,7 @@ export default async function ArtDirectionPage({ params }: { params: Promise<{ l
         <Section id="about" className="pda-art-about" aria-labelledby="art-about-title">
           <Container><EditorialGrid className="pda-art-about-grid"><GridItem wide={6}><Stack gap="loose"><p className="type-code text-secondary-text">{t("about")}</p><h2 id="art-about-title" className="type-display-section">{t("aboutTitle")}</h2><Prose><p className="type-lead">{p("aboutBody")}</p></Prose></Stack></GridItem><GridItem wide={6}><div className="pda-art-about-specimen" aria-hidden="true"><span className="wordmark">PDA.</span><span className="type-code">{t("focus")} / 01—05</span></div></GridItem></EditorialGrid></Container>
         </Section>
-        <Section id="contact" className="pda-art-contact" aria-labelledby="art-contact-title">
+        <Section id="contact" className="pda-art-contact" aria-labelledby="art-contact-title" data-footer-stage>
           <Container>
             <EditorialGrid className="pda-art-contact-grid">
               <GridItem wide={6}>

@@ -56,14 +56,35 @@
 @keyframes pda-ribbon-loop { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .pda-ribbon-track { animation: none; } .pda-ribbon-control { display: none; } }
 
-/* Reveal footer from beneath the main sheet. No fixed-height assumptions. */
-.pda-footer-reveal-shell { position: relative; isolation: isolate; }
-.pda-footer-reveal-main { position: relative; z-index: 2; background: var(--color-bg); }
-.pda-footer-reveal-panel { position: relative; z-index: 1; }
-.pda-footer-reveal-shell[data-footer-reveal="true"] .pda-footer-reveal-main { border-end-start-radius: var(--footer-reveal-radius); border-end-end-radius: var(--footer-reveal-radius); box-shadow: var(--shadow-raised); }
-.pda-footer-reveal-shell[data-footer-reveal="true"] .pda-footer-reveal-main > .pda-art-direction { border-radius: inherit; }
-.pda-footer-reveal-shell[data-footer-reveal="true"] .pda-footer-reveal-panel { position: sticky; inset-block-end: 0; }
-.pda-footer-reveal-panel[data-keyboard-reveal="true"], .pda-footer-reveal-shell[data-footer-reveal="true"] .pda-footer-reveal-panel:focus-within { position: relative; }
-.pda-site-footer[data-variant="reveal"] { padding-block-start: var(--space-12); overflow: clip; }
+/* Foreground footer overlap: footer scrolls normally over the last chapter.
+   A flow spacer offsets the negative margin, preserving total document height.
+   No scroll handler, fixed footer, JS tween or competing Lenis animation. */
+.pda-footer-overlay-shell { position: relative; isolation: isolate; }
+.pda-footer-overlay-main { position: relative; z-index: 1; background: var(--color-bg); }
+.pda-footer-overlay-panel { position: relative; z-index: 2; }
+.pda-site-footer[data-variant="reveal"] { padding-block-start: var(--space-12); overflow: clip; background: var(--color-surface-raised); }
 .pda-footer-giant-mark { font-size: clamp(5rem, 16vw, 15rem); line-height: .8; color: var(--color-text); opacity: .28; text-align: center; }
-@media (prefers-reduced-motion: reduce) { .pda-footer-reveal-shell[data-footer-reveal="true"] .pda-footer-reveal-panel { position: relative; } }
+
+@media (min-width: 360px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  .pda-footer-overlay-shell[data-footer-overlay="true"] .pda-footer-overlay-main > main::after {
+    content: "";
+    display: block;
+    block-size: var(--footer-overlay-distance, 0px);
+    pointer-events: none;
+  }
+  .pda-footer-overlay-shell[data-footer-overlay="true"] .pda-footer-overlay-main [data-footer-stage] {
+    position: sticky;
+    inset-block-start: var(--footer-stage-top, var(--nav-offset));
+    background: var(--color-bg);
+  }
+  .pda-footer-overlay-shell[data-footer-overlay="true"] .pda-footer-overlay-panel {
+    margin-block-start: calc(-1 * var(--footer-overlay-distance, 0px));
+  }
+  /* Keep the form and contact links reachable when focused, including
+     keyboard navigation back from footer. Only sticky is disabled;
+     the equal spacer/margin stay in place to avoid changing scroll length. */
+  .pda-footer-overlay-shell[data-footer-overlay="true"] .pda-footer-overlay-main [data-footer-stage]:focus-within {
+    position: relative;
+    inset-block-start: auto;
+  }
+}

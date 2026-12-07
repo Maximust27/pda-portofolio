@@ -98,3 +98,7 @@ Owner requested more visual impact, smooth scrolling and a legacy-style email fo
 ### 03B iteration — scroll deck, ribbon and footer
 
 Owner installed Lenis/GSAP/Motion. Integrated Lenis and ScrollTrigger, scroll-driven reversible five-project deck, responsive full-width right-to-left ribbon with pause, and measured footer reveal. No new dependencies or real images. Old hover-based index retired. Static, reduced-motion and compact-height fallback, contact form and navigation retained. Local build/browser validation pending; PR #5 remains review-only.
+
+### 03B correction — foreground footer overlay
+
+Owner clarified with two Komlabs screenshots that footer must rise above the final main section, not reveal from behind it, and reported stuttering. Replaced FooterReveal with FooterOverlay; footer remains normal-flow foreground, closing Contact chapter briefly sticks with a measured top and compensated overlap. No footer scroll listener or animation loop; focus and reduced-motion/compact fallback. Standalone Chromium geometry specimen checked; actual Next.js build/browser and performance profiling remain pending. Lenis and other creative scenes unchanged.
