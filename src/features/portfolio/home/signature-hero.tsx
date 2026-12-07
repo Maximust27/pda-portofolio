@@ -14,6 +14,8 @@ type Labels = {
   chapter: string;
   role: string;
   focus: string;
+  intro: string;
+  github: string;
   portrait?: string;
   film?: string;
   media?: string;
@@ -43,7 +45,7 @@ function FilmFrame({ project, index, angle }: { project: Project; index: number;
 // No GPU canvas or new dependency yet: ten tangent faces form a continuous
 // 3D film orbit. The central artwork uses the owner-approved portrait or fallback.
 // GSAP owns scroll values; pointer changes only the camera; CSS owns opening.
-export function SignatureHero({ name, projects, labels, notice, portrait = null, portraitMask, workHref = "#work" }: { name: string; projects: readonly Project[]; labels: Labels; notice: ReactNode; portrait?: LocalMedia | null; portraitMask?: string; workHref?: string }) {
+export function SignatureHero({ name, projects, labels, notice, portrait = null, portraitMask, links, workHref = "#work" }: { name: string; projects: readonly Project[]; labels: Labels; notice: ReactNode; portrait?: LocalMedia | null; portraitMask?: string; links: { github: string; linkedin: string }; workHref?: string }) {
   const hasCutout = Boolean(portrait && portraitMask);
   const [firstName, ...remainingNames] = name.split(" ");
   const firstScreen = useRef<HTMLDivElement>(null);
@@ -150,12 +152,13 @@ export function SignatureHero({ name, projects, labels, notice, portrait = null,
             <span className="pda-signature-name-mask"><span>{firstName}</span></span>
             <span className="pda-signature-name-mask"><span>{remainingNames.join(" ")}</span></span>
           </h1>
-          <p className="type-lead">{labels.focus}</p>
+          <p className="type-lead pda-signature-focus">{labels.focus}</p>
+          <p className="type-body pda-signature-intro">{labels.intro}</p>
+          <div className="pda-signature-links"><a className="pda-link type-control" href={links.github}>{labels.github}<ArrowUpRight aria-hidden="true" /></a><a className="pda-link type-control" href={links.linkedin}>LinkedIn<ArrowUpRight aria-hidden="true" /></a></div>
         </div>
 
         <figure className="pda-signature-visual" style={{ "--orbit-face-ratio": faceRatio } as CSSProperties}>
           <div className="pda-signature-view" aria-hidden="true">
-            <div className="pda-signature-light" />
             <div className="pda-signature-exit" ref={exit}>
               <div className="pda-signature-camera" ref={camera}>
                 <div className="pda-signature-portrait-plane" data-cutout={hasCutout ? "true" : undefined} style={hasCutout ? { "--portrait-mask": `url("${portraitMask}")` } as CSSProperties : undefined}>

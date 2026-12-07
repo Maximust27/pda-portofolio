@@ -2,12 +2,11 @@
 .pda-contact-form {
   display: grid;
   gap: var(--stack-normal);
-  padding: var(--panel-padding);
-  border: 1px solid var(--color-line);
-  background: var(--color-surface);
-  border-radius: var(--radius-lg);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-radius: 0;
 }
-@supports (corner-shape: squircle) { .pda-contact-form { corner-shape: squircle; } }
 .pda-contact-fields { display: grid; gap: var(--stack-normal); min-inline-size: 0; padding: 0; margin: 0; border: 0; }
 .pda-contact-field { display: grid; gap: var(--stack-tight); min-inline-size: 0; }
 .pda-field {
@@ -15,7 +14,7 @@
   min-inline-size: 0;
   min-block-size: var(--control-min);
   padding: var(--field-padding);
-  background: var(--color-bg);
+  background: transparent;
   border: 1px solid var(--color-control-border);
   color: var(--color-text);
   font-family: var(--pda-font-sans);

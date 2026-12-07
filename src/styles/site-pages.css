@@ -1,7 +1,9 @@
 /* Shared interior page composition and approved media. */
-.pda-page-intro { border-block-end: 1px solid var(--color-line); }
+.pda-page-intro { border-block-end: 1px solid var(--color-line); background: linear-gradient(115deg, var(--color-bg) 25%, var(--color-surface) 100%); }
+.pda-page-intro h1 { max-inline-size: 18ch; text-wrap: balance; }
 .pda-page-links { align-items: center; }
 .pda-project-image { display: block; width: 100%; height: auto; }
+.pda-work-list .pda-project-image, .pda-case-gallery .pda-project-image { border-radius: 0; }
 .pda-feature-image { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .pda-work-list { list-style: none; padding: 0; margin: 0; }
 .pda-work-item { border-block-end: 1px solid var(--color-line); padding-block: var(--stack-loose); }

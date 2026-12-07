@@ -15,11 +15,12 @@ import { AboutSection } from "./about-section";
 
 // One composition for the real homepage and the development-only review.
 export async function HomeExperience({ locale, preview = false }: { locale: Locale; preview?: boolean }) {
-  const [t, p, hero, pages] = await Promise.all([
+  const [t, p, hero, pages, n] = await Promise.all([
     getTranslations({ locale, namespace: "artDirection" }),
     getTranslations({ locale, namespace: "prototype" }),
     getTranslations({ locale, namespace: "signatureHero" }),
     getTranslations({ locale, namespace: "pages" }),
+    getTranslations({ locale, namespace: "navigation" }),
   ]);
   const review = isInternalReview();
   const projects = getHomeProjects(locale);
@@ -45,8 +46,8 @@ export async function HomeExperience({ locale, preview = false }: { locale: Loca
     <>
       <MotionRuntime />
       <main id="main-content" tabIndex={-1} className="pda-art-direction">
-        <SignatureHero name={profile.name} notice={notice} portrait={portrait} portraitMask={profile.portrait?.heroMask} projects={entries.map(({ slug, title, image }) => ({ slug, title, image }))} workHref={projects.length ? "#work" : undefined} labels={{
-          chapter: t("chapter"), role: t("role"), focus: t("focus"),
+        <SignatureHero name={profile.name} notice={notice} portrait={portrait} portraitMask={profile.portrait?.heroMask} links={{ github: profile.github, linkedin: profile.linkedin }} projects={entries.map(({ slug, title, image }) => ({ slug, title, image }))} workHref={projects.length ? "#work" : undefined} labels={{
+          chapter: t("chapter"), role: t("role"), focus: t("focus"), intro: hero("intro"), github: n("github"),
           portrait: review && !portrait ? hero("portrait") : undefined, film: projects.length ? pages("engineeringFilm") : undefined, media: review && entries.some(entry => !entry.image) ? hero("media") : undefined,
           scroll: hero("scroll"), explore: p("explore"), contact: p("contact"),
         }} />
@@ -54,7 +55,7 @@ export async function HomeExperience({ locale, preview = false }: { locale: Loca
         {featured && <FeaturedSection locale={locale} featured={featured} review={review} />}
         <SelectedWorkSection locale={locale} entries={entries} review={review} />
         <FullWidthRibbon text={t("ribbon")} pauseLabel={t("pauseRibbon")} resumeLabel={t("resumeRibbon")} />
-        <AboutSection locale={locale} projectCount={projects.length} />
+        <AboutSection locale={locale} portrait={portrait} portraitMask={profile.portrait?.heroMask} artwork={entries.flatMap(entry => entry.image ? [entry.image] : []).slice(0, 2)} />
         <ContactSection locale={locale} />
       </main>
     </>

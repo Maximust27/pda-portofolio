@@ -116,7 +116,8 @@
     "portrait": "Portrait placeholder — original photo pending",
     "film": "Engineering Film · orbit study",
     "media": "Typographic specimens · actual project images pending",
-    "scroll": "Scroll to explore"
+    "scroll": "Scroll to explore",
+    "intro": "I build web systems around real problems, connecting interfaces, application logic and data."
   },
   "pages": {
     "reviewNotice": "Internal development review · Draft project content · Not for publication",

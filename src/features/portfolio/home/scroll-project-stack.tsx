@@ -15,7 +15,7 @@ const number = (index: number) => String(index + 1).padStart(2, "0");
 
 function DeckArtwork({ entry, index }: { entry: ProjectStory; index: number }) {
   return (
-    <div className="pda-deck-artwork" data-project={entry.slug}>
+    <div className="pda-deck-artwork" data-project={entry.slug} data-media={entry.image ? "image" : undefined}>
       <div className="pda-deck-meta type-code"><span>PDA. / WORK</span><span>{number(index)}</span></div>
       <div className="pda-deck-graphic">
         {entry.image ? <Image className="pda-deck-photo" src={entry.image.src} alt="" width={entry.image.width} height={entry.image.height} sizes="(max-width: 767px) 90vw, 640px" /> : <>
@@ -136,7 +136,7 @@ export function ScrollProjectStack({ entries, labels, previewLabel }: { entries:
         <div className="pda-deck-stage-header type-code"><span>PDA. / SELECTED WORK</span><span><span ref={counter}>01</span> / {String(entries.length).padStart(2, "0")}</span></div>
         <div className="pda-deck-stack">
           {entries.map((entry, index) => (
-            <div key={entry.slug} className="pda-deck-card squircle" data-shape="sm" data-deck-card>
+            <div key={entry.slug} className="pda-deck-card" data-deck-card>
               <DeckArtwork entry={entry} index={index} />
             </div>
           ))}
@@ -146,7 +146,7 @@ export function ScrollProjectStack({ entries, labels, previewLabel }: { entries:
       <ol className="pda-deck-stories">
         {entries.map((entry, index) => (
           <li key={entry.slug} data-deck-step className="pda-deck-step">
-            <div className="pda-deck-inline-media squircle" data-shape="sm" aria-hidden="true"><DeckArtwork entry={entry} index={index} /></div>
+            <div className="pda-deck-inline-media" aria-hidden="true"><DeckArtwork entry={entry} index={index} /></div>
             <div className="pda-deck-story-content pda-stack" data-gap="normal">
               <p className="type-code text-secondary-text">{number(index)} / {String(entries.length).padStart(2, "0")}</p>
               <h3 className="type-display-section">{entry.title}</h3>
