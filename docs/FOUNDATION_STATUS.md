@@ -130,3 +130,7 @@ Branch stacked on PR #5 at d420096, without merging it. Real Home, Work, dynamic
 ### Phase 04A refinement — project-centered capabilities
 
 Removed the standalone Home capabilities section; About retains it. Selected Work now displays the localized summary, problem, solution and full technology stack beside each scroll-linked card, with case-study links for deeper decisions/evidence. Existing scroll logic, fallback, hero, form and footer remain unchanged. No new dependencies or publication approvals. Local visual/build validation pending.
+
+### Phase 04A.1 — architecture and quality gate
+
+Moved production composition/motion out of the preview namespace, split Home into sections and the six unchanged catalog records into per-project files, shared the navigation shell and centralized identity/contact config. Added native unit tests, translation/content/media checks, production HTTP smoke, and Playwright production/review tests. No dependency or visual changes; npm lockfile handoff remains necessary for Playwright and unused dependency cleanup. Full Next lint/type/build/browser CI results pending; no approved media yet. See MAINTENANCE.md.

@@ -1,0 +1,34 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": [
+      "ES2022"
+    ],
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "noEmit": false,
+    "incremental": false,
+    "allowJs": false,
+    "isolatedModules": false,
+    "rootDir": "src",
+    "outDir": ".quality",
+    "types": [
+      "node"
+    ],
+    "plugins": []
+  },
+  "include": [
+    "src/content/projects/**/*.ts",
+    "src/content/profile.ts",
+    "src/content/media-validation.ts",
+    "src/i18n/locales.ts",
+    "src/i18n/paths.ts",
+    "src/lib/theme.ts",
+    "src/features/portfolio/home/deck-pose.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    ".quality"
+  ]
+}
