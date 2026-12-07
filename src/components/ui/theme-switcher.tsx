@@ -20,5 +20,25 @@ export function ThemeSwitcher({ labels }: { labels: ThemeLabels }) {
     { value: "dark", label: labels.dark, icon: <Moon /> },
   ];
 
-  return <Dropdown label={labels.theme} value={theme} options={options} onChange={setTheme} />;
+  // The static HTML includes all three localized values. CSS exposes exactly
+  // the value already applied to <html> by the bootstrap, even before hydration.
+  // React's store remains the source of truth for selection and interactions.
+  return (
+    <Dropdown
+      label={labels.theme}
+      value={theme}
+      options={options}
+      onChange={setTheme}
+      valueContent={
+        <>
+          {options.map((option) => (
+            <span key={option.value} className="pda-theme-value" data-preference={option.value}>
+              <span aria-hidden="true" className="pda-dropdown-icon">{option.icon}</span>
+              <span className="pda-dropdown-value">{option.label}</span>
+            </span>
+          ))}
+        </>
+      }
+    />
+  );
 }

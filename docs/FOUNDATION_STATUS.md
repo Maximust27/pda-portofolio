@@ -67,3 +67,12 @@ The owner reported a React console error from next-themes 0.4.6 with Next.js 16.
 - Validation pending: lint, typegen/types, production build; hard refresh and client-switch all locales with DevTools open; assert no script warning, no hydration error, no visible flash; theme persistence, cross-tab sync, OS change in system mode, blocked storage fallback. Test dropdown with mouse, touch, keyboard and a screen reader, including reduced motion, 320px viewport and both themes. Confirm static rendering remains intact.
 
 References: https://github.com/pacocoursey/next-themes/issues/385, https://github.com/pacocoursey/next-themes/issues/387, https://github.com/pacocoursey/next-themes/issues/397, https://nextjs.org/docs/app/guides/css-in-js (server HTML insertion).
+
+### Phase 01B follow-up — first-paint theme indicator
+
+The owner reported that the saved palette stays correct on hard refresh, but the dropdown label briefly shows System before changing to the stored choice. The server snapshot intentionally returns system because server-rendered HTML cannot read browser storage. Changing that snapshot to read localStorage would risk a hydration mismatch.
+
+- Keep the deterministic server snapshot and existing server-only bootstrap. ThemeSwitcher supplies a reusable optional Dropdown value-content slot containing all three localized labels/icons in identical server/client markup.
+- CSS uses the root data-theme preference to display only the correct value; inactive values use display:none. This makes the displayed value follow the same root preference as the palette before hydration. The generic Dropdown default rendering is unchanged. Interactive checked state continues to use the subscribed React store.
+- No extra scripts, storage reads, dependencies, cookies, skeletons, timers, hydration suppression or dynamic server rendering introduced.
+- Verify in production and development: set OS dark, choose Light, hard reload with cache disabled and CPU/network throttling; invert the combination, test System, all four locales, cross-tab changes and blocked storage. Check visible label/icon, accessible button name, checked item, background, console, and layout. Browser/build validation is pending.

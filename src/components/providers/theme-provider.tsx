@@ -45,6 +45,9 @@ function subscribe(listener: () => void) {
 }
 
 function serverSnapshot(): ThemePreference {
+  // Static HTML cannot read localStorage. Keep hydration deterministic.
+  // The theme trigger's CSS follows the root preference set by the bootstrap,
+  // so this fallback does not cause a visible incorrect label.
   return "system";
 }
 

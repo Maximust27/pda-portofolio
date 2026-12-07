@@ -115,3 +115,19 @@
   .pda-dropdown-menu { animation: none; }
   .pda-dropdown-chevron { transition: none; }
 }
+
+/* Theme text/icon must agree with the root bootstrap before React hydration.
+   Keep all localized variants in the identical server/client markup; display
+   none removes the inactive labels from layout and the accessibility tree. */
+.pda-theme-value {
+  display: none;
+  align-items: center;
+  gap: var(--control-gap);
+  min-inline-size: 0;
+}
+html:not([data-theme]) .pda-theme-value[data-preference="system"],
+html[data-theme="system"] .pda-theme-value[data-preference="system"],
+html[data-theme="light"] .pda-theme-value[data-preference="light"],
+html[data-theme="dark"] .pda-theme-value[data-preference="dark"] {
+  display: flex;
+}
