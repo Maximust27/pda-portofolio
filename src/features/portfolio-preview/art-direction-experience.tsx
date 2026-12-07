@@ -58,18 +58,23 @@ export async function ArtDirectionExperience({ params, variant }: { params: Prom
   const signature = variant === "signature";
   const path = signature ? "/prototype/signature-hero" : "/prototype/art-direction";
 
+  const notice = (
+    <Container><div className="pda-art-notice"><p className="type-caption text-secondary-text">{signature ? hero("notice") : t("notice")}</p><Cluster gap="tight"><a className="pda-link type-control" href={localizedPath(locale, "/prototype")}>{t("compare")} ↗</a><a className="pda-link type-control" href={localizedPath(locale, signature ? "/prototype/art-direction" : "/prototype/signature-hero")}>{signature ? hero("back") : hero("open")} ↗</a></Cluster></div></Container>
+  );
+
   return (
     <PrototypeShell locale={locale} path={path}>
       <MotionRuntime />
       <main id="main-content" tabIndex={-1} className="pda-art-direction">
-        <Container><div className="pda-art-notice"><p className="type-caption text-secondary-text">{signature ? hero("notice") : t("notice")}</p><Cluster gap="tight"><a className="pda-link type-control" href={localizedPath(locale, "/prototype")}>{t("compare")} ↗</a><a className="pda-link type-control" href={localizedPath(locale, signature ? "/prototype/art-direction" : "/prototype/signature-hero")}>{signature ? hero("back") : hero("open")} ↗</a></Cluster></div></Container>
         {signature ? (
-          <SignatureHero projects={projects.map(({ slug, title }) => ({ slug, title }))} labels={{
+          <SignatureHero notice={notice} projects={projects.map(({ slug, title }) => ({ slug, title }))} labels={{
             chapter: t("chapter"), role: t("role"), focus: t("focus"),
             portrait: hero("portrait"), film: hero("film"), media: hero("media"),
             scroll: hero("scroll"), explore: p("explore"), contact: p("contact"),
           }} />
         ) : (
+        <>
+        {notice}
         <section className="pda-art-hero" aria-labelledby="art-hero-name">
           <SpatialScene className="pda-art-hero-scene">
             <Container className="pda-art-hero-grid">
@@ -98,6 +103,7 @@ export async function ArtDirectionExperience({ params, variant }: { params: Prom
           </SpatialScene>
           <Container className="pda-art-notice"><span className="type-code text-secondary-text">01 — 05 / PDA.</span><span className="type-caption text-secondary-text">{t("placeholder")}</span></Container>
         </section>
+        </>
         )}
         <Section id="manifesto" className="pda-art-manifesto" aria-labelledby="art-manifesto-title">
           <Container>

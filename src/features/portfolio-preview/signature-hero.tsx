@@ -3,7 +3,7 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { Cluster, Container } from "@/components/layout/primitives";
 import { ActionLink } from "@/components/ui/primitives";
 
@@ -39,11 +39,32 @@ function FilmFrame({ project, index, angle }: { project: Project; index: number;
 // No GPU canvas or new dependency yet: ten tangent faces form a continuous
 // 3D film orbit. The central artwork is intentionally not a synthetic portrait.
 // GSAP owns scroll values; pointer changes only the camera; CSS owns opening.
-export function SignatureHero({ projects, labels }: { projects: readonly Project[]; labels: Labels }) {
+export function SignatureHero({ projects, labels, notice }: { projects: readonly Project[]; labels: Labels; notice: ReactNode }) {
+  const firstScreen = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLElement>(null);
   const camera = useRef<HTMLDivElement>(null);
   const orbit = useRef<HTMLDivElement>(null);
   const exit = useRef<HTMLDivElement>(null);
+
+  // The notice participates in normal layout. Measure only the shared
+  // header so wrapping/localized notices need no hard-coded height.
+  useLayoutEffect(() => {
+    const screen = firstScreen.current;
+    const header = document.querySelector<HTMLElement>(".pda-site-header");
+    if (!screen || !header) return;
+    function measure() {
+      if (screen && header) screen.style.setProperty("--signature-header-height", `${header.getBoundingClientRect().height}px`);
+    }
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(header);
+    window.addEventListener("resize", measure, { passive: true });
+    measure();
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", measure);
+      screen.style.removeProperty("--signature-header-height");
+    };
+  }, []);
 
   useEffect(() => {
     const element = root.current;
@@ -114,6 +135,8 @@ export function SignatureHero({ projects, labels }: { projects: readonly Project
   const faceRatio = 2 * Math.tan(Math.PI / count);
 
   return (
+    <div ref={firstScreen} className="pda-signature-first-screen">
+      {notice}
     <section ref={root} className="pda-signature-hero" aria-labelledby="signature-name">
       <Container className="pda-signature-inner">
         <div className="pda-signature-title">
@@ -168,5 +191,6 @@ export function SignatureHero({ projects, labels }: { projects: readonly Project
         </div>
       </Container>
     </section>
+    </div>
   );
 }

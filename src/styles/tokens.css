@@ -37,7 +37,6 @@
   /* Signature hero B — art-directed scene geometry, not another UI scale. */
   --signature-scene-height: clamp(20rem, 88vw, 32rem);
   --signature-orbit-radius: clamp(6.5rem, 24vw, 13rem);
-  --signature-stage-height: clamp(33rem, calc(100svh - var(--nav-offset) - 4rem), 52rem);
   --deck-height: clamp(11rem, 28svh, 19rem);
   --deck-step-space: clamp(15rem, 54svh, 32rem);
   --art-feature-stage: min(72svh, 48rem);

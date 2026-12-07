@@ -114,3 +114,7 @@ Added independent development-only /{locale}/prototype/signature-hero, sharing t
 ### 03C refinement — lighter portrait-first orbit
 
 Hero B selected for further review. Lower/thinner transparent orbit with distinct front/rear opacity and reduced pitch; actual portrait and screenshots pending. Both A and B already shared the latest footer; added route/locale remount key and measurement on layout, fonts and page restoration to avoid stale geometry. The 50% overlap contract is unchanged. Source integration checked; reported footer behavior and complete visual/build validation require local testing.
+
+### 03C — first-screen fit
+
+Hero B now fills the initial viewport with header/notice included, using measured header height and natural notice layout instead of the capped stage-height estimate. Short/compact layouts may grow without clipping content. Hero A and closing overlay remain unchanged. Local visual/build check pending; no dependency changes.
