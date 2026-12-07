@@ -89,5 +89,24 @@
     "contact": "06 / Connection",
     "contactTitle": "Let's build something meaningful.",
     "ribbon": "WEB ENGINEERING"
+  },
+  "contactForm": {
+    "title": "Send a message",
+    "intro": "Have an opportunity, a project, or an engineering question? Send me a message directly.",
+    "name": "Your name",
+    "email": "Email address",
+    "message": "Your message",
+    "namePlaceholder": "Jane Smith",
+    "emailPlaceholder": "jane@example.com",
+    "messagePlaceholder": "Tell me what you have in mind…",
+    "send": "Send message",
+    "sending": "Sending…",
+    "accepted": "Your submission was accepted by the form service. Thank you.",
+    "failed": "We couldn't confirm submission. Your message is still here. Try again, use the verification page, or email directly.",
+    "invalid": "Please enter a name, a valid email address, and a message.",
+    "privacy": "Your name, email and message are sent to FormSubmit to forward to my inbox. The service may retain submissions for 30 days. Do not include sensitive information.",
+    "providerDetails": "About FormSubmit",
+    "verification": "Send using verification page",
+    "directEmail": "Email directly"
   }
 }

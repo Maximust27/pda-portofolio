@@ -29,3 +29,5 @@ Read [Master Blueprint](docs/PDA_MASTER_BLUEPRINT.md), [foundation delivery log]
 On Windows, stop the development server before reinstalling dependencies to avoid locked native modules.
 
 Art direction preview (development only): http://localhost:3000/en/prototype/art-direction. See [art direction notes](docs/ART_DIRECTION.md).
+
+Contact form: the art-direction preview reuses the legacy FormSubmit recipient. Optional public `NEXT_PUBLIC_FORMSUBMIT_ID` can select the provider's opaque form ID. No private mail key is needed. Verify activation, delivery and provider verification before launch. See docs/ART_DIRECTION.md for the Lenis dependency handoff.

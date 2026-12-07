@@ -89,5 +89,24 @@
     "contact": "06 / Verbindung",
     "contactTitle": "Gemeinsam etwas Sinnvolles schaffen.",
     "ribbon": "WEBENTWICKLUNG"
+  },
+  "contactForm": {
+    "title": "Nachricht senden",
+    "intro": "Haben Sie eine berufliche Möglichkeit, ein Projekt oder eine technische Frage? Schreiben Sie mir direkt.",
+    "name": "Ihr Name",
+    "email": "E-Mail-Adresse",
+    "message": "Ihre Nachricht",
+    "namePlaceholder": "Vor- und Nachname",
+    "emailPlaceholder": "name@beispiel.de",
+    "messagePlaceholder": "Worum geht es?",
+    "send": "Nachricht senden",
+    "sending": "Wird gesendet…",
+    "accepted": "Der Formulardienst hat Ihre Nachricht angenommen. Vielen Dank.",
+    "failed": "Der Versand konnte nicht bestätigt werden. Ihre Eingaben bleiben erhalten. Versuchen Sie es erneut, nutzen Sie die Verifizierungsseite oder schreiben Sie direkt per E-Mail.",
+    "invalid": "Bitte geben Sie einen Namen, eine gültige E-Mail-Adresse und eine Nachricht ein.",
+    "privacy": "Name, E-Mail-Adresse und Nachricht werden an FormSubmit zur Weiterleitung an mein Postfach übermittelt. Der Dienst kann Einsendungen 30 Tage speichern. Bitte keine sensiblen Informationen senden.",
+    "providerDetails": "Über FormSubmit",
+    "verification": "Über die Verifizierungsseite senden",
+    "directEmail": "Direkte E-Mail"
   }
 }

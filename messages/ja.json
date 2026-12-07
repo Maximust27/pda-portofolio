@@ -89,5 +89,24 @@
     "contact": "06 / コンタクト",
     "contactTitle": "意味のあるものを、一緒につくりましょう。",
     "ribbon": "ウェブ開発"
+  },
+  "contactForm": {
+    "title": "メッセージを送る",
+    "intro": "仕事の機会、プロジェクト、技術に関するご相談がありましたら、直接メッセージをお送りください。",
+    "name": "お名前",
+    "email": "メールアドレス",
+    "message": "メッセージ",
+    "namePlaceholder": "お名前を入力",
+    "emailPlaceholder": "name@example.com",
+    "messagePlaceholder": "ご相談の内容をお聞かせください…",
+    "send": "メッセージを送信",
+    "sending": "送信中…",
+    "accepted": "フォームサービスが送信内容を受け付けました。ありがとうございます。",
+    "failed": "送信を確認できませんでした。入力内容はフォームに残っています。再試行するか、認証ページまたはメールをご利用ください。",
+    "invalid": "お名前、有効なメールアドレス、メッセージを入力してください。",
+    "privacy": "お名前、メールアドレス、メッセージはFormSubmitを通じて受信箱に転送されます。サービスは送信内容を30日間保持する場合があります。機密情報は入力しないでください。",
+    "providerDetails": "FormSubmitについて",
+    "verification": "認証ページから送信",
+    "directEmail": "メールで直接連絡"
   }
 }

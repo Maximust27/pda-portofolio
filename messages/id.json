@@ -89,5 +89,24 @@
     "contact": "06 / Koneksi",
     "contactTitle": "Mari membangun sesuatu yang bermakna.",
     "ribbon": "REKAYASA WEB"
+  },
+  "contactForm": {
+    "title": "Kirim pesan",
+    "intro": "Punya peluang kerja, project, atau pertanyaan engineering? Kirim pesan langsung kepada saya.",
+    "name": "Nama kamu",
+    "email": "Alamat email",
+    "message": "Pesan kamu",
+    "namePlaceholder": "Nama lengkap",
+    "emailPlaceholder": "nama@contoh.com",
+    "messagePlaceholder": "Ceritakan apa yang ingin kamu diskusikan…",
+    "send": "Kirim pesan",
+    "sending": "Mengirim…",
+    "accepted": "Pengiriman diterima oleh layanan form. Terima kasih.",
+    "failed": "Pengiriman belum dapat dikonfirmasi. Pesanmu masih tersimpan di form. Coba lagi, gunakan halaman verifikasi, atau kirim email langsung.",
+    "invalid": "Masukkan nama, alamat email yang valid, dan pesan.",
+    "privacy": "Nama, email, dan pesan dikirim ke FormSubmit untuk diteruskan ke inbox saya. Layanan ini dapat menyimpan kiriman selama 30 hari. Jangan sertakan informasi sensitif.",
+    "providerDetails": "Tentang FormSubmit",
+    "verification": "Kirim melalui halaman verifikasi",
+    "directEmail": "Email langsung"
   }
 }

@@ -1,0 +1,37 @@
+/* Reusable form primitives use the same global type, spacing, shape and theme system. */
+.pda-contact-form {
+  display: grid;
+  gap: var(--stack-normal);
+  padding: var(--panel-padding);
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+}
+@supports (corner-shape: squircle) { .pda-contact-form { corner-shape: squircle; } }
+.pda-contact-fields { display: grid; gap: var(--stack-normal); min-inline-size: 0; padding: 0; margin: 0; border: 0; }
+.pda-contact-field { display: grid; gap: var(--stack-tight); min-inline-size: 0; }
+.pda-field {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: var(--control-min);
+  padding: var(--field-padding);
+  background: var(--color-bg);
+  border: 1px solid var(--color-control-border);
+  color: var(--color-text);
+  font-family: var(--pda-font-sans);
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
+.pda-field::placeholder { color: var(--color-muted); opacity: 1; }
+.pda-field:focus { border-color: var(--color-accent); }
+.pda-field:disabled { cursor: wait; opacity: .7; }
+.pda-textarea { resize: vertical; min-block-size: var(--textarea-min); }
+.pda-contact-submit { inline-size: 100%; justify-content: space-between; }
+.pda-contact-feedback:empty { display: none; }
+.pda-contact-accepted, .pda-contact-direct { display: flex; align-items: center; gap: var(--control-gap); }
+.pda-contact-accepted { color: var(--color-accent); }
+.pda-contact-accepted > svg, .pda-contact-direct > svg { inline-size: var(--icon-sm); block-size: var(--icon-sm); flex-shrink: 0; }
+.pda-contact-direct { justify-self: start; }
+.pda-contact-spinner { animation: pda-contact-spin 1s linear infinite; }
+@keyframes pda-contact-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .pda-contact-spinner { animation: none; } }

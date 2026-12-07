@@ -31,3 +31,5 @@ Read `docs/PDA_MASTER_BLUEPRINT.md` before work and `docs/FOUNDATION_STATUS.md` 
 - Review `docs/VISUAL_PROTOTYPE.md` before composing public pages. Keep prototype routes gated to development, draft data isolated, placeholder media explicitly labeled, and navigation links limited to actual destinations. Reuse shared header/footer, action, section and project components with global visual tokens. Do not introduce heavy animation until static composition and content are approved.
 
 - Follow `docs/ART_DIRECTION.md` for Phase 03B art direction; both development prototype routes remain internal. Keep decorative spatial motion separate from accessible HTML, and evaluate WebGL only after evidence of visual benefit and performance checks.
+
+- Owner approved a FormSubmit contact form (name/email/message only) as an exception to the earlier no-form v1 policy. Use the shared ContactForm, preserve disclosure, CAPTCHA/honeypot and direct email fallback, verify activation/delivery without claiming untested success. Native scrolling remains baseline; install Lenis/GSAP/Motion with npm-generated lockfile before integrating. Preserve native touch/keyboard and reduced motion.

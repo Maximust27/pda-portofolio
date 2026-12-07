@@ -8,6 +8,7 @@
 @import "../styles/navigation.css";
 @import "../styles/portfolio.css";
 @import "../styles/art-direction.css";
+@import "../styles/contact.css";
 
 @theme inline {
   --color-background: var(--color-bg);

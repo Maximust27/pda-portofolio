@@ -34,6 +34,11 @@
   --nav-menu-max: 24rem;
   /* Art-directed spatial composition, not a second UI scale. */
   --art-perspective: 70rem;
+  --art-feature-stage: min(72svh, 48rem);
+  --art-feature-track: max(34rem, 128svh);
+  --art-film-travel: var(--space-20);
+  --field-padding: var(--space-3);
+  --textarea-min: var(--space-32);
   --art-depth: var(--space-12);
   --art-stage-min: clamp(32rem, 65svh, 50rem);
   --art-portrait-ratio: 3 / 4;

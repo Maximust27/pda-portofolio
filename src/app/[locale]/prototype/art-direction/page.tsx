@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Container, EditorialGrid, GridItem, Stack, Cluster, Prose, Section } from "@/components/layout/primitives";
 import { ActionLink } from "@/components/ui/primitives";
+import { ContactForm, type ContactLabels } from "@/components/contact/contact-form";
 import { PrototypeShell } from "@/features/portfolio-preview/shell";
 import { getPreviewProjects } from "@/features/portfolio-preview/projects";
 import { SpatialScene } from "@/features/portfolio-preview/spatial-scene";
@@ -18,11 +19,30 @@ export default async function ArtDirectionPage({ params }: { params: Promise<{ l
   if (process.env.NODE_ENV !== "development") notFound();
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  const [t, p, n] = await Promise.all([
+  const [t, p, n, c] = await Promise.all([
     getTranslations({ locale, namespace: "artDirection" }),
     getTranslations({ locale, namespace: "prototype" }),
     getTranslations({ locale, namespace: "navigation" }),
+    getTranslations({ locale, namespace: "contactForm" }),
   ]);
+  const contactLabels: ContactLabels = {
+    title: c("title"),
+    name: c("name"),
+    email: c("email"),
+    message: c("message"),
+    namePlaceholder: c("namePlaceholder"),
+    emailPlaceholder: c("emailPlaceholder"),
+    messagePlaceholder: c("messagePlaceholder"),
+    send: c("send"),
+    sending: c("sending"),
+    accepted: c("accepted"),
+    failed: c("failed"),
+    invalid: c("invalid"),
+    privacy: c("privacy"),
+    providerDetails: c("providerDetails"),
+    verification: c("verification"),
+    directEmail: c("directEmail")
+  };
   const projects = getPreviewProjects();
   const featured = projects.find((project) => project.featureCandidate);
   if (!featured) notFound();
@@ -69,20 +89,26 @@ export default async function ArtDirectionPage({ params }: { params: Promise<{ l
         <Section className="pda-art-manifesto" aria-labelledby="art-manifesto-title">
           <Container>
             <p className="type-code text-secondary-text">{t("manifestoChapter")}</p>
-            <div className="pda-art-manifesto-inner"><span className="pda-art-rule" aria-hidden="true" /><Stack gap="loose"><h2 id="art-manifesto-title" className="type-display-section">{p("manifesto")}</h2><p className="type-lead text-secondary-text">{t("approach")}</p></Stack><span className="pda-art-rule" aria-hidden="true" /></div>
+            <SpatialScene className="pda-art-manifesto-scene">
+              <div className="pda-art-manifesto-ghost wordmark" aria-hidden="true">PDA.</div>
+              <div className="pda-art-manifesto-inner"><span className="pda-art-rule" aria-hidden="true" /><Stack gap="loose"><h2 id="art-manifesto-title" className="type-display-section">{p("manifesto")}</h2><p className="type-lead">{t("approach")}</p></Stack><span className="pda-art-rule" aria-hidden="true" /></div>
+            </SpatialScene>
           </Container>
         </Section>
         <Section className="pda-art-feature" aria-labelledby="art-feature-title">
           <Container>
             <p className="type-code text-secondary-text">{t("feature")} / 01</p>
-            <SpatialScene className="pda-art-feature-scene">
-              <div className="pda-art-feature-back" aria-hidden="true"><span className="wordmark">01.</span></div>
+            <SpatialScene className="pda-art-feature-track" track>
+              <div className="pda-art-feature-scene" data-scene-stage>
+              <div className="pda-art-feature-back" aria-hidden="true"><span className="wordmark">01.</span><div className="pda-art-feature-aperture" /></div>
               <div className="pda-art-feature-panels" aria-hidden="true">
                 {[t("inventory"), t("pos"), t("finance")].map((label, i) => (
                   <div className="pda-art-feature-panel squircle" data-shape="sm" data-panel={i + 1} key={label}><span className="type-code">FLOWMERCE / 0{i + 1}</span><span className="pda-art-frame-lines" /><span className="type-h3">{label}</span></div>
                 ))}
               </div>
               <div className="pda-art-feature-title"><h2 id="art-feature-title" className="type-display-hero">{featured.title}</h2></div>
+              <div className="pda-art-feature-meter" aria-hidden="true"><span /><span /><span /></div>
+              </div>
             </SpatialScene>
             <p className="type-caption text-secondary-text pda-art-caption">{t("placeholder")}</p>
             <EditorialGrid className="pda-art-feature-info">
@@ -102,7 +128,20 @@ export default async function ArtDirectionPage({ params }: { params: Promise<{ l
           <Container><EditorialGrid className="pda-art-about-grid"><GridItem wide={6}><Stack gap="loose"><p className="type-code text-secondary-text">{t("about")}</p><h2 id="art-about-title" className="type-display-section">{t("aboutTitle")}</h2><Prose><p className="type-lead">{p("aboutBody")}</p></Prose></Stack></GridItem><GridItem wide={6}><div className="pda-art-about-specimen" aria-hidden="true"><span className="wordmark">PDA.</span><span className="type-code">{t("focus")} / 01—05</span></div></GridItem></EditorialGrid></Container>
         </Section>
         <Section id="contact" className="pda-art-contact" aria-labelledby="art-contact-title">
-          <Container><Stack gap="loose"><p className="type-code text-secondary-text">{t("contact")}</p><h2 id="art-contact-title" className="type-display-section">{t("contactTitle")}</h2><p className="type-body pda-prose text-secondary-text">{p("contactBody")}</p><Cluster><ActionLink href="https://github.com/Maximust27">{n("github")}<ArrowUpRight aria-hidden="true" /></ActionLink></Cluster></Stack><div className="pda-art-endmark wordmark" aria-hidden="true">PDA.</div></Container>
+          <Container>
+            <EditorialGrid className="pda-art-contact-grid">
+              <GridItem wide={6}>
+                <Stack gap="loose">
+                  <p className="type-code text-secondary-text">{t("contact")}</p>
+                  <h2 id="art-contact-title" className="type-display-section">{t("contactTitle")}</h2>
+                  <p className="type-lead pda-prose text-secondary-text">{c("intro")}</p>
+                  <Cluster><ActionLink variant="secondary" href="https://github.com/Maximust27">{n("github")}<ArrowUpRight aria-hidden="true" /></ActionLink></Cluster>
+                </Stack>
+              </GridItem>
+              <GridItem wide={6}><ContactForm labels={contactLabels} /></GridItem>
+            </EditorialGrid>
+            <div className="pda-art-endmark wordmark" aria-hidden="true">PDA.</div>
+          </Container>
         </Section>
       </main>
     </PrototypeShell>
