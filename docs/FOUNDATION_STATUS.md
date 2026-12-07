@@ -86,3 +86,7 @@ Owner decision (2026-12-07): Selected Work contains exactly five launch candidat
 ### Phase 03 — Navigation and visual prototype
 
 PR #3 was merged at 5c99d36, including the owner-confirmed five-project selection. See [VISUAL_PROTOTYPE.md](VISUAL_PROTOTYPE.md) for the development-only four-locale hero, navigation/footer, five-project index and representative Flowmerce case study. Approved portrait/screenshots, contribution confirmation and visual review remain pending. No public project pages or additional dependencies were introduced. Lint, typecheck, production build and browser testing have not been executed by the connector. Phase 01B hard-refresh twitch remains a profiling item.
+
+### Phase 03B — High-fidelity art direction
+
+PR #4 merged at 772de3b. The owner clarified that the structural prototype is not the final layout and agreed to a 2.5D-led art direction with targeted Three.js evaluated for Engineering Film. Original image references and sampled Komlabs recording were inspected. See [ART_DIRECTION.md](ART_DIRECTION.md) for the interactive internal study. Portrait/screenshots, art review, build/browser checks and final GSAP/Motion/WebGL are pending. No new dependencies or published drafts.

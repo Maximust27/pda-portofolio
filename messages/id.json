@@ -63,5 +63,31 @@
     "stack": "Teknologi",
     "caseNotice": "Contoh studi kasus · Draft",
     "footerLine": "Software Engineer / Rekayasa Web"
+  },
+  "artDirection": {
+    "open": "Buka pratinjau art direction",
+    "compare": "Bandingkan prototype struktur",
+    "notice": "Art direction internal · 03B · Aset menunggu persetujuan",
+    "chapter": "01 / Identitas",
+    "role": "Software Engineer",
+    "focus": "Rekayasa web",
+    "film": "Engineering Film · studi ruang",
+    "portrait": "Slot potret · foto menunggu persetujuan",
+    "placeholder": "Studi media · bukan screenshot aplikasi",
+    "manifestoChapter": "02 / Pendekatan",
+    "approach": "Masalah yang jelas. Sistem yang matang. Pengalaman digital yang dirancang dengan cermat.",
+    "feature": "03 / Sorotan",
+    "inventory": "Inventaris",
+    "pos": "Kasir",
+    "finance": "Catatan keuangan",
+    "work": "04 / Karya pilihan",
+    "index": "Lima project. Masalah berbeda.",
+    "preview": "Pratinjau project · gambar menunggu review",
+    "workNote": "Arahkan pointer atau fokus keyboard ke indeks. Pada layar sentuh, gunakan tautan project langsung.",
+    "about": "05 / Sang engineer",
+    "aboutTitle": "Sosok di balik sistem.",
+    "contact": "06 / Koneksi",
+    "contactTitle": "Mari membangun sesuatu yang bermakna.",
+    "ribbon": "REKAYASA WEB"
   }
 }

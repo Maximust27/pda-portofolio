@@ -21,3 +21,7 @@ Run lint, typegen, TypeScript and production build, then development server. Vis
 
 ## Next
 Approve visual direction and assets, then implement public routes, published project content, full case studies, About/Experience/Contact and motion enhancement in their respective phases. Do not use the placeholder media or draft narrative as public content.
+
+## Phase 03B comparison
+
+Original references were reopened in Phase 03B. A separate interactive composition study is available at /{locale}/prototype/art-direction. See [ART_DIRECTION.md](ART_DIRECTION.md). The earlier structural prototype is not the final art direction.

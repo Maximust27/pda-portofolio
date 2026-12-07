@@ -29,3 +29,5 @@ Read `docs/PDA_MASTER_BLUEPRINT.md` before work and `docs/FOUNDATION_STATUS.md` 
 - Follow `docs/PROJECT_AUDIT.md` and `docs/CASE_STUDY_TEMPLATE.md` for content. Use published-only project selectors in public routes and metadata. Do not expose draft copy, unapproved images, unpublished locales or unverified outcomes. Do not interpret GitHub account authorship as confirmed sole contribution. Validate project image files at build time when Work routes are introduced.
 
 - Review `docs/VISUAL_PROTOTYPE.md` before composing public pages. Keep prototype routes gated to development, draft data isolated, placeholder media explicitly labeled, and navigation links limited to actual destinations. Reuse shared header/footer, action, section and project components with global visual tokens. Do not introduce heavy animation until static composition and content are approved.
+
+- Follow `docs/ART_DIRECTION.md` for Phase 03B art direction; both development prototype routes remain internal. Keep decorative spatial motion separate from accessible HTML, and evaluate WebGL only after evidence of visual benefit and performance checks.

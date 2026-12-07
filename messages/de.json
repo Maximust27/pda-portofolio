@@ -63,5 +63,31 @@
     "stack": "Technologien",
     "caseNotice": "Beispiel einer Fallstudie · Entwurf",
     "footerLine": "Software Engineer / Webentwicklung"
+  },
+  "artDirection": {
+    "open": "Art-Direction-Vorschau öffnen",
+    "compare": "Strukturprototyp vergleichen",
+    "notice": "Interne Art Direction · 03B · Medienfreigabe ausstehend",
+    "chapter": "01 / Identität",
+    "role": "Software Engineer",
+    "focus": "Webentwicklung",
+    "film": "Engineering Film · Raumstudie",
+    "portrait": "Porträtfläche · Bildfreigabe ausstehend",
+    "placeholder": "Medienstudie · kein Anwendungsscreenshot",
+    "manifestoChapter": "02 / Ansatz",
+    "approach": "Klare Probleme. Durchdachte Systeme. Sorgfältig gestaltete digitale Erlebnisse.",
+    "feature": "03 / Im Fokus",
+    "inventory": "Bestand",
+    "pos": "Kasse",
+    "finance": "Finanzdaten",
+    "work": "04 / Ausgewählte Projekte",
+    "index": "Fünf Projekte. Unterschiedliche Aufgaben.",
+    "preview": "Projektvorschau · Bildfreigabe ausstehend",
+    "workNote": "Nutzen Sie Zeiger oder Tastaturfokus. Auf Touchscreens stehen direkte Projektlinks bereit.",
+    "about": "05 / Der Entwickler",
+    "aboutTitle": "Der Mensch hinter den Systemen.",
+    "contact": "06 / Verbindung",
+    "contactTitle": "Gemeinsam etwas Sinnvolles schaffen.",
+    "ribbon": "WEBENTWICKLUNG"
   }
 }

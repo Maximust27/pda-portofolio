@@ -16,9 +16,10 @@ export default async function PrototypePage({ params }: { params: Promise<{ loca
   if (process.env.NODE_ENV !== "development") notFound();
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  const [t, n] = await Promise.all([
+  const [t, n, art] = await Promise.all([
     getTranslations({ locale, namespace: "prototype" }),
     getTranslations({ locale, namespace: "navigation" }),
+    getTranslations({ locale, namespace: "artDirection" }),
   ]);
   const projects = getPreviewProjects();
   const flagship = projects.find((project) => project.featureCandidate);
@@ -28,7 +29,7 @@ export default async function PrototypePage({ params }: { params: Promise<{ loca
   return (
     <PrototypeShell locale={locale} path="/prototype">
       <main id="main-content" tabIndex={-1}>
-        <Container><p className="pda-preview-notice type-caption text-secondary-text">{t("notice")}</p></Container>
+        <Container><div className="pda-preview-notice pda-cluster" data-gap="tight"><p className="type-caption text-secondary-text">{t("notice")}</p><a className="pda-link type-control" href={localizedPath(locale, "/prototype/art-direction")}>{art("open")} →</a></div></Container>
         <Section className="pda-hero" aria-labelledby="hero-title">
           <Container>
             <EditorialGrid className="pda-hero-grid">

@@ -63,5 +63,31 @@
     "stack": "Technology stack",
     "caseNotice": "Representative case study · Draft",
     "footerLine": "Software Engineer / Web Engineering"
+  },
+  "artDirection": {
+    "open": "Open art direction preview",
+    "compare": "Compare structural prototype",
+    "notice": "Internal art direction · 03B · Media pending approval",
+    "chapter": "01 / Identity",
+    "role": "Software Engineer",
+    "focus": "Web engineering",
+    "film": "Engineering Film · spatial study",
+    "portrait": "Portrait slot · approved photo pending",
+    "placeholder": "Media study · not an application screenshot",
+    "manifestoChapter": "02 / Approach",
+    "approach": "Clear problems. Thoughtful systems. Digital experiences built with care.",
+    "feature": "03 / In focus",
+    "inventory": "Inventory",
+    "pos": "Point of sale",
+    "finance": "Financial records",
+    "work": "04 / Selected work",
+    "index": "Five projects. Different problems.",
+    "preview": "Project preview · imagery pending",
+    "workNote": "Move your pointer or keyboard focus across the index. On touch, use direct project links.",
+    "about": "05 / The engineer",
+    "aboutTitle": "The person behind the systems.",
+    "contact": "06 / Connection",
+    "contactTitle": "Let's build something meaningful.",
+    "ribbon": "WEB ENGINEERING"
   }
 }

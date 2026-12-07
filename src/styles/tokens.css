@@ -32,6 +32,13 @@
   --dropdown-padding: var(--space-3);
   --nav-offset: 4.5rem;
   --nav-menu-max: 24rem;
+  /* Art-directed spatial composition, not a second UI scale. */
+  --art-perspective: 70rem;
+  --art-depth: var(--space-12);
+  --art-stage-min: clamp(32rem, 65svh, 50rem);
+  --art-portrait-ratio: 3 / 4;
+  --art-ribbon-height: var(--space-32);
+  --art-display-mark: clamp(5rem, 18vw, 19rem);
   --hero-space: clamp(var(--space-12), 6vw, var(--space-24));
   --portrait-ratio: 4 / 5;
   --feature-ratio: 16 / 9;

@@ -27,3 +27,5 @@ npm run build
 Read [Master Blueprint](docs/PDA_MASTER_BLUEPRINT.md), [foundation delivery log](docs/FOUNDATION_STATUS.md) and [AGENTS.md](AGENTS.md) before implementation. The final portfolio and deployment are not yet complete. No public asset license is implied by repository visibility; do not publish unapproved personal or third-party assets.
 
 On Windows, stop the development server before reinstalling dependencies to avoid locked native modules.
+
+Art direction preview (development only): http://localhost:3000/en/prototype/art-direction. See [art direction notes](docs/ART_DIRECTION.md).

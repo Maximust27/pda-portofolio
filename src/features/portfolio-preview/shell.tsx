@@ -15,7 +15,7 @@ export async function PrototypeShell({ locale, path, children }: {
     getTranslations({ locale, namespace: "navigation" }),
     getTranslations({ locale, namespace: "prototype" }),
   ]);
-  const home = localizedPath(locale, "/prototype");
+  const home = localizedPath(locale, path === "/prototype/art-direction" ? path : "/prototype");
   const items: readonly NavigationItem[] = [
     { href: `${home}#work`, label: t("work"), compact: true },
     { href: `${home}#about`, label: t("about") },
