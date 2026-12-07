@@ -17,14 +17,15 @@ test("all public identity routes have localized documents, one heading and no ho
 
 test("theme survives refresh and language switch preserves the page", async ({ page }) => {
   await page.goto("/en/about");
-  await page.locator(".pda-nav-trigger").click();
-  await page.locator(".pda-dropdown-trigger").click();
+  await expect(page.locator(".pda-nav-trigger")).toHaveCount(0);
+  await expect(page.locator(".pda-language-trigger")).toBeVisible();
+  await page.locator(".pda-header-controls .pda-dropdown-trigger").click();
   await page.getByRole("menuitemradio", { name: "Dark", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  await page.locator(".pda-nav-trigger").click();
-  await page.locator('.pda-language-link[hreflang="id"]').click();
+  await page.locator(".pda-language-trigger").click();
+  await page.locator('.pda-language-panel .pda-language-link[hreflang="id"]').click();
   await expect(page).toHaveURL(/\/id\/about$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "id");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");

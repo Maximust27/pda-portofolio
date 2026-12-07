@@ -27,8 +27,8 @@ export async function SiteShell({ locale, path, homeHref, items, children, overl
   const footer = <SiteFooter homeHref={homeHref} homeLabel={n("home")} navigationLabel={n("footer")} items={items} brandLine={p("footerLine")} githubLabel={n("github")} revealMark={overlay} />;
   return (
     <>
-      <SiteHeader homeHref={homeHref} homeLabel={n("home")} navigationLabel={n("primary")} menuLabel={n("menu")} skipLabel={n("skip")} items={items}
-        controls={<FoundationControls locale={locale} path={path} placement="inline" localePaths={localePaths} fallbackLabel={localePaths ? t("localeFallback") : undefined} />} />
+      <SiteHeader homeHref={homeHref} homeLabel={n("home")} navigationLabel={n("primary")} skipLabel={n("skip")} items={items}
+        controls={<FoundationControls locale={locale} path={path} placement="overlay" header localePaths={localePaths} fallbackLabel={localePaths ? t("localeFallback") : undefined} />} />
       {overlay ? <FooterOverlay key={`${locale}:${path}`} footer={footer}>{children}</FooterOverlay> : <>{children}{footer}</>}
     </>
   );

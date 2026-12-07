@@ -1,17 +1,20 @@
 import Link from "next/link";
+import { Globe } from "lucide-react";
+import { LanguageDisclosure } from "./language-disclosure";
 import { localeNames, routing, type Locale } from "@/i18n/routing";
 import { localizedPath, type LocalizedPath } from "@/i18n/paths";
 
-export function LanguageSwitcher({ locale, path, label, localePaths, fallbackLabel }: {
+export function LanguageSwitcher({ locale, path, label, localePaths, fallbackLabel, disclosure = false }: {
   locale: Locale;
   path: LocalizedPath;
   label: string;
   localePaths?: Partial<Record<Locale, LocalizedPath>>;
   fallbackLabel?: string;
+  disclosure?: boolean;
 }) {
-  return (
+  const links = (
     <nav aria-label={label} className="pda-stack" data-gap="tight">
-      <span className="type-label">{label}</span>
+      {!disclosure && <span className="type-label">{label}</span>}
       <ul className="pda-cluster pda-language-list" data-gap="tight">
         {routing.locales.map((target) => (
           <li key={target}>
@@ -25,7 +28,7 @@ export function LanguageSwitcher({ locale, path, label, localePaths, fallbackLab
               className="pda-language-link squircle type-control pda-transition"
               data-shape="control"
             >
-              {target.toUpperCase()}{localePaths?.[target] && localePaths[target] !== path && <span aria-hidden="true"> ↗</span>}
+              {disclosure ? localeNames[target] : target.toUpperCase()}{localePaths?.[target] && localePaths[target] !== path && <span aria-hidden="true"> ↗</span>}
             </Link>
           </li>
         ))}
@@ -33,4 +36,5 @@ export function LanguageSwitcher({ locale, path, label, localePaths, fallbackLab
       {localePaths && routing.locales.some((target) => localePaths[target] && localePaths[target] !== path) && <p className="type-caption text-secondary-text">{fallbackLabel}</p>}
     </nav>
   );
+  return disclosure ? <LanguageDisclosure label={`${label} — ${localeNames[locale]}`} value={<><Globe aria-hidden="true" /><span>{locale.toUpperCase()}</span></>}>{links}</LanguageDisclosure> : links;
 }
