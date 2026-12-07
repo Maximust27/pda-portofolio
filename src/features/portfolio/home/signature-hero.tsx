@@ -41,9 +41,10 @@ function FilmFrame({ project, index, angle }: { project: Project; index: number;
 }
 
 // No GPU canvas or new dependency yet: ten tangent faces form a continuous
-// 3D film orbit. The central artwork is intentionally not a synthetic portrait.
+// 3D film orbit. The central artwork uses the owner-approved portrait or fallback.
 // GSAP owns scroll values; pointer changes only the camera; CSS owns opening.
-export function SignatureHero({ name, projects, labels, notice, portrait = null, workHref = "#work" }: { name: string; projects: readonly Project[]; labels: Labels; notice: ReactNode; portrait?: LocalMedia | null; workHref?: string }) {
+export function SignatureHero({ name, projects, labels, notice, portrait = null, portraitMask, workHref = "#work" }: { name: string; projects: readonly Project[]; labels: Labels; notice: ReactNode; portrait?: LocalMedia | null; portraitMask?: string; workHref?: string }) {
+  const hasCutout = Boolean(portrait && portraitMask);
   const [firstName, ...remainingNames] = name.split(" ");
   const firstScreen = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLElement>(null);
@@ -157,9 +158,9 @@ export function SignatureHero({ name, projects, labels, notice, portrait = null,
             <div className="pda-signature-light" />
             <div className="pda-signature-exit" ref={exit}>
               <div className="pda-signature-camera" ref={camera}>
-                <div className="pda-signature-portrait-plane">
+                <div className="pda-signature-portrait-plane" data-cutout={hasCutout ? "true" : undefined} style={hasCutout ? { "--portrait-mask": `url("${portraitMask}")` } as CSSProperties : undefined}>
                   <div className="pda-signature-portrait-core" data-image={portrait ? "true" : undefined}>
-                    {portrait ? <Image className="pda-hero-portrait-image" src={portrait.src} alt="" width={portrait.width} height={portrait.height} sizes="(max-width: 767px) 75vw, 500px" loading="eager" /> : <>
+                    {portrait ? <Image className="pda-hero-portrait-image" src={portrait.src} alt="" width={portrait.width} height={portrait.height} sizes={hasCutout ? "(max-width: 767px) 85vw, 640px" : "(max-width: 767px) 75vw, 500px"} loading="eager" /> : <>
                     <div className="pda-signature-portrait-lines" />
                     <span className="pda-signature-portrait-monogram wordmark">PDA.</span>
                     <span className="pda-signature-portrait-registration type-code">01 / PDA.</span>

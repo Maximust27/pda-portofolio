@@ -137,3 +137,34 @@
 .pda-signature-portrait-core[data-image="true"]::before { content: none; }
 .pda-hero-portrait-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
 .pda-film-screenshot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Owner-approved portrait refinement. Only the image is masked: never flatten
+   the 3D camera/orbit ancestors. A matching contain/bottom alignment keeps
+   the vector silhouette attached to the same photograph at every size. */
+@supports (mask-image: url("/images/profile/portrait-mask.svg")) {
+  .pda-signature-portrait-plane[data-cutout="true"] { inset-inline: 14%; inset-block: -5% 1%; }
+  .pda-signature-portrait-plane[data-cutout="true"] .pda-hero-portrait-image {
+    mask-image: var(--portrait-mask);
+    mask-size: contain;
+    mask-position: center bottom;
+    mask-repeat: no-repeat;
+  }
+  @supports (mask-composite: intersect) {
+    .pda-signature-portrait-plane[data-cutout="true"] .pda-hero-portrait-image {
+      mask-image: var(--portrait-mask), linear-gradient(to bottom, #000 91%, transparent 100%);
+      mask-size: contain, 100% 100%;
+      mask-position: center bottom, center bottom;
+      mask-repeat: no-repeat;
+      mask-composite: intersect;
+    }
+  }
+  @media (max-width: 479px) {
+    .pda-signature-portrait-plane[data-cutout="true"] { inset-inline: 7%; inset-block: -3% 1%; }
+  }
+  @media (min-width: 1024px) {
+    .pda-signature-portrait-plane[data-cutout="true"] { inset-inline: 12%; inset-block: -8% 0; }
+  }
+  @media (min-width: 1024px) and (max-height: 760px) {
+    .pda-signature-portrait-plane[data-cutout="true"] { inset-inline: 15%; inset-block: -4% 0; }
+  }
+}

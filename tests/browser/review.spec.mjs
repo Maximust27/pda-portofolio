@@ -96,6 +96,9 @@ test("owner portrait and every reviewed project cover replace the actual placeho
   await page.goto("/en");
   const portrait = page.locator(".pda-hero-portrait-image");
   await expect(portrait).toHaveCount(1);
+  await expect(page.locator(".pda-signature-portrait-plane")).toHaveAttribute("data-cutout", "true");
+  expect(await portrait.evaluate(node => getComputedStyle(node).maskImage)).toContain("/images/profile/portrait-mask.svg");
+  expect((await page.request.get("/images/profile/portrait-mask.svg")).status()).toBe(200);
   await expect.poll(() => portrait.evaluate(node => node.complete && node.naturalWidth > 0)).toBe(true);
   await expect(page.locator(".pda-signature-portrait-monogram")).toHaveCount(0);
   await expect(page.locator(".pda-film-screenshot")).toHaveCount(10);

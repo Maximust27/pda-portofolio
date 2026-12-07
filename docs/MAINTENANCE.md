@@ -61,3 +61,7 @@ The catalog validator checks approved paths and declared dimensions; the prebuil
 ## Footer scroll regression
 
 Keep the existing normal-flow/50%-visible foreground overlap. Lenis must own page wheel scrolling consistently: do not exempt the entire contact form. Only a genuinely overflowing marked textarea uses native nested scrolling; menu nested-scroll handling stays intact. Keep the geometry helper independent of scroll, coalesce resize-triggered measurements, disable scroll anchoring on moving overlap elements, and release the sticky inset while contact is focused. The review browser suite checks the entry threshold, bounded hold, reverse scroll, and wheel movement over the contact form. This is a regression hardening change; user-device frame pacing still needs actual browser profiling.
+
+### Hero portrait mask
+
+The optional `profile.portrait.heroMask` points to a local authored SVG silhouette aligned to the current approved photo. Only the hero uses this mask; About uses the unmodified portrait. If the photograph or crop changes, remove or regenerate the mask and update its aspect-ratio validation. No new runtime image-processing dependency or additional animation loop. Test both themes and short/mobile viewports before approving future changes.

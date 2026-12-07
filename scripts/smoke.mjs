@@ -70,6 +70,10 @@ try {
     const response = await visit(asset.src, 200);
     assert.match(response.headers.get("content-type") ?? "", /^image\//, `Invalid image response: ${asset.src}`);
   }
+  if (profileModule.profile.portrait?.heroMask) {
+    const response = await visit(profileModule.profile.portrait.heroMask, 200);
+    assert.match(response.headers.get("content-type") ?? "", /^image\/svg\+xml/);
+  }
   console.log(`Production smoke OK: ${count} HTTP route assertions.`);
 } finally {
   if (server.exitCode === null && !spawnError) {

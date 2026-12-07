@@ -2,6 +2,8 @@ import type { Locale } from "../i18n/locales";
 
 export type ApprovedPortrait = {
   src: `/images/profile/${string}`;
+  // Optional silhouette aligned to this exact approved photograph.
+  heroMask?: `/images/profile/${string}.svg`;
   width: number;
   height: number;
   alt: Record<Locale, string>;
@@ -17,6 +19,7 @@ export const profile: { name: string; github: string; linkedin: string; contactE
   contactEmail: "pradipaanf16@gmail.com",
   portrait: {
     src: "/images/profile/portrait.webp",
+    heroMask: "/images/profile/portrait-mask.svg",
     width: 960,
     height: 1280,
     alt: {
