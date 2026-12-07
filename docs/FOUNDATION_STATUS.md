@@ -148,3 +148,7 @@ PR #7 merged into main at 7134c03. The owner confirmed the footer refinement fee
 ### Phase 04B — owner inputs and career review
 
 Primary full-stack contribution confirmed for the five selected projects; no release flags changed. Owner-approved generated portrait is ready for an optimized public derivative; actual binary handoff remains pending. Previous CV informs localized Experience review and public LinkedIn link; no original CV or sensitive contact details stored. Experience release locales are empty pending date, responsibility and translation review. No homepage design or motion changes. Project screenshots remain candidates pending individual visual/privacy review.
+
+### Phase 04B — actual media connected
+
+Owner-approved portrait and eight existing project screenshots are registered and checked into the content-finalization branch. All five local review stories have real covers; Flowmerce has four screenshots. Existing design and animation are unchanged except for portrait edge blending and removal of obsolete media-placeholder labels. Draft publication gates remain. Asset build/visual tests must pass before release.

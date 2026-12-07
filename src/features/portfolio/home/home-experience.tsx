@@ -47,7 +47,7 @@ export async function HomeExperience({ locale, preview = false }: { locale: Loca
       <main id="main-content" tabIndex={-1} className="pda-art-direction">
         <SignatureHero name={profile.name} notice={notice} portrait={portrait} projects={entries.map(({ slug, title, image }) => ({ slug, title, image }))} workHref={projects.length ? "#work" : undefined} labels={{
           chapter: t("chapter"), role: t("role"), focus: t("focus"),
-          portrait: review && !portrait ? hero("portrait") : undefined, film: projects.length ? (review ? hero("film") : pages("engineeringFilm")) : undefined, media: review ? hero("media") : undefined,
+          portrait: review && !portrait ? hero("portrait") : undefined, film: projects.length ? pages("engineeringFilm") : undefined, media: review && entries.some(entry => !entry.image) ? hero("media") : undefined,
           scroll: hero("scroll"), explore: p("explore"), contact: p("contact"),
         }} />
         <ManifestoSection locale={locale} />

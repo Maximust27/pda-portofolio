@@ -95,7 +95,8 @@ export const flowmerce = {
     "Confirm personal responsibilities and team context.",
     "Review checkout authorization, concurrency and failure paths through tests before making reliability claims.",
     "Verify availability of every screenshot, fictional demo data, and permission; no live demo or measured business outcome verified.",
-    "Owner confirmed primary-contributor and full-stack responsibility on 2026-12-07. Specific team context, permission, claims and media remain subject to review; this is not sole-authorship or formal team-lead confirmation."
+    "Owner confirmed primary-contributor and full-stack responsibility on 2026-12-07. Specific team context, permission, claims and media remain subject to review; this is not sole-authorship or formal team-lead confirmation.",
+    "Owner-authorized legacy portfolio screenshots copied at pinned revision 5a2d2e1; visible image content and metadata chunks reviewed. Project-level release approval, unverified displayed metrics, demo-data context and third-party rights remain subject to review. Only selected images included; project remains draft."
   ],
   "status": "draft",
   "repositoryUrl": "https://github.com/Maximust27/Flowmerce",
@@ -105,7 +106,80 @@ export const flowmerce = {
   "publishedLocales": [],
   "selected": false,
   "featured": false,
-  "assets": [],
+  "assets": [
+    {
+      "src": "/images/projects/flowmerce/landing.webp",
+      "width": 1423,
+      "height": 768,
+      "alt": {
+        "en": "Flowmerce landing page",
+        "id": "Halaman utama Flowmerce",
+        "de": "Flowmerce-Startseite",
+        "ja": "Flowmerce ランディングページ"
+      },
+      "caption": {
+        "en": "Flowmerce landing page",
+        "id": "Halaman utama Flowmerce",
+        "de": "Flowmerce-Startseite",
+        "ja": "Flowmerce ランディングページ"
+      },
+      "publicationApproved": true
+    },
+    {
+      "src": "/images/projects/flowmerce/dashboard.webp",
+      "width": 1424,
+      "height": 768,
+      "alt": {
+        "en": "Workspace overview",
+        "id": "Ringkasan workspace",
+        "de": "Workspace-Übersicht",
+        "ja": "ワークスペース概要"
+      },
+      "caption": {
+        "en": "Workspace overview — archived interface screenshot; figures shown are not verified outcomes.",
+        "id": "Ringkasan workspace — screenshot antarmuka terdahulu; angka yang tampil bukan hasil terverifikasi.",
+        "de": "Workspace-Übersicht — früherer Screenshot; angezeigte Kennzahlen sind keine bestätigten Ergebnisse.",
+        "ja": "ワークスペース概要（以前の画面。表示数値は検証済みの成果ではありません。）"
+      },
+      "publicationApproved": true
+    },
+    {
+      "src": "/images/projects/flowmerce/inventory.webp",
+      "width": 1424,
+      "height": 768,
+      "alt": {
+        "en": "Inventory management",
+        "id": "Pengelolaan inventaris",
+        "de": "Bestandsverwaltung",
+        "ja": "在庫管理"
+      },
+      "caption": {
+        "en": "Inventory management — archived interface screenshot; figures shown are not verified outcomes.",
+        "id": "Pengelolaan inventaris — screenshot antarmuka terdahulu; angka yang tampil bukan hasil terverifikasi.",
+        "de": "Bestandsverwaltung — früherer Screenshot; angezeigte Kennzahlen sind keine bestätigten Ergebnisse.",
+        "ja": "在庫管理（以前の画面。表示数値は検証済みの成果ではありません。）"
+      },
+      "publicationApproved": true
+    },
+    {
+      "src": "/images/projects/flowmerce/pos.webp",
+      "width": 1423,
+      "height": 768,
+      "alt": {
+        "en": "Point-of-sale interface",
+        "id": "Antarmuka kasir",
+        "de": "Kassenoberfläche",
+        "ja": "POS 画面"
+      },
+      "caption": {
+        "en": "Point-of-sale interface — archived interface screenshot; figures shown are not verified outcomes.",
+        "id": "Antarmuka kasir — screenshot antarmuka terdahulu; angka yang tampil bukan hasil terverifikasi.",
+        "de": "Kassenoberfläche — früherer Screenshot; angezeigte Kennzahlen sind keine bestätigten Ergebnisse.",
+        "ja": "POS 画面（以前の画面。表示数値は検証済みの成果ではありません。）"
+      },
+      "publicationApproved": true
+    }
+  ],
   "publicationApproved": false,
   "contributionConfirmed": true,
   "translationReviewedLocales": [],

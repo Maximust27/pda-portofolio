@@ -26,7 +26,7 @@ export async function FeaturedSection({ locale, featured, review }: { locale: Lo
           <div className="pda-art-feature-scene" data-scene-stage>
           <div className="pda-art-feature-back" aria-hidden="true"><span className="wordmark">01.</span><div className="pda-art-feature-aperture" /></div>
           <div className="pda-art-feature-panels" aria-hidden="true">
-            {(featuredMedia.length >= 3 ? featuredMedia.slice(0, 3).map((media) => ({ label: media.caption, media })) : [t("inventory"), t("pos"), t("finance")].map((label) => ({ label, media: undefined }))).map(({ label, media }, i) => (
+            {(featuredMedia.length >= 3 ? featuredMedia.slice(0, 3).map((media) => ({ label: media.alt, media })) : [t("inventory"), t("pos"), t("finance")].map((label) => ({ label, media: undefined }))).map(({ label, media }, i) => (
               <div className="pda-art-feature-panel squircle" data-shape="sm" data-panel={i + 1} key={i}><span className="type-code">{featured.title} / 0{i + 1}</span>{media ? <Image className="pda-feature-image" src={media.src} alt="" width={media.width} height={media.height} sizes="(max-width: 767px) 50vw, 360px" /> : <span className="pda-art-frame-lines" />}<span className={media ? "type-small" : "type-h3"}>{label}</span></div>
             ))}
           </div>

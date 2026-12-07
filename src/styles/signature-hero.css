@@ -132,6 +132,8 @@
 
 /* Only approved local derivatives are supplied to these slots. */
 .pda-signature-portrait-core[data-image="true"] { mask-image: none; background: none; }
+/* Blend the approved studio photograph into both theme backgrounds without changing the orbit or layout. */
+.pda-signature-portrait-core[data-image="true"] .pda-hero-portrait-image { mask-image: radial-gradient(ellipse 77% 76% at 50% 46%, #000 55%, transparent 100%); }
 .pda-signature-portrait-core[data-image="true"]::before { content: none; }
 .pda-hero-portrait-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
 .pda-film-screenshot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

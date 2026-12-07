@@ -70,7 +70,8 @@ export const mNatsir = {
     "Confirm client/owner permission and exact personal responsibilities.",
     "Do not copy article text, portraits, CV or other third-party materials into this repository.",
     "No measured Lighthouse/CWV, search ranking, or deployment outcome verified.",
-    "Owner confirmed primary-contributor and full-stack responsibility on 2026-12-07. Specific team context, permission, claims and media remain subject to review; this is not sole-authorship or formal team-lead confirmation."
+    "Owner confirmed primary-contributor and full-stack responsibility on 2026-12-07. Specific team context, permission, claims and media remain subject to review; this is not sole-authorship or formal team-lead confirmation.",
+    "Owner-authorized legacy portfolio screenshots copied at pinned revision 5a2d2e1; visible image content and metadata chunks reviewed. Project-level release approval, unverified displayed metrics, demo-data context and third-party rights remain subject to review. Only selected images included; project remains draft."
   ],
   "status": "draft",
   "repositoryUrl": "https://github.com/Maximust27/M-Natsir",
@@ -80,7 +81,26 @@ export const mNatsir = {
   "publishedLocales": [],
   "selected": false,
   "featured": false,
-  "assets": [],
+  "assets": [
+    {
+      "src": "/images/projects/m-natsir/landing.webp",
+      "width": 1200,
+      "height": 648,
+      "alt": {
+        "en": "Financial Intelligence Hub homepage",
+        "id": "Halaman utama Financial Intelligence Hub",
+        "de": "Startseite des Financial Intelligence Hub",
+        "ja": "Financial Intelligence Hub のトップページ"
+      },
+      "caption": {
+        "en": "Financial Intelligence Hub homepage",
+        "id": "Halaman utama Financial Intelligence Hub",
+        "de": "Startseite des Financial Intelligence Hub",
+        "ja": "Financial Intelligence Hub のトップページ"
+      },
+      "publicationApproved": true
+    }
+  ],
   "publicationApproved": false,
   "contributionConfirmed": true,
   "translationReviewedLocales": [],
