@@ -26,6 +26,10 @@
   --stack-loose: var(--space-6);
   --control-gap: var(--space-2);
   --control-min: 2.75rem;
+  --dropdown-min: var(--space-40);
+  --dropdown-max: 20rem;
+  --dropdown-menu-height: min(18rem, 50dvh);
+  --dropdown-padding: var(--space-3);
   --nav-offset: 4.5rem;
   --radius-xs: .5rem;
   --radius-sm: .75rem;
@@ -82,7 +86,7 @@
   --color-focus: #c5e2d0;
   --shadow-raised: 0 8px 32px rgb(0 0 0 / .25);
 }
-/* System preference until the persistent theme provider is introduced. */
+/* System preference is intentionally resolved by CSS, including live OS changes. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]), :root[data-theme="system"] {
     color-scheme: dark;

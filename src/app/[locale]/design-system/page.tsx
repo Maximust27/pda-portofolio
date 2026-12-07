@@ -111,7 +111,7 @@ export default async function DesignSystemPage({ params }: { params: Promise<{ l
             <MediaFrame id="media-specimen" caption="Decorative test surface, not a real project screenshot." shape="lg">
               <div className="pda-panel aspect-video flex items-center justify-center type-h3">PDA. / Media</div>
             </MediaFrame>
-            <p className="type-caption text-secondary-text">Squircle uses native corner-shape when supported; border-radius is the fallback. Change appearance using the theme selector and switch locale to test routing. System follows OS preference.</p>
+            <p className="type-caption text-secondary-text">Squircle uses native corner-shape when supported; border-radius is the fallback. Change appearance using the reusable Dropdown above and switch locale to test routing. System follows OS preference. Test the menu with arrow keys, Escape, Tab, and pointer/touch.</p>
             </Stack>
           </Stack>
         </Container>

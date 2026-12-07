@@ -54,3 +54,16 @@ Check build output: all four locale homepage paths should be prerendered, not dy
 ### Next phase — 02
 
 After Phase 01B validation and review: audit public project repositories and existing portfolio, document evidence and contributions, select strongest nonredundant work, identify missing project assets, then build typed content manifest and case-study structure. Do not invent screenshots, metrics or personal claims.
+
+### Phase 01B follow-up — theme script compatibility and Dropdown
+
+The owner reported a React console error from next-themes 0.4.6 with Next.js 16.5.0 / React 19.3.1. Upstream issues #385, #387 and #397 document the script-rendering problem, including locale layout remounts. The blueprint allows an equivalent lightweight theme implementation.
+
+- Replaced the active next-themes provider with the internal PDA theme store, preserving the existing `pda-theme` localStorage key and system/light/dark preferences. The root data-theme now stores the preference (system/light/dark), not the resolved theme. CSS resolves system live via prefers-color-scheme. No runtime request data or new dependencies.
+- The fixed bootstrap is emitted with Next.js `useServerInsertedHTML` during initial server rendering, not returned as a client script element. The client store uses useSyncExternalStore, restores the current preference on locale remount and listens for cross-tab storage updates. Blocked storage degrades to an in-session choice.
+- `Dropdown` is a reusable client choice-menu primitive with icon slots, checked item, balanced horizontal padding, keyboard arrows/Home/End/Enter/Space/Escape/Tab, typeahead, and outside dismissal. ThemeSwitcher uses it. The design is driven by existing tokens and squircle fallback. No language links were replaced: real hrefs remain important for navigation and crawlability.
+- The superseded next-themes package is left installed in package.json and lockfile for now; remove with `npm uninstall next-themes` on a real npm checkout after this fix is validated, committing both files. No hand-edited lockfile.
+- Review the popup near viewport edges before integrating into final navigation; this baseline is anchored below the trigger and does not yet implement collision-aware placement.
+- Validation pending: lint, typegen/types, production build; hard refresh and client-switch all locales with DevTools open; assert no script warning, no hydration error, no visible flash; theme persistence, cross-tab sync, OS change in system mode, blocked storage fallback. Test dropdown with mouse, touch, keyboard and a screen reader, including reduced motion, 320px viewport and both themes. Confirm static rendering remains intact.
+
+References: https://github.com/pacocoursey/next-themes/issues/385, https://github.com/pacocoursey/next-themes/issues/387, https://github.com/pacocoursey/next-themes/issues/397, https://nextjs.org/docs/app/guides/css-in-js (server HTML insertion).

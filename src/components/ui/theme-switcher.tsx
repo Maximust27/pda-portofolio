@@ -1,11 +1,9 @@
 "use client";
 
-import { useId, useSyncExternalStore } from "react";
-import { useTheme } from "next-themes";
-
-const subscribe = () => () => {};
-const clientSnapshot = () => true;
-const serverSnapshot = () => false;
+import { Monitor, Moon, Sun } from "lucide-react";
+import { useTheme } from "@/components/providers/theme-provider";
+import { Dropdown, type DropdownOption } from "@/components/ui/dropdown";
+import type { ThemePreference } from "@/lib/theme";
 
 type ThemeLabels = {
   theme: string;
@@ -15,26 +13,12 @@ type ThemeLabels = {
 };
 
 export function ThemeSwitcher({ labels }: { labels: ThemeLabels }) {
-  const id = useId();
-  const mounted = useSyncExternalStore(subscribe, clientSnapshot, serverSnapshot);
   const { theme, setTheme } = useTheme();
-  const preference = mounted && (theme === "light" || theme === "dark") ? theme : "system";
+  const options: DropdownOption<ThemePreference>[] = [
+    { value: "system", label: labels.system, icon: <Monitor /> },
+    { value: "light", label: labels.light, icon: <Sun /> },
+    { value: "dark", label: labels.dark, icon: <Moon /> },
+  ];
 
-  return (
-    <div className="pda-stack" data-gap="tight">
-      <label className="type-label" htmlFor={id}>{labels.theme}</label>
-      <select
-        id={id}
-        className="pda-select squircle type-control pda-transition"
-        data-shape="control"
-        disabled={!mounted}
-        value={preference}
-        onChange={(event) => setTheme(event.currentTarget.value)}
-      >
-        <option value="system">{labels.system}</option>
-        <option value="light">{labels.light}</option>
-        <option value="dark">{labels.dark}</option>
-      </select>
-    </div>
-  );
+  return <Dropdown label={labels.theme} value={theme} options={options} onChange={setTheme} />;
 }
