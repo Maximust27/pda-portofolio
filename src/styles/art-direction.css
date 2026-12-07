@@ -1,0 +1,82 @@
+/* Internal composition study. Lighting derives from shared semantic theme tokens. */
+.pda-art-direction { overflow: clip; }
+.pda-art-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-3); }
+.pda-spatial-scene { --scene-x: 0; --scene-y: 0; --scene-scroll: 0; position: relative; isolation: isolate; }
+.pda-art-frame-lines { display: block; min-block-size: var(--space-2); border: 1px solid var(--color-line); background: repeating-linear-gradient(0deg, transparent 0 8px, var(--color-line) 8px 9px); }
+.pda-art-manifesto-inner { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; text-align: center; gap: var(--grid-gap); padding-block-start: var(--space-12); }
+.pda-art-manifesto-inner h2 { max-inline-size: 22ch; margin-inline: auto; }
+.pda-art-rule { display: none; height: 1px; background: var(--color-line); }
+.pda-art-feature { padding-block-start: var(--space-12); border-block-start: 1px solid var(--color-line); }
+.pda-art-feature-scene { min-block-size: clamp(21rem, 55vw, 39rem); display: grid; align-items: end; margin-block-start: var(--space-4); overflow: clip; background: var(--color-surface); border: 1px solid var(--color-line); perspective: var(--art-perspective); }
+.pda-art-feature-back { position: absolute; inset: 0; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--color-accent) 18%, var(--color-surface)), var(--color-bg)); }
+.pda-art-feature-back span { font-size: var(--art-display-mark); color: var(--color-muted); opacity: .28; }
+.pda-art-feature-panels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); position: relative; align-self: center; padding: var(--panel-padding); transform-style: preserve-3d; }
+.pda-art-feature-panel { display: grid; gap: var(--space-2); grid-template-rows: auto 1fr auto; aspect-ratio: 4 / 5; min-inline-size: 0; padding: var(--space-3); border: 1px solid var(--color-control-border); background: var(--color-surface-raised); box-shadow: var(--shadow-raised); overflow-wrap: anywhere; }
+.pda-art-feature-panel[data-panel="1"] { transform: translate3d(calc(var(--scene-scroll) * var(--space-6)), var(--space-6), calc(-1 * var(--space-6))) rotateY(18deg); }
+.pda-art-feature-panel[data-panel="2"] { transform: translate3d(calc(var(--scene-x) * var(--space-2)), calc(var(--scene-scroll) * var(--space-4)), var(--space-6)); }
+.pda-art-feature-panel[data-panel="3"] { transform: translate3d(calc(var(--scene-scroll) * -1 * var(--space-6)), var(--space-6), calc(-1 * var(--space-6))) rotateY(-18deg); }
+.pda-art-feature-title { z-index: 2; position: relative; padding: var(--panel-padding); background: linear-gradient(transparent, var(--color-bg)); }
+.pda-art-caption { padding-block: var(--space-2); }
+.pda-art-feature-info { margin-block-start: var(--stack-loose); align-items: start; }
+.pda-art-work { border-block-start: 1px solid var(--color-line); }
+.pda-art-about-grid { align-items: center; }
+.pda-art-about-specimen { display: grid; align-content: center; justify-items: center; text-align: center; gap: var(--space-2); aspect-ratio: 4 / 3; background: radial-gradient(ellipse at 80% 20%, color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)), var(--color-bg)); border-block: 1px solid var(--color-line); color: var(--color-muted); }
+.pda-art-about-specimen .wordmark { font-size: var(--art-display-mark); line-height: 1; }
+.pda-art-contact { border-block-start: 1px solid var(--color-line); padding-block-end: var(--space-6); }
+@media (min-width: 768px) {
+  .pda-art-manifesto-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 8fr) minmax(0, 1fr); }
+  .pda-art-rule { display: block; }
+}
+@media (min-width: 1024px) {
+  .pda-art-feature-panels { inline-size: 78%; margin-inline: auto; }
+  .pda-art-feature-panel { aspect-ratio: 5 / 4; }
+}
+@media (max-width: 767px) {
+  .pda-art-feature-panels { grid-template-columns: 1fr 1fr; }
+  .pda-art-feature-panel[data-panel="1"], .pda-art-feature-panel[data-panel="2"], .pda-art-feature-panel[data-panel="3"] { transform: none; aspect-ratio: auto; min-block-size: var(--space-20); }
+  .pda-art-feature-panel[data-panel="3"] { grid-column: 1 / -1; }
+}
+@media (hover: hover) and (pointer: fine) { .pda-art-index-row:hover { background: var(--color-surface); } }
+@media (prefers-reduced-motion: reduce) { .pda-spatial-scene { --scene-x: 0 !important; --scene-y: 0 !important; --scene-scroll: 0 !important; } }
+
+/* 03B iteration: the scene changes composition during ordinary scrolling. */
+.pda-spatial-scene { --scene-progress: 0; }
+.pda-art-manifesto { background: var(--color-accent); color: var(--color-on-accent); }
+.pda-art-manifesto > .pda-container > .type-code { color: inherit; }
+.pda-art-manifesto-scene { overflow: clip; }
+.pda-art-manifesto-ghost { position: absolute; inset-inline: 0; inset-block-start: 50%; text-align: center; font-size: var(--art-display-mark); line-height: 1; opacity: .08; pointer-events: none; transform: translate3d(calc(var(--scene-scroll) * var(--space-20)), -50%, 0); }
+.pda-art-manifesto-inner { position: relative; z-index: 1; }
+.pda-art-manifesto .pda-art-rule { background: currentColor; opacity: .45; }
+.pda-art-feature-track { margin-block-start: var(--space-4); }
+.pda-art-feature-track .pda-art-feature-scene { margin-block-start: 0; }
+.pda-art-feature-aperture { position: absolute; inset: 10% 18%; border: 1px solid var(--color-line); border-radius: 50%; transform: scale(calc(.7 + var(--scene-progress) * .6)); opacity: .55; }
+.pda-art-feature-meter { position: absolute; z-index: 3; inset-block-start: var(--space-4); inset-inline-end: var(--space-4); display: flex; align-items: center; gap: var(--space-1); pointer-events: none; }
+.pda-art-feature-meter span { inline-size: var(--space-8); block-size: 2px; background: var(--color-control-border); position: relative; overflow: hidden; }
+.pda-art-feature-meter span::after { content: ""; position: absolute; inset: 0; background: var(--color-accent); transform-origin: left; transform: scaleX(clamp(0, calc(var(--scene-progress) * 3), 1)); }
+.pda-art-feature-meter span:nth-child(2)::after { transform: scaleX(clamp(0, calc(var(--scene-progress) * 3 - 1), 1)); }
+.pda-art-feature-meter span:nth-child(3)::after { transform: scaleX(clamp(0, calc(var(--scene-progress) * 3 - 2), 1)); }
+.pda-art-contact-grid { align-items: start; }
+@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .pda-art-feature-track[data-scene-ready="true"] { min-block-size: var(--art-feature-track); }
+  .pda-art-feature-track[data-scene-ready="true"] .pda-art-feature-scene { position: sticky; inset-block-start: calc(var(--nav-offset) + var(--space-2)); min-block-size: max(25rem, var(--art-feature-stage)); }
+  .pda-art-feature-track[data-scene-ready="true"] .pda-art-feature-panels { inline-size: 90%; }
+  .pda-art-feature-track[data-scene-ready="true"] .pda-art-feature-panel[data-panel="1"] {
+    transform: translate3d(calc((1 - var(--scene-progress)) * var(--space-32)), calc((1 - var(--scene-progress)) * var(--space-12)), calc((1 - var(--scene-progress)) * -1 * var(--space-20))) rotateY(calc(34deg * (1 - var(--scene-progress)))) rotateZ(calc(-6deg * (1 - var(--scene-progress))));
+  }
+  .pda-art-feature-track[data-scene-ready="true"] .pda-art-feature-panel[data-panel="2"] {
+    transform: translate3d(calc(var(--scene-x) * var(--space-2)), calc((1 - var(--scene-progress)) * -1 * var(--space-6)), calc((1 - var(--scene-progress)) * var(--space-10))) scale(calc(1.12 - var(--scene-progress) * .12));
+    z-index: 1;
+  }
+  .pda-art-feature-track[data-scene-ready="true"] .pda-art-feature-panel[data-panel="3"] {
+    transform: translate3d(calc((1 - var(--scene-progress)) * -1 * var(--space-32)), calc((1 - var(--scene-progress)) * var(--space-12)), calc((1 - var(--scene-progress)) * -1 * var(--space-20))) rotateY(calc(-34deg * (1 - var(--scene-progress)))) rotateZ(calc(6deg * (1 - var(--scene-progress))));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pda-spatial-scene { --scene-progress: 1 !important; }
+  .pda-art-manifesto-ghost { transform: translateY(-50%); }
+  .pda-art-feature-aperture { transform: none; }
+  .pda-art-feature-meter { display: none; }
+}
+@media (max-width: 1023px), (max-height: 699px) { .pda-art-feature-meter { display: none; } }
+.pda-art-feature-track:not([data-scene-ready="true"]) .pda-art-feature-meter { display: none; }
+

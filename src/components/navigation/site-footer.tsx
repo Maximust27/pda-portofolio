@@ -3,16 +3,17 @@ import { ArrowUpRight } from "lucide-react";
 import { Cluster, Container, EditorialGrid, GridItem, Stack } from "@/components/layout/primitives";
 import type { NavigationItem } from "./site-header";
 
-export function SiteFooter({ homeHref, homeLabel, navigationLabel, items, brandLine, githubLabel }: {
+export function SiteFooter({ homeHref, homeLabel, navigationLabel, items, brandLine, githubLabel, revealMark = false }: {
   homeHref: string;
   homeLabel: string;
   navigationLabel: string;
   items: readonly NavigationItem[];
   brandLine: string;
   githubLabel: string;
+  revealMark?: boolean;
 }) {
   return (
-    <footer className="pda-site-footer">
+    <footer className="pda-site-footer" data-variant={revealMark ? "reveal" : undefined}>
       <Container>
         <Stack gap="loose">
           <EditorialGrid>
@@ -29,6 +30,7 @@ export function SiteFooter({ homeHref, homeLabel, navigationLabel, items, brandL
               </nav>
             </GridItem>
           </EditorialGrid>
+          {revealMark && <div className="pda-footer-giant-mark wordmark" aria-hidden="true">PDA.</div>}
           <Cluster className="pda-footer-meta" gap="tight">
             <span className="type-caption text-secondary-text">© Pradipa D Ahnaf</span>
             <span className="type-code text-secondary-text">PDA. / WEB ENGINEERING</span>

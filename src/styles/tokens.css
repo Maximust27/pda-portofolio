@@ -32,6 +32,23 @@
   --dropdown-padding: var(--space-3);
   --nav-offset: 4.5rem;
   --nav-menu-max: 24rem;
+  /* Art-directed spatial composition, not a second UI scale. */
+  --art-perspective: 70rem;
+  /* Signature hero B — art-directed scene geometry, not another UI scale. */
+  --signature-scene-height: clamp(20rem, 88vw, 32rem);
+  --signature-orbit-radius: clamp(6.5rem, 24vw, 13rem);
+  --deck-height: clamp(11rem, 28svh, 19rem);
+  --deck-step-space: clamp(15rem, 54svh, 32rem);
+  --art-feature-stage: min(72svh, 48rem);
+  --art-feature-track: max(34rem, 128svh);
+  --art-film-travel: var(--space-20);
+  --field-padding: var(--space-3);
+  --textarea-min: var(--space-32);
+  --art-depth: var(--space-12);
+  --art-stage-min: clamp(32rem, 65svh, 50rem);
+  --art-portrait-ratio: 3 / 4;
+  --art-ribbon-height: var(--space-32);
+  --art-display-mark: clamp(5rem, 18vw, 19rem);
   --hero-space: clamp(var(--space-12), 6vw, var(--space-24));
   --portrait-ratio: 4 / 5;
   --feature-ratio: 16 / 9;

@@ -43,7 +43,7 @@ export function MenuDisclosure({ label, children }: { label: string; children: R
         <span>{label}</span>
         <ChevronDown aria-hidden="true" className="pda-nav-chevron" />
       </summary>
-      <div className="pda-nav-panel squircle pda-stack" data-shape="md" data-gap="loose">
+      <div data-lenis-prevent className="pda-nav-panel squircle pda-stack" data-shape="md" data-gap="loose">
         {children}
       </div>
     </details>

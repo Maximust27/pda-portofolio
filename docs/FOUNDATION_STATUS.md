@@ -86,3 +86,39 @@ Owner decision (2026-12-07): Selected Work contains exactly five launch candidat
 ### Phase 03 — Navigation and visual prototype
 
 PR #3 was merged at 5c99d36, including the owner-confirmed five-project selection. See [VISUAL_PROTOTYPE.md](VISUAL_PROTOTYPE.md) for the development-only four-locale hero, navigation/footer, five-project index and representative Flowmerce case study. Approved portrait/screenshots, contribution confirmation and visual review remain pending. No public project pages or additional dependencies were introduced. Lint, typecheck, production build and browser testing have not been executed by the connector. Phase 01B hard-refresh twitch remains a profiling item.
+
+### Phase 03B — High-fidelity art direction
+
+PR #4 merged at 772de3b. The owner clarified that the structural prototype is not the final layout and agreed to a 2.5D-led art direction with targeted Three.js evaluated for Engineering Film. Original image references and sampled Komlabs recording were inspected. See [ART_DIRECTION.md](ART_DIRECTION.md) for the interactive internal study. Portrait/screenshots, art review, build/browser checks and final GSAP/Motion/WebGL are pending. No new dependencies or published drafts.
+
+### 03B iteration — stronger scroll choreography and contact
+
+Owner requested more visual impact, smooth scrolling and a legacy-style email form. Added a native-scroll sticky feature composition study, eased spatial motion, native anchor smoothing, accent manifesto, reusable four-locale FormSubmit contact form with native POST fallback and explicit privacy disclosure. Registry DNS failed in execution environment, so no dependency or lockfile changes; owner npm install of lenis/gsap/motion is the next integration prerequisite. Browser/build, email activation/delivery, and approved portrait/screenshots remain pending. No email submitted by the connector.
+
+### 03B iteration — scroll deck, ribbon and footer
+
+Owner installed Lenis/GSAP/Motion. Integrated Lenis and ScrollTrigger, scroll-driven reversible five-project deck, responsive full-width right-to-left ribbon with pause, and measured footer reveal. No new dependencies or real images. Old hover-based index retired. Static, reduced-motion and compact-height fallback, contact form and navigation retained. Local build/browser validation pending; PR #5 remains review-only.
+
+### 03B correction — foreground footer overlay
+
+Owner clarified with two Komlabs screenshots that footer must rise above the final main section, not reveal from behind it, and reported stuttering. Replaced FooterReveal with FooterOverlay; footer remains normal-flow foreground, closing Contact chapter briefly sticks with a measured top and compensated overlap. No footer scroll listener or animation loop; focus and reduced-motion/compact fallback. Standalone Chromium geometry specimen checked; actual Next.js build/browser and performance profiling remain pending. Lenis and other creative scenes unchanged.
+
+### 03B refinement — delayed footer overlap
+
+Owner requested ordinary footer entry until half visible, then foreground overlap. Adjusted measured sticky inset and overlap travel, retaining native footer flow, total scroll height, focus and compact/reduced-motion fallback. Standalone Chromium geometry assertions passed in eight viewport/content/preference combinations; complete Next.js build, browser and Lenis profiling remain pending. No dependency changes.
+
+### 03C — experimental signature hero B
+
+Added independent development-only /{locale}/prototype/signature-hero, sharing the existing experience below hero A. Ten CSS 3D tangent faces form a five-project repeating orbit; themed lighting, central graphic placeholder, opening, pointer and scroll choreography. No new dependencies, no WebGL, no actual portrait/project images, no final art approval. Full build/browser/performance checks pending. PR #5 remains open.
+
+### 03C refinement — lighter portrait-first orbit
+
+Hero B selected for further review. Lower/thinner transparent orbit with distinct front/rear opacity and reduced pitch; actual portrait and screenshots pending. Both A and B already shared the latest footer; added route/locale remount key and measurement on layout, fonts and page restoration to avoid stale geometry. The 50% overlap contract is unchanged. Source integration checked; reported footer behavior and complete visual/build validation require local testing.
+
+### 03C — first-screen fit
+
+Hero B now fills the initial viewport with header/notice included, using measured header height and natural notice layout instead of the capped stage-height estimate. Short/compact layouts may grow without clipping content. Hero A and closing overlay remain unchanged. Local visual/build check pending; no dependency changes.
+
+### 03C — owner selects signature hero
+
+Owner approved B and retired A. One art-direction implementation at `/{locale}/prototype/signature-hero`; previous art-direction URL is a development-only redirect. Removed A markup/styles and comparison controls, retained structural specimen separately. No dependency or lower-section changes. Local lint/type/build/browser checks remain pending before merging PR #5.

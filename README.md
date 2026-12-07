@@ -27,3 +27,9 @@ npm run build
 Read [Master Blueprint](docs/PDA_MASTER_BLUEPRINT.md), [foundation delivery log](docs/FOUNDATION_STATUS.md) and [AGENTS.md](AGENTS.md) before implementation. The final portfolio and deployment are not yet complete. No public asset license is implied by repository visibility; do not publish unapproved personal or third-party assets.
 
 On Windows, stop the development server before reinstalling dependencies to avoid locked native modules.
+
+Approved signature hero art-direction preview (development only): http://localhost:3000/en/prototype/signature-hero. See [art direction notes](docs/ART_DIRECTION.md).
+
+Contact form: the art-direction preview reuses the legacy FormSubmit recipient. Optional public `NEXT_PUBLIC_FORMSUBMIT_ID` can select the provider's opaque form ID. No private mail key is needed. Verify activation, delivery and provider verification before launch. See docs/ART_DIRECTION.md for the Lenis dependency handoff.
+
+Hero A is retired. Old art-direction preview URLs redirect to the selected signature hero in development. Actual approved media and local validation remain pending.
