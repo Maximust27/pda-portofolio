@@ -66,7 +66,6 @@
   },
   "artDirection": {
     "open": "Art-Direction-Vorschau öffnen",
-    "compare": "Strukturprototyp vergleichen",
     "notice": "Interne Art Direction · 03B · Medienfreigabe ausstehend",
     "chapter": "01 / Identität",
     "role": "Software Engineer",
@@ -112,9 +111,7 @@
     "directEmail": "Direkte E-Mail"
   },
   "signatureHero": {
-    "open": "Signature-Hero B ausprobieren",
-    "back": "Hero A vergleichen",
-    "notice": "Experimenteller Hero B · 03C",
+    "notice": "Signature-Hero · Interne Vorschau · Medienfreigabe ausstehend",
     "portrait": "Porträtplatzhalter — Originalfoto ausstehend",
     "film": "Engineering Film · Orbitstudie",
     "media": "Typografische Studien · Projektbilder ausstehend",

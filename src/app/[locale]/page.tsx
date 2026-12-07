@@ -24,7 +24,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <FoundationControls locale={locale} path="/" />
             {process.env.NODE_ENV === "development" && (
               <Stack gap="tight">
-                <Link href={localizedPath(locale, "/prototype/art-direction")} className="pda-link type-control">{art("open")} →</Link>
+                <Link href={localizedPath(locale, "/prototype/signature-hero")} className="pda-link type-control">{art("open")} →</Link>
                 <Link href={localizedPath(locale, "/prototype")} className="pda-link type-control">{t("prototype")} →</Link>
                 <Link href={localizedPath(locale, "/design-system")} className="pda-link type-control">{t("preview")} →</Link>
               </Stack>

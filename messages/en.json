@@ -66,7 +66,6 @@
   },
   "artDirection": {
     "open": "Open art direction preview",
-    "compare": "Compare structural prototype",
     "notice": "Internal art direction · 03B · Media pending approval",
     "chapter": "01 / Identity",
     "role": "Software Engineer",
@@ -112,9 +111,7 @@
     "directEmail": "Email directly"
   },
   "signatureHero": {
-    "open": "Try signature hero B",
-    "back": "Compare hero A",
-    "notice": "Experimental hero B · 03C",
+    "notice": "Signature hero · Internal preview · Media pending approval",
     "portrait": "Portrait placeholder — original photo pending",
     "film": "Engineering Film · orbit study",
     "media": "Typographic specimens · actual project images pending",

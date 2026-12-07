@@ -29,7 +29,7 @@ export default async function PrototypePage({ params }: { params: Promise<{ loca
   return (
     <PrototypeShell locale={locale} path="/prototype">
       <main id="main-content" tabIndex={-1}>
-        <Container><div className="pda-preview-notice pda-cluster" data-gap="tight"><p className="type-caption text-secondary-text">{t("notice")}</p><a className="pda-link type-control" href={localizedPath(locale, "/prototype/art-direction")}>{art("open")} →</a></div></Container>
+        <Container><div className="pda-preview-notice pda-cluster" data-gap="tight"><p className="type-caption text-secondary-text">{t("notice")}</p><a className="pda-link type-control" href={localizedPath(locale, "/prototype/signature-hero")}>{art("open")} →</a></div></Container>
         <Section className="pda-hero" aria-labelledby="hero-title">
           <Container>
             <EditorialGrid className="pda-hero-grid">

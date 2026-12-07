@@ -25,3 +25,7 @@ Approve visual direction and assets, then implement public routes, published pro
 ## Phase 03B comparison
 
 Original references were reopened in Phase 03B. A separate interactive composition study is available at /{locale}/prototype/art-direction. See [ART_DIRECTION.md](ART_DIRECTION.md). The earlier structural prototype is not the final art direction.
+
+## 03C owner selection
+
+The owner selected Signature Hero B. The current art-direction preview is `/{locale}/prototype/signature-hero`; the previous `/prototype/art-direction` redirects to it in development. The structural prototype remains a separate engineering specimen, not a competing hero design.

@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -15,7 +15,7 @@ import { SignatureHero } from "@/features/portfolio-preview/signature-hero";
 import { localizedPath } from "@/i18n/paths";
 import { routing } from "@/i18n/routing";
 
-export async function ArtDirectionExperience({ params, variant }: { params: Promise<{ locale: string }>; variant: "original" | "signature" }) {
+export async function ArtDirectionExperience({ params }: { params: Promise<{ locale: string }> }) {
   if (process.env.NODE_ENV !== "development") notFound();
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -55,56 +55,23 @@ export async function ArtDirectionExperience({ params, variant }: { params: Prom
     action: project.featureCandidate ? p("caseStudy") : p("source"),
   }));
 
-  const signature = variant === "signature";
-  const path = signature ? "/prototype/signature-hero" : "/prototype/art-direction";
-
   const notice = (
-    <Container><div className="pda-art-notice"><p className="type-caption text-secondary-text">{signature ? hero("notice") : t("notice")}</p><Cluster gap="tight"><a className="pda-link type-control" href={localizedPath(locale, "/prototype")}>{t("compare")} ↗</a><a className="pda-link type-control" href={localizedPath(locale, signature ? "/prototype/art-direction" : "/prototype/signature-hero")}>{signature ? hero("back") : hero("open")} ↗</a></Cluster></div></Container>
+    <Container>
+      <div className="pda-art-notice">
+        <p className="type-caption text-secondary-text">{hero("notice")}</p>
+      </div>
+    </Container>
   );
 
   return (
-    <PrototypeShell locale={locale} path={path}>
+    <PrototypeShell locale={locale} path="/prototype/signature-hero">
       <MotionRuntime />
       <main id="main-content" tabIndex={-1} className="pda-art-direction">
-        {signature ? (
-          <SignatureHero notice={notice} projects={projects.map(({ slug, title }) => ({ slug, title }))} labels={{
-            chapter: t("chapter"), role: t("role"), focus: t("focus"),
-            portrait: hero("portrait"), film: hero("film"), media: hero("media"),
-            scroll: hero("scroll"), explore: p("explore"), contact: p("contact"),
-          }} />
-        ) : (
-        <>
-        {notice}
-        <section className="pda-art-hero" aria-labelledby="art-hero-name">
-          <SpatialScene className="pda-art-hero-scene">
-            <Container className="pda-art-hero-grid">
-              <div className="pda-art-hero-title">
-                <p className="type-code text-secondary-text">{t("chapter")} — PDA.</p>
-                <h1 id="art-hero-name" className="type-display-hero pda-identity-name">Pradipa <span>D Ahnaf</span></h1>
-                <p className="type-lead">{t("focus")}</p>
-              </div>
-              <figure className="pda-art-portrait">
-                <div className="pda-art-portrait-aperture" aria-hidden="true"><span className="pda-art-portrait-mark wordmark">PDA.</span></div>
-                <figcaption className="pda-art-portrait-caption type-caption">{t("portrait")}</figcaption>
-                <div className="pda-art-film" aria-hidden="true">
-                  {projects.map((project, index) => (
-                    <div key={project.slug} className="pda-art-film-frame" data-frame={index + 1}>
-                      <span className="type-caption">PDA. / 0{index + 1}</span><span className="pda-art-frame-lines" /><span className="type-label">{project.title}</span>
-                    </div>
-                  ))}
-                </div>
-              </figure>
-              <div className="pda-art-hero-role">
-                <p className="type-display-section">{t("role")}</p>
-                <p className="type-caption text-secondary-text">{t("film")}</p>
-                <Cluster gap="tight"><ActionLink href="#work">{p("explore")}<ArrowDown aria-hidden="true" /></ActionLink><ActionLink variant="secondary" href="#contact">{p("contact")}<ArrowUpRight aria-hidden="true" /></ActionLink></Cluster>
-              </div>
-            </Container>
-          </SpatialScene>
-          <Container className="pda-art-notice"><span className="type-code text-secondary-text">01 — 05 / PDA.</span><span className="type-caption text-secondary-text">{t("placeholder")}</span></Container>
-        </section>
-        </>
-        )}
+        <SignatureHero notice={notice} projects={projects.map(({ slug, title }) => ({ slug, title }))} labels={{
+          chapter: t("chapter"), role: t("role"), focus: t("focus"),
+          portrait: hero("portrait"), film: hero("film"), media: hero("media"),
+          scroll: hero("scroll"), explore: p("explore"), contact: p("contact"),
+        }} />
         <Section id="manifesto" className="pda-art-manifesto" aria-labelledby="art-manifesto-title">
           <Container>
             <p className="type-code text-secondary-text">{t("manifestoChapter")}</p>

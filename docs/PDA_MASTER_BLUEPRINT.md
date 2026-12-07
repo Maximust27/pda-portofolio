@@ -859,3 +859,7 @@ Selected Work must automatically advance through the five projects as the visito
 ### Owner decision — experimental signature hero (03C)
 
 Preserve hero A as comparison and explore hero B on a separate internal route. Aim for an unframed central portrait, continuous film orbit, opening choreography, pointer depth and scroll handoff to manifesto. Keep actual identity and navigation in HTML, respect static/reduced-motion fallbacks and avoid additional scroll ownership. Approved portrait and project images remain required. Evaluate native CSS 3D first, then Three.js/R3F only with real assets and npm-generated lockfile. No final approval implied.
+
+### Owner decision — signature hero selected (supersedes 03C experiment)
+
+Use Hero B as the sole art direction for future homepage development. Retire Hero A and its comparison controls. Preserve first-viewport composition, lower translucent film, all five projects, scroll stack, continuous ribbon, contact form, and delayed foreground footer overlap. The earlier structural prototype remains an internal specimen. Actual portrait/project imagery and production content still require approval and validation.

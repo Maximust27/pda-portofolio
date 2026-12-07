@@ -118,3 +118,7 @@ Hero B selected for further review. Lower/thinner transparent orbit with distinc
 ### 03C — first-screen fit
 
 Hero B now fills the initial viewport with header/notice included, using measured header height and natural notice layout instead of the capped stage-height estimate. Short/compact layouts may grow without clipping content. Hero A and closing overlay remain unchanged. Local visual/build check pending; no dependency changes.
+
+### 03C — owner selects signature hero
+
+Owner approved B and retired A. One art-direction implementation at `/{locale}/prototype/signature-hero`; previous art-direction URL is a development-only redirect. Removed A markup/styles and comparison controls, retained structural specimen separately. No dependency or lower-section changes. Local lint/type/build/browser checks remain pending before merging PR #5.

@@ -66,7 +66,6 @@
   },
   "artDirection": {
     "open": "Buka pratinjau art direction",
-    "compare": "Bandingkan prototype struktur",
     "notice": "Art direction internal · 03B · Aset menunggu persetujuan",
     "chapter": "01 / Identitas",
     "role": "Software Engineer",
@@ -112,9 +111,7 @@
     "directEmail": "Email langsung"
   },
   "signatureHero": {
-    "open": "Coba signature hero B",
-    "back": "Bandingkan hero A",
-    "notice": "Eksperimen hero B · 03C",
+    "notice": "Signature hero · Pratinjau internal · Aset menunggu persetujuan",
     "portrait": "Slot portrait — foto asli menunggu persetujuan",
     "film": "Engineering Film · studi orbit",
     "media": "Studi tipografi · gambar project asli menunggu persetujuan",
