@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync, realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { resolve } from "node:path";
 import catalogModule from "../../.quality/content/projects/catalog.js";
@@ -70,7 +70,7 @@ test("media path validation rejects traversal, missing files and invalid dimensi
   try {
     mkdirSync(resolve(root, "images/projects"), { recursive: true });
     writeFileSync(resolve(root, "images/projects/fixture.webp"), "path-check-only");
-    assert.equal(media.assertLocalMedia("/images/projects/fixture.webp", 10, 10, "/images/projects/", root), resolve(root, "images/projects/fixture.webp"));
+    assert.equal(media.assertLocalMedia("/images/projects/fixture.webp", 10, 10, "/images/projects/", root), realpathSync(resolve(root, "images/projects/fixture.webp")));
     assert.throws(() => media.assertLocalMedia("/images/projects/../fixture.webp", 10, 10, "/images/projects/", root));
     assert.throws(() => media.assertLocalMedia("/images/projects/fixture.webp", 0, 10, "/images/projects/", root));
     assert.throws(() => media.assertLocalMedia("/images/projects/missing.webp", 10, 10, "/images/projects/", root));

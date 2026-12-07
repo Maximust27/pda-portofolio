@@ -22,7 +22,8 @@ if (assets.length) {
   // decoder for now; declare a direct dev dependency at the npm handoff.
   let sharp;
   try {
-    sharp = createRequire(require.resolve("next/package.json"))("sharp");
+    try { sharp = require("sharp"); }
+    catch { sharp = createRequire(require.resolve("next/package.json"))("sharp"); }
   } catch {
     throw new Error("Approved-media validation needs sharp. Install it with npm and commit the generated lockfile.");
   }
