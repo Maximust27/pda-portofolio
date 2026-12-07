@@ -76,3 +76,7 @@ The owner reported that the saved palette stays correct on hard refresh, but the
 - CSS uses the root data-theme preference to display only the correct value; inactive values use display:none. This makes the displayed value follow the same root preference as the palette before hydration. The generic Dropdown default rendering is unchanged. Interactive checked state continues to use the subscribed React store.
 - No extra scripts, storage reads, dependencies, cookies, skeletons, timers, hydration suppression or dynamic server rendering introduced.
 - Verify in production and development: set OS dark, choose Light, hard reload with cache disabled and CPU/network throttling; invert the combination, test System, all four locales, cross-tab changes and blocked storage. Check visible label/icon, accessible button name, checked item, background, console, and layout. Browser/build validation is pending.
+
+### Phase 02 — Content curation
+
+PR #2 was merged by the owner at 2bf9a71. The owner reported that saved theme and label behave acceptably, with a small hard-refresh twitch remaining; retain as a production profiling/polishing item. Build/browser test results remain unverified in this session. Phase 02 evidence review, draft localized project catalog, publication selectors and case study contract are documented in [PROJECT_AUDIT.md](PROJECT_AUDIT.md) and [CASE_STUDY_TEMPLATE.md](CASE_STUDY_TEMPLATE.md). No draft project routes or media are published. Owner review and local lint/type/build gates are pending.
