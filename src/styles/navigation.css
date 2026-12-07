@@ -30,6 +30,7 @@
 .pda-language-trigger svg { inline-size: var(--icon-sm); block-size: var(--icon-sm); flex-shrink: 0; }
 .pda-language-trigger .pda-language-chevron { inline-size: var(--icon-xs); block-size: var(--icon-xs); color: var(--color-muted); transition: transform var(--duration-fast) var(--ease-out); }
 .pda-language-disclosure[open] .pda-language-chevron { transform: rotate(180deg); }
+.pda-language-disclosure:not([open]) > .pda-language-panel { display: none; }
 .pda-language-panel {
   position: absolute; inset-block-start: calc(100% + var(--space-2)); inset-inline-end: 0;
   inline-size: min(15rem, calc(100vw - 2 * var(--page-gutter)));

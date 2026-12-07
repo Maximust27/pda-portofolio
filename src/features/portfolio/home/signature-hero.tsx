@@ -163,7 +163,7 @@ export function SignatureHero({ name, projects, labels, notice, portrait = null,
               <div className="pda-signature-camera" ref={camera}>
                 <div className="pda-signature-portrait-plane" data-cutout={hasCutout ? "true" : undefined} style={hasCutout ? { "--portrait-mask": `url("${portraitMask}")` } as CSSProperties : undefined}>
                   <div className="pda-signature-portrait-core" data-image={portrait ? "true" : undefined}>
-                    {portrait ? <Image className="pda-hero-portrait-image" src={portrait.src} alt="" width={portrait.width} height={portrait.height} sizes={hasCutout ? "(max-width: 767px) 85vw, 640px" : "(max-width: 767px) 75vw, 500px"} loading="eager" /> : <>
+                    {portrait ? <Image className="pda-hero-portrait-image" src={portrait.src} alt="" width={portrait.width} height={portrait.height} sizes={hasCutout ? "(max-width: 767px) 85vw, (max-width: 1023px) 75vw, 680px" : "(max-width: 767px) 75vw, 500px"} loading="eager" /> : <>
                     <div className="pda-signature-portrait-lines" />
                     <span className="pda-signature-portrait-monogram wordmark">PDA.</span>
                     <span className="pda-signature-portrait-registration type-code">01 / PDA.</span>

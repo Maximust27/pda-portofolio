@@ -152,3 +152,7 @@ Primary full-stack contribution confirmed for the five selected projects; no rel
 ### Phase 04B — actual media connected
 
 Owner-approved portrait and eight existing project screenshots are registered and checked into the content-finalization branch. All five local review stories have real covers; Flowmerce has four screenshots. Existing design and animation are unchanged except for portrait edge blending and removal of obsolete media-placeholder labels. Draft publication gates remain. Asset build/visual tests must pass before release.
+
+### Phase 04B — editorial flow and direct header controls
+
+Adapted actual source after owner feedback: full-bleed tonal hero, quiet typographic manifesto, real screenshot-led featured stage, lighter scroll deck, diagonal ribbon, portrait-led About, flat contact form and editorial footer. Shared header has direct language and theme controls and mobile navigation row. Existing media and data, Lenis/GSAP runtime, deck poses, footer geometry, publication states and dependencies retained. Core CI and local browser visual review remain required; Playwright remains pending dependency handoff.

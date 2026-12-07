@@ -19,6 +19,7 @@ test("theme survives refresh and language switch preserves the page", async ({ p
   await page.goto("/en/about");
   await expect(page.locator(".pda-nav-trigger")).toHaveCount(0);
   await expect(page.locator(".pda-language-trigger")).toBeVisible();
+  await expect(page.locator(".pda-header-nav a").first()).toBeVisible();
   await page.locator(".pda-header-controls .pda-dropdown-trigger").click();
   await page.getByRole("menuitemradio", { name: "Dark", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");

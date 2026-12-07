@@ -109,3 +109,27 @@ test("owner portrait and every reviewed project cover replace the actual placeho
   }
   await expect(page.getByText("Typographic specimens · actual project images pending", { exact: true })).toHaveCount(0);
 });
+
+test("editorial flow uses actual media, direct controls and intact content", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en");
+  await expect(page.locator(".pda-language-trigger")).toBeVisible();
+  await expect(page.locator(".pda-header-controls .pda-dropdown-trigger")).toBeVisible();
+  await expect(page.locator(".pda-nav-trigger")).toHaveCount(0);
+  await expect(page.locator(".pda-header-nav a")).toHaveCount(4);
+  await expect(page.locator(".pda-signature-intro")).toBeVisible();
+  await expect(page.locator(".pda-art-feature-cover img")).toHaveCount(1);
+  await expect(page.locator(".pda-art-about-portrait")).toHaveCount(1);
+  await expect(page.locator("[data-deck-step]")).toHaveCount(expected.length);
+  await expect(page.locator(".pda-contact-form")).toBeVisible();
+  await expect(page.locator(".pda-footer-giant-mark")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  const trigger = page.locator(".pda-language-trigger");
+  await trigger.focus();
+  await trigger.press("Enter");
+  await expect(page.locator(".pda-language-panel .pda-language-link")).toHaveCount(4);
+  await expect(page.locator(".pda-language-disclosure")).toHaveAttribute("open", "");
+  await trigger.press("Escape");
+  await expect(page.locator(".pda-language-disclosure")).not.toHaveAttribute("open", "");
+  await expect(trigger).toBeFocused();
+});
