@@ -841,3 +841,8 @@ Suggested initial milestone: establish repo, global design system, responsive pr
 **PDA. — Not just a portfolio. A demonstration of engineering.**
 
 End of baseline v1.0.0. Keep subsequent decisions traceable; do not treat proposed values as measured outcomes.
+
+
+### Owner decision — launch project selection (2026-12-07)
+
+The owner confirmed five Selected Work candidates for Home, in order: Flowmerce, SIPANDU, M-Natsir, EduTalent, and Marketplace Kampus. The Work archive will include the same five launch candidates once individually approved for publication. Flowmerce remains the proposed flagship; Marketplace Kampus emphasizes the two-sided campus marketplace rather than retail POS/inventory. The PDA. website itself remains a future case study, outside these five. See `docs/PROJECT_AUDIT.md` for evidence, outstanding review gates, and provisional feature rationale. This decision supersedes any earlier suggestion to keep Marketplace Kampus archive-only; it does not waive publication, contribution, translation, or asset review requirements.
