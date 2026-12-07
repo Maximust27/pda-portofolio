@@ -69,19 +69,20 @@ export const mNatsir = {
   "reviewNotes": [
     "Confirm client/owner permission and exact personal responsibilities.",
     "Do not copy article text, portraits, CV or other third-party materials into this repository.",
-    "No measured Lighthouse/CWV, search ranking, or deployment outcome verified."
+    "No measured Lighthouse/CWV, search ranking, or deployment outcome verified.",
+    "Owner confirmed primary-contributor and full-stack responsibility on 2026-12-07. Specific team context, permission, claims and media remain subject to review; this is not sole-authorship or formal team-lead confirmation."
   ],
   "status": "draft",
   "repositoryUrl": "https://github.com/Maximust27/M-Natsir",
   "evidenceReviewed": true,
-  "role": null,
+  "role": "Full-stack developer · Primary contributor",
   "teamContext": null,
   "publishedLocales": [],
   "selected": false,
   "featured": false,
   "assets": [],
   "publicationApproved": false,
-  "contributionConfirmed": false,
+  "contributionConfirmed": true,
   "translationReviewedLocales": [],
   "demoUrl": null,
   "copy": {

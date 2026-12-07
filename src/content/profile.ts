@@ -10,9 +10,10 @@ export type ApprovedPortrait = {
 
 // Only a final, owner-approved derivative belongs in the public repository.
 // Keep original photos, EXIF and draft résumés outside Git.
-export const profile: { name: string; github: string; contactEmail: string; portrait: ApprovedPortrait | null } = {
+export const profile: { name: string; github: string; linkedin: string; contactEmail: string; portrait: ApprovedPortrait | null } = {
   name: "Pradipa D Ahnaf",
   github: "https://github.com/Maximust27",
+  linkedin: "https://www.linkedin.com/in/pradipa-d-ahnaf-6794a9347",
   contactEmail: "pradipaanf16@gmail.com",
   portrait: null,
 };

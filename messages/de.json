@@ -25,7 +25,8 @@
     "primary": "Hauptnavigation",
     "footer": "Fußnavigation",
     "skip": "Zum Inhalt springen",
-    "github": "GitHub-Profil"
+    "github": "GitHub-Profil",
+    "experience": "Werdegang"
   },
   "prototype": {
     "notice": "Interner Prototyp · Phase 03 · Nicht zur Veröffentlichung",
@@ -142,5 +143,16 @@
     "projectDraft": "Interner Fallstudienentwurf · Beitrag und Bilder in Prüfung",
     "workDraft": "Interne Projektvorschau · Freigabe ausstehend",
     "backWork": "Zur Projektübersicht"
+  },
+  "career": {
+    "title": "Beruflicher Werdegang",
+    "intro": "Praktikum, Ausbildung, studentische Organisationen und fachliche Weiterbildung.",
+    "review": "Interne Prüfung · Daten und Aufgaben stammen aus dem früheren Lebenslauf und müssen bestätigt werden.",
+    "work": "Praktikum",
+    "education": "Ausbildung",
+    "organization": "Organisationen",
+    "certification": "Zertifikate & Kurse",
+    "competition": "Wettbewerbe",
+    "since": "Seit {date}"
   }
 }

@@ -144,3 +144,7 @@ Owner reported intermittent footer stutter. Source inspection found a whole-form
 ### Owner-approved baseline and current verification (2026-12-07)
 
 PR #7 merged into main at 7134c03. The owner confirmed the footer refinement feels good and locked the design/interaction baseline. Main quality job 146474970128 completed successfully: dependency installation, lint/type/unit/content checks, production build and production HTTP smoke tests passed. Chromium installation and both Playwright suites were skipped because the dependency handoff is still outstanding. Actual portrait and project imagery remain unregistered; production project approvals remain pending. This supersedes earlier core-build-pending notes, not browser/asset validation requirements. Next is Phase 04B content and remaining v1 routes.
+
+### Phase 04B — owner inputs and career review
+
+Primary full-stack contribution confirmed for the five selected projects; no release flags changed. Owner-approved generated portrait is ready for an optimized public derivative; actual binary handoff remains pending. Previous CV informs localized Experience review and public LinkedIn link; no original CV or sensitive contact details stored. Experience release locales are empty pending date, responsibility and translation review. No homepage design or motion changes. Project screenshots remain candidates pending individual visual/privacy review.

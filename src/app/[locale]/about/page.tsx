@@ -11,6 +11,7 @@ import { Capabilities } from "@/features/portfolio/capabilities";
 import { getPortfolioProjects, getPortrait, isInternalReview } from "@/features/portfolio/content";
 import { ProjectImage } from "@/features/portfolio/media";
 import { profile } from "@/content/profile";
+import { canViewCareer } from "@/content/career";
 import { localizedPath } from "@/i18n/paths";
 import { routing } from "@/i18n/routing";
 
@@ -38,7 +39,7 @@ export default async function AboutPage({ params }: Props) {
             <p className="type-code text-secondary-text">{art("role")} / {art("focus")}</p>
             <h2 id="about-name" className="type-display-section">{profile.name}</h2>
             <Prose><p className="type-lead">{t("aboutBody")}</p></Prose>
-            <Cluster>{projects.length > 0 && <ActionLink href={localizedPath(locale, "/work")}>{n("work")}<ArrowUpRight aria-hidden="true" /></ActionLink>}<ActionLink variant="secondary" href={profile.github}>{n("github")}<ArrowUpRight aria-hidden="true" /></ActionLink></Cluster>
+            <Cluster>{projects.length > 0 && <ActionLink href={localizedPath(locale, "/work")}>{n("work")}<ArrowUpRight aria-hidden="true" /></ActionLink>}<ActionLink variant="secondary" href={profile.github}>{n("github")}<ArrowUpRight aria-hidden="true" /></ActionLink><ActionLink variant="secondary" href={profile.linkedin}>LinkedIn<ArrowUpRight aria-hidden="true" /></ActionLink>{canViewCareer(locale) && <ActionLink variant="secondary" href={localizedPath(locale, "/experience")}>{n("experience")}<ArrowUpRight aria-hidden="true" /></ActionLink>}</Cluster>
           </Stack></GridItem>
           <GridItem wide={6}>{portrait ? <ProjectImage media={portrait}/> : <div className="pda-about-brand squircle" data-shape="lg" aria-hidden="true"><span className="wordmark">PDA.</span></div>}</GridItem>
         </EditorialGrid></Container></Section>

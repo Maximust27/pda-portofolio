@@ -94,19 +94,20 @@ export const flowmerce = {
   "reviewNotes": [
     "Confirm personal responsibilities and team context.",
     "Review checkout authorization, concurrency and failure paths through tests before making reliability claims.",
-    "Verify availability of every screenshot, fictional demo data, and permission; no live demo or measured business outcome verified."
+    "Verify availability of every screenshot, fictional demo data, and permission; no live demo or measured business outcome verified.",
+    "Owner confirmed primary-contributor and full-stack responsibility on 2026-12-07. Specific team context, permission, claims and media remain subject to review; this is not sole-authorship or formal team-lead confirmation."
   ],
   "status": "draft",
   "repositoryUrl": "https://github.com/Maximust27/Flowmerce",
   "evidenceReviewed": true,
-  "role": null,
+  "role": "Full-stack developer · Primary contributor",
   "teamContext": null,
   "publishedLocales": [],
   "selected": false,
   "featured": false,
   "assets": [],
   "publicationApproved": false,
-  "contributionConfirmed": false,
+  "contributionConfirmed": true,
   "translationReviewedLocales": [],
   "demoUrl": null,
   "copy": {

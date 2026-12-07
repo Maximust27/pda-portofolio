@@ -25,7 +25,8 @@
     "primary": "メインナビゲーション",
     "footer": "フッターナビゲーション",
     "skip": "本文へ移動",
-    "github": "GitHubプロフィール"
+    "github": "GitHubプロフィール",
+    "experience": "経歴"
   },
   "prototype": {
     "notice": "内部プロトタイプ · フェーズ03 · 公開前",
@@ -142,5 +143,16 @@
     "projectDraft": "内部ケーススタディの下書き · 担当範囲と画像は確認中",
     "workDraft": "内部制作実績レビュー · 詳細は承認待ち",
     "backWork": "制作実績に戻る"
+  },
+  "career": {
+    "title": "これまでの経歴",
+    "intro": "インターンシップ、教育、学生団体、関連する学習活動。",
+    "review": "内部レビュー · 日付と担当内容は以前の履歴書に基づき、確認待ちです。",
+    "work": "インターンシップ",
+    "education": "学歴",
+    "organization": "学生団体",
+    "certification": "資格・講座",
+    "competition": "コンテスト",
+    "since": "{date} から"
   }
 }

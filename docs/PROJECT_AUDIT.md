@@ -169,3 +169,7 @@ Security/privacy note: some older public repos contain a tracked file named .env
 ## Phase 04A review workflow
 
 All five selected records can be reviewed at /{locale}/work/[slug] in development. No publication status was changed. Approve individual project responsibility, team context, translation and sanitized media before enabling a release locale. The source evidence does not prove sole authorship or measured outcomes.
+
+## Owner contribution confirmation — 2026-12-07
+
+Owner confirmed they are the primary contributor and full-stack developer on Flowmerce, SIPANDU, M-Natsir, EduTalent and Marketplace Kampus, and authorized reuse of candidate images from the legacy portfolio repository after review. This does not establish sole authorship, team size, formal lead title, measured outcomes, or third-party privacy/permission. Records remain draft.

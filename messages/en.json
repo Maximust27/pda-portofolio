@@ -25,7 +25,8 @@
     "primary": "Main navigation",
     "footer": "Footer navigation",
     "skip": "Skip to content",
-    "github": "GitHub profile"
+    "github": "GitHub profile",
+    "experience": "Experience"
   },
   "prototype": {
     "notice": "Internal prototype · Phase 03 · Not for publication",
@@ -142,5 +143,16 @@
     "projectDraft": "Internal case-study draft · Contribution and imagery pending review",
     "workDraft": "Internal work review · Project details pending approval",
     "backWork": "Back to work"
+  },
+  "career": {
+    "title": "Professional journey",
+    "intro": "Internship, education, student organizations and relevant learning.",
+    "review": "Internal review · Dates and responsibilities are based on the previous CV and await confirmation.",
+    "work": "Internship",
+    "education": "Education",
+    "organization": "Organizations",
+    "certification": "Certifications & courses",
+    "competition": "Competitions",
+    "since": "Since {date}"
   }
 }

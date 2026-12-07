@@ -40,7 +40,7 @@ export async function ContactSection({ locale, page = false }: { locale: Locale;
               <p className="type-code text-secondary-text">{page ? n("contact") : t("contact")}</p>
               <Heading id="art-contact-title" className={page ? "type-display-hero" : "type-display-section"}>{t("contactTitle")}</Heading>
               <p className="type-lead pda-prose text-secondary-text">{c("intro")}</p>
-              <Cluster><ActionLink variant="secondary" href={profile.github}>{n("github")}<ArrowUpRight aria-hidden="true" /></ActionLink></Cluster>
+              <Cluster><ActionLink variant="secondary" href={profile.github}>{n("github")}<ArrowUpRight aria-hidden="true" /></ActionLink>{page && <ActionLink variant="secondary" href={profile.linkedin}>LinkedIn<ArrowUpRight aria-hidden="true" /></ActionLink>}</Cluster>
             </Stack>
           </GridItem>
           <GridItem wide={6}><ContactForm labels={labels} /></GridItem>

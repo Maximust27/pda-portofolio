@@ -25,7 +25,8 @@
     "primary": "Navigasi utama",
     "footer": "Navigasi footer",
     "skip": "Lewati ke konten",
-    "github": "Profil GitHub"
+    "github": "Profil GitHub",
+    "experience": "Experience"
   },
   "prototype": {
     "notice": "Prototype internal · Fase 03 · Belum untuk publikasi",
@@ -142,5 +143,16 @@
     "projectDraft": "Draft studi kasus internal · Kontribusi dan aset menunggu review",
     "workDraft": "Review karya internal · Detail project menunggu persetujuan",
     "backWork": "Kembali ke karya"
+  },
+  "career": {
+    "title": "Perjalanan profesional",
+    "intro": "Magang, pendidikan, organisasi mahasiswa, dan pembelajaran yang relevan.",
+    "review": "Review internal · Tanggal dan tanggung jawab bersumber dari CV lama dan menunggu konfirmasi.",
+    "work": "Magang",
+    "education": "Pendidikan",
+    "organization": "Organisasi",
+    "certification": "Sertifikasi & kursus",
+    "competition": "Kompetisi",
+    "since": "Sejak {date}"
   }
 }

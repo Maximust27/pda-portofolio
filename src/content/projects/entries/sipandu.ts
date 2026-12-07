@@ -69,19 +69,20 @@ export const sipandu = {
   "reviewNotes": [
     "Confirm personal scope and intended user context.",
     "Do not claim clinical accuracy or medical outcomes; no deployment or test execution verified.",
-    "Review screenshots for child/health/personal data and use fictional demo records only."
+    "Review screenshots for child/health/personal data and use fictional demo records only.",
+    "Owner confirmed primary-contributor and full-stack responsibility on 2026-12-07. Specific team context, permission, claims and media remain subject to review; this is not sole-authorship or formal team-lead confirmation."
   ],
   "status": "draft",
   "repositoryUrl": "https://github.com/Maximust27/SIPANDU",
   "evidenceReviewed": true,
-  "role": null,
+  "role": "Full-stack developer · Primary contributor",
   "teamContext": null,
   "publishedLocales": [],
   "selected": false,
   "featured": false,
   "assets": [],
   "publicationApproved": false,
-  "contributionConfirmed": false,
+  "contributionConfirmed": true,
   "translationReviewedLocales": [],
   "demoUrl": null,
   "copy": {
