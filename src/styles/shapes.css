@@ -1,0 +1,14 @@
+.squircle { border-radius: var(--shape-radius, var(--radius-md)); }
+.squircle[data-shape="square"] { --shape-radius: 0; }
+.squircle[data-shape="xs"] { --shape-radius: var(--radius-xs); }
+.squircle[data-shape="sm"] { --shape-radius: var(--radius-sm); }
+.squircle[data-shape="md"] { --shape-radius: var(--radius-md); }
+.squircle[data-shape="lg"] { --shape-radius: var(--radius-lg); }
+.squircle[data-shape="xl"] { --shape-radius: var(--radius-xl); }
+.squircle[data-shape="control"] { --shape-radius: var(--shape-control); }
+.squircle[data-shape="media"] { --shape-radius: var(--shape-media); }
+.squircle[data-shape="dialog"] { --shape-radius: var(--shape-dialog); }
+.squircle[data-shape="round"] { --shape-radius: 50%; }
+@supports (corner-shape: squircle) {
+  .squircle:not([data-shape="round"]) { corner-shape: squircle; }
+}
