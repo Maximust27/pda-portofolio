@@ -19,7 +19,7 @@ export function SpatialScene({ className, children, track = false }: {
     if (!element) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const wide = window.matchMedia("(min-width: 1024px)");
+    const wide = window.matchMedia("(min-width: 1024px) and (min-height: 700px)");
     let visible = true;
     let frame = 0;
     let previousTime = 0;
@@ -34,6 +34,7 @@ export function SpatialScene({ className, children, track = false }: {
     let initialized = false;
 
     function reset() {
+      if (element) delete element.dataset.sceneReady;
       for (const property of ["--scene-x", "--scene-y", "--scene-scroll", "--scene-progress"]) {
         element?.style.removeProperty(property);
       }
@@ -87,7 +88,8 @@ export function SpatialScene({ className, children, track = false }: {
     }
 
     function onScroll() {
-      if (!visible || reduced.matches) return;
+      if (!element || !visible || reduced.matches) return;
+      element.dataset.sceneReady = "true";
       measure();
       schedule();
     }

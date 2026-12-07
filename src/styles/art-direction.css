@@ -121,17 +121,20 @@
   .pda-art-film-frame[data-frame="3"] { transform: translateZ(calc(var(--space-6) * (1 - var(--scene-progress)))); }
   .pda-art-film-frame[data-frame="4"] { transform: translateY(calc(-12% + var(--scene-progress) * 12%)) rotateY(calc(-18deg + var(--scene-progress) * 14deg)); }
   .pda-art-film-frame[data-frame="5"] { transform: translate3d(calc(var(--scene-scroll) * var(--space-8)), calc(-30% + var(--scene-progress) * 30%), 0) rotateY(calc(-36deg + var(--scene-progress) * 28deg)); }
-  .pda-art-feature-track { min-block-size: var(--art-feature-track); }
-  .pda-art-feature-track .pda-art-feature-scene { position: sticky; inset-block-start: calc(var(--nav-offset) + var(--space-2)); min-block-size: max(25rem, var(--art-feature-stage)); }
-  .pda-art-feature-panels { inline-size: 90%; }
-  .pda-art-feature-panel[data-panel="1"] {
+  
+}
+@media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .pda-art-feature-track[data-scene-ready="true"] { min-block-size: var(--art-feature-track); }
+  .pda-art-feature-track[data-scene-ready="true"] .pda-art-feature-scene { position: sticky; inset-block-start: calc(var(--nav-offset) + var(--space-2)); min-block-size: max(25rem, var(--art-feature-stage)); }
+  .pda-art-feature-track[data-scene-ready="true"] .pda-art-feature-panels { inline-size: 90%; }
+  .pda-art-feature-track[data-scene-ready="true"] .pda-art-feature-panel[data-panel="1"] {
     transform: translate3d(calc((1 - var(--scene-progress)) * var(--space-32)), calc((1 - var(--scene-progress)) * var(--space-12)), calc((1 - var(--scene-progress)) * -1 * var(--space-20))) rotateY(calc(34deg * (1 - var(--scene-progress)))) rotateZ(calc(-6deg * (1 - var(--scene-progress))));
   }
-  .pda-art-feature-panel[data-panel="2"] {
+  .pda-art-feature-track[data-scene-ready="true"] .pda-art-feature-panel[data-panel="2"] {
     transform: translate3d(calc(var(--scene-x) * var(--space-2)), calc((1 - var(--scene-progress)) * -1 * var(--space-6)), calc((1 - var(--scene-progress)) * var(--space-10))) scale(calc(1.12 - var(--scene-progress) * .12));
     z-index: 1;
   }
-  .pda-art-feature-panel[data-panel="3"] {
+  .pda-art-feature-track[data-scene-ready="true"] .pda-art-feature-panel[data-panel="3"] {
     transform: translate3d(calc((1 - var(--scene-progress)) * -1 * var(--space-32)), calc((1 - var(--scene-progress)) * var(--space-12)), calc((1 - var(--scene-progress)) * -1 * var(--space-20))) rotateY(calc(-34deg * (1 - var(--scene-progress)))) rotateZ(calc(6deg * (1 - var(--scene-progress))));
   }
 }
@@ -141,4 +144,6 @@
   .pda-art-feature-aperture { transform: none; }
   .pda-art-feature-meter { display: none; }
 }
-@media (max-width: 1023px) { .pda-art-feature-meter { display: none; } }
+@media (max-width: 1023px), (max-height: 699px) { .pda-art-feature-meter { display: none; } }
+.pda-art-feature-track:not([data-scene-ready="true"]) .pda-art-feature-meter { display: none; }
+

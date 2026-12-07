@@ -27,7 +27,7 @@
 .pda-field:disabled { cursor: wait; opacity: .7; }
 .pda-textarea { resize: vertical; min-block-size: var(--textarea-min); }
 .pda-contact-submit { inline-size: 100%; justify-content: space-between; }
-.pda-contact-feedback:empty { display: none; }
+.pda-contact-feedback { min-block-size: 0; }
 .pda-contact-accepted, .pda-contact-direct { display: flex; align-items: center; gap: var(--control-gap); }
 .pda-contact-accepted { color: var(--color-accent); }
 .pda-contact-accepted > svg, .pda-contact-direct > svg { inline-size: var(--icon-sm); block-size: var(--icon-sm); flex-shrink: 0; }
