@@ -56,7 +56,8 @@
 @keyframes pda-ribbon-loop { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .pda-ribbon-track { animation: none; } .pda-ribbon-control { display: none; } }
 
-/* Foreground footer overlap: footer scrolls normally over the last chapter.
+/* Foreground footer overlap: the first half enters in normal flow.
+   The measured sticky inset delays the closing chapter hold until that point.
    A flow spacer offsets the negative margin, preserving total document height.
    No scroll handler, fixed footer, JS tween or competing Lenis animation. */
 .pda-footer-overlay-shell { position: relative; isolation: isolate; }

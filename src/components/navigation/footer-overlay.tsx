@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 // Keep the footer in document flow, above the final content chapter.
-// The contact chapter briefly sticks; an equal spacer/negative margin
+// The contact chapter sticks only after half the footer is visible; an equal spacer/negative margin
 // provides overlap without changing the page's total scroll distance.
 export function FooterOverlay({ children, footer }: { children: ReactNode; footer: ReactNode }) {
   const shell = useRef<HTMLDivElement>(null);
@@ -26,11 +26,19 @@ export function FooterOverlay({ children, footer }: { children: ReactNode; foote
       const available = viewport - navHeight;
       const stageHeight = stage.offsetHeight;
       const footerHeight = footerPanel.offsetHeight;
-      const distance = Math.floor(Math.min(footerHeight, stageHeight, available * .85));
-      const enabled = preference.matches && available >= 320 && distance > 0;
-      // A tall contact section must scroll normally until its bottom is
-      // reachable. Only then may the footer begin covering it.
-      const top = Math.min(navHeight, viewport - stageHeight);
+      // The first half of the footer enters exactly like a regular footer.
+      // At that point its top and the contact chapter's bottom are both at
+      // viewport - initialVisible; only then does the chapter become sticky.
+      const initialVisible = footerHeight * 0.5;
+      const distance = Math.floor(Math.min(
+        footerHeight - initialVisible,
+        stageHeight,
+        available - initialVisible,
+      ));
+      // Do not pin a chapter when half of a tall footer cannot fit below
+      // the header, or when there is too little room for a useful overlap.
+      const enabled = preference.matches && available >= 320 && distance >= 48;
+      const top = viewport - stageHeight - initialVisible;
       const signature = enabled ? `${distance}:${top}` : "off";
       if (signature === previous) return;
       previous = signature;

@@ -102,3 +102,7 @@ Owner installed Lenis/GSAP/Motion. Integrated Lenis and ScrollTrigger, scroll-dr
 ### 03B correction — foreground footer overlay
 
 Owner clarified with two Komlabs screenshots that footer must rise above the final main section, not reveal from behind it, and reported stuttering. Replaced FooterReveal with FooterOverlay; footer remains normal-flow foreground, closing Contact chapter briefly sticks with a measured top and compensated overlap. No footer scroll listener or animation loop; focus and reduced-motion/compact fallback. Standalone Chromium geometry specimen checked; actual Next.js build/browser and performance profiling remain pending. Lenis and other creative scenes unchanged.
+
+### 03B refinement — delayed footer overlap
+
+Owner requested ordinary footer entry until half visible, then foreground overlap. Adjusted measured sticky inset and overlap travel, retaining native footer flow, total scroll height, focus and compact/reduced-motion fallback. Standalone Chromium geometry assertions passed in eight viewport/content/preference combinations; complete Next.js build, browser and Lenis profiling remain pending. No dependency changes.
