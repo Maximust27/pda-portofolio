@@ -37,3 +37,57 @@ test("desktop first viewport and scroll deck retain the accepted composition", a
     await expect(page.locator("[data-deck-step]").nth(index)).toHaveAttribute("data-active", "true");
   }
 });
+
+test("footer enters normally, then overlaps the closing chapter at half-visible, in both directions", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "Desktop overlap geometry");
+  await page.goto("/en");
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  const shell = page.locator(".pda-footer-overlay-shell");
+  await expect(shell).toHaveAttribute("data-footer-overlay", "true");
+  const dimensions = await shell.evaluate(root => {
+    const footer = root.querySelector(".pda-footer-overlay-panel");
+    return {
+      threshold: window.scrollY + footer.getBoundingClientRect().top + footer.offsetHeight / 2 - window.innerHeight,
+      distance: Number.parseFloat(root.style.getPropertyValue("--footer-overlay-distance")),
+      height: footer.offsetHeight,
+    };
+  });
+  async function sample(offset) {
+    return page.evaluate(async ({ threshold, offset }) => {
+      window.scrollTo({ top: threshold + offset, behavior: "instant" });
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const stage = document.querySelector("[data-footer-stage]");
+      const footer = document.querySelector(".pda-footer-overlay-panel");
+      return { scroll: window.scrollY, stage: stage.getBoundingClientRect().top, footer: footer.getBoundingClientRect().top };
+    }, { threshold: dimensions.threshold, offset });
+  }
+  const before = await sample(-24);
+  const near = await sample(-4);
+  expect(Math.abs((before.stage - near.stage) - (near.scroll - before.scroll))).toBeLessThanOrEqual(3);
+  const first = await sample(dimensions.distance * .25);
+  const second = await sample(dimensions.distance * .75);
+  expect(Math.abs(first.stage - second.stage)).toBeLessThanOrEqual(3);
+  expect(second.scroll).toBeGreaterThan(first.scroll + 8);
+  expect(Math.abs((first.footer - second.footer) - (second.scroll - first.scroll))).toBeLessThanOrEqual(3);
+  const reverse = await sample(dimensions.distance * .25);
+  expect(Math.abs(reverse.footer - first.footer)).toBeLessThanOrEqual(3);
+  expect(Math.abs(reverse.stage - first.stage)).toBeLessThanOrEqual(3);
+  await expect(page.locator(".pda-contact-form")).not.toHaveAttribute("data-lenis-prevent", "");
+});
+
+test("wheel continues scrolling over contact form and footer", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "Fine-pointer wheel behavior");
+  await page.goto("/en");
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  const title = page.locator(".pda-contact-form h3");
+  await title.scrollIntoViewIfNeeded();
+  const rect = await title.boundingBox();
+  expect(rect).not.toBeNull();
+  await page.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2);
+  const start = await page.evaluate(() => window.scrollY);
+  await page.mouse.wheel(0, 180);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(start + 30);
+  await page.mouse.wheel(0, -180);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(start + 100);
+  // No real form submission, and the menu's native nested-scroll exemption remains.
+});

@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, type ReactNode } from "react";
+import { getFooterOverlayGeometry } from "./footer-geometry";
 
 // Keep the footer in document flow, above the final content chapter.
 // The contact chapter sticks only after half the footer is visible; an equal spacer/negative margin
@@ -19,34 +20,24 @@ export function FooterOverlay({ children, footer }: { children: ReactNode; foote
     const preference = window.matchMedia("(min-width: 360px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)");
     let previous = "";
     let active = true;
+    let frame = 0;
 
     function measure() {
       if (!active || !root || !footerPanel || !stage || !stage.isConnected) return;
-      const viewport = window.innerHeight;
-      const navHeight = header?.offsetHeight ?? 0;
-      const available = viewport - navHeight;
-      const stageHeight = stage.offsetHeight;
-      const footerHeight = footerPanel.offsetHeight;
-      // The first half of the footer enters exactly like a regular footer.
-      // At that point its top and the contact chapter's bottom are both at
-      // viewport - initialVisible; only then does the chapter become sticky.
-      const initialVisible = footerHeight * 0.5;
-      const distance = Math.floor(Math.min(
-        footerHeight - initialVisible,
-        stageHeight,
-        available - initialVisible,
-      ));
-      // Do not pin a chapter when half of a tall footer cannot fit below
-      // the header, or when there is too little room for a useful overlap.
-      const enabled = preference.matches && available >= 320 && distance >= 48;
-      const top = viewport - stageHeight - initialVisible;
-      const signature = enabled ? `${distance}:${top}` : "off";
+      const geometry = getFooterOverlayGeometry({
+        viewport: window.innerHeight,
+        headerHeight: header?.offsetHeight ?? 0,
+        stageHeight: stage.offsetHeight,
+        footerHeight: footerPanel.offsetHeight,
+        motionAllowed: preference.matches,
+      });
+      const signature = geometry ? `${geometry.distance}:${geometry.top}` : "off";
       if (signature === previous) return;
       previous = signature;
 
-      if (enabled) {
-        root.style.setProperty("--footer-overlay-distance", `${distance}px`);
-        root.style.setProperty("--footer-stage-top", `${top}px`);
+      if (geometry) {
+        root.style.setProperty("--footer-overlay-distance", `${geometry.distance}px`);
+        root.style.setProperty("--footer-stage-top", `${geometry.top}px`);
         root.dataset.footerOverlay = "true";
       } else {
         delete root.dataset.footerOverlay;
@@ -55,25 +46,34 @@ export function FooterOverlay({ children, footer }: { children: ReactNode; foote
       }
     }
 
-    // Geometry changes only on resize/content reflow, never on scroll.
-    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    // Coalesce font, form and viewport reflows into a single geometry update.
+    // No per-scroll callback or persistent animation frame loop.
+    function scheduleMeasure() {
+      if (!active || frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        measure();
+      });
+    }
+    const resize = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(scheduleMeasure);
     resize?.observe(stage);
     resize?.observe(footerPanel);
     if (header) resize?.observe(header);
-    window.addEventListener("resize", measure, { passive: true });
-    window.addEventListener("pageshow", measure);
+    window.addEventListener("resize", scheduleMeasure, { passive: true });
+    window.addEventListener("pageshow", scheduleMeasure);
     // Locale-specific fonts can alter contact/footer height after hydration.
     // ResizeObserver handles reflow; this also covers a cached-page restore.
-    void document.fonts?.ready.then(() => { if (active) measure(); });
-    preference.addEventListener("change", measure);
+    void document.fonts?.ready.then(scheduleMeasure);
+    preference.addEventListener("change", scheduleMeasure);
     measure();
 
     return () => {
       active = false;
+      if (frame) cancelAnimationFrame(frame);
       resize?.disconnect();
-      window.removeEventListener("resize", measure);
-      window.removeEventListener("pageshow", measure);
-      preference.removeEventListener("change", measure);
+      window.removeEventListener("resize", scheduleMeasure);
+      window.removeEventListener("pageshow", scheduleMeasure);
+      preference.removeEventListener("change", scheduleMeasure);
       delete root.dataset.footerOverlay;
       root.style.removeProperty("--footer-overlay-distance");
       root.style.removeProperty("--footer-stage-top");

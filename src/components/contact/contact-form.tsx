@@ -96,7 +96,7 @@ export function ContactForm({ labels }: { labels: ContactLabels }) {
 
   return (
     <form className="pda-contact-form" action={CONTACT_ACTION} method="POST" onSubmit={submit}
-      aria-labelledby={`${id}-title`} aria-describedby={`${id}-privacy`} aria-busy={busy} data-lenis-prevent>
+      aria-labelledby={`${id}-title`} aria-describedby={`${id}-privacy`} aria-busy={busy}>
       <h3 id={`${id}-title`} className="type-h3">{labels.title}</h3>
       <input type="hidden" name="_subject" value={CONTACT_SUBJECT} />
       <input type="hidden" name="_template" value="box" />
@@ -113,7 +113,7 @@ export function ContactForm({ labels }: { labels: ContactLabels }) {
         </div>
         <div className="pda-contact-field">
           <label className="type-label" htmlFor={`${id}-message`}>{labels.message}</label>
-          <textarea id={`${id}-message`} className="pda-field pda-textarea squircle pda-transition" data-shape="control" name="message" required rows={5} maxLength={4000} placeholder={labels.messagePlaceholder} />
+          <textarea id={`${id}-message`} className="pda-field pda-textarea squircle pda-transition" data-shape="control" name="message" data-native-scroll-when-overflowing required rows={5} maxLength={4000} placeholder={labels.messagePlaceholder} />
         </div>
       </fieldset>
       <p id={`${id}-privacy`} className="type-caption text-secondary-text">{labels.privacy} <a className="pda-link" href="https://formsubmit.co/documentation" target="_blank" rel="noreferrer">{labels.providerDetails} ↗</a></p>
