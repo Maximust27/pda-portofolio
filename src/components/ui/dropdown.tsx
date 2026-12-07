@@ -15,12 +15,13 @@ type DropdownProps<T extends string> = {
   disabled?: boolean;
   /** Optional SSR-safe visual value. Its visible text supplies the trigger value label. */
   valueContent?: ReactNode;
+  placement?: "overlay" | "inline";
 };
 
 // Client-side choice menu primitive. Import from an interactive client component.
 // For route navigation, prefer real links (including the existing language links).
 export function Dropdown<T extends string>({
-  label, value, options, onChange, disabled = false, valueContent,
+  label, value, options, onChange, disabled = false, valueContent, placement = "overlay",
 }: DropdownProps<T>) {
   const id = useId();
   const labelId = `${id}-label`;
@@ -127,6 +128,7 @@ export function Dropdown<T extends string>({
     <div
       ref={root}
       className="pda-dropdown pda-stack"
+      data-placement={placement}
       data-gap="tight"
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);

@@ -15,6 +15,8 @@ Open http://localhost:3000 (redirects to /en). The four explicit locale routes a
 
 Internal design-system preview: http://localhost:3000/en/design-system (development only).
 
+Internal visual prototype: http://localhost:3000/en/prototype and http://localhost:3000/en/prototype/work/flowmerce (development only). See [visual prototype notes](docs/VISUAL_PROTOTYPE.md).
+
 ```sh
 npm run lint
 npx next typegen

@@ -12,7 +12,7 @@ type ThemeLabels = {
   dark: string;
 };
 
-export function ThemeSwitcher({ labels }: { labels: ThemeLabels }) {
+export function ThemeSwitcher({ labels, placement = "overlay" }: { labels: ThemeLabels; placement?: "overlay" | "inline" }) {
   const { theme, setTheme } = useTheme();
   const options: DropdownOption<ThemePreference>[] = [
     { value: "system", label: labels.system, icon: <Monitor /> },
@@ -26,6 +26,7 @@ export function ThemeSwitcher({ labels }: { labels: ThemeLabels }) {
   return (
     <Dropdown
       label={labels.theme}
+      placement={placement}
       value={theme}
       options={options}
       onChange={setTheme}

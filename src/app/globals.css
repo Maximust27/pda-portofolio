@@ -5,6 +5,8 @@
 @import "../styles/shapes.css";
 @import "../styles/motion.css";
 @import "../styles/components.css";
+@import "../styles/navigation.css";
+@import "../styles/portfolio.css";
 
 @theme inline {
   --color-background: var(--color-bg);

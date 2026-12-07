@@ -6,7 +6,8 @@
   "home": {
     "profession": "Software Engineer · Web Engineering",
     "status": "Portfolio under development.",
-    "preview": "Open internal design system preview"
+    "preview": "Open internal design system preview",
+    "prototype": "Open visual prototype"
   },
   "controls": {
     "language": "Language",
@@ -14,5 +15,53 @@
     "system": "System",
     "light": "Light",
     "dark": "Dark"
+  },
+  "navigation": {
+    "home": "Home",
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact",
+    "menu": "Menu",
+    "primary": "Main navigation",
+    "footer": "Footer navigation",
+    "skip": "Skip to content",
+    "github": "GitHub profile"
+  },
+  "prototype": {
+    "notice": "Internal prototype · Phase 03 · Not for publication",
+    "index": "Selected work",
+    "identity": "01 / Identity",
+    "focus": "Software Engineer · Web Engineering",
+    "manifesto": "Engineering with purpose. Creating with intention.",
+    "explore": "Explore work",
+    "contact": "Get in touch",
+    "portrait": "Approved portrait pending",
+    "portraitCaption": "Portrait and Engineering Film media will be integrated after asset approval.",
+    "film": "Engineering Film / layout study",
+    "featured": "02 / Featured work",
+    "caseStudy": "Case study preview",
+    "source": "Source code",
+    "mediaPending": "Project screenshot pending review",
+    "mediaCaption": "Layout specimen, not an application screenshot.",
+    "workChapter": "03 / Project index",
+    "workIntro": "Five selected projects across distinct engineering domains.",
+    "aboutChapter": "04 / The engineer",
+    "aboutTitle": "Engineering, with intention.",
+    "aboutBody": "Pradipa D Ahnaf is a software engineer focused on web engineering. This portfolio presents selected work, the problems behind it, and the engineering decisions visible in the source.",
+    "contactChapter": "05 / Connection",
+    "contactTitle": "Start a conversation.",
+    "contactBody": "Explore the public repositories for the selected work. Professional contact and résumé links will follow after confirmation.",
+    "back": "Back to selected work",
+    "overview": "Overview",
+    "problem": "Problem",
+    "solution": "Solution",
+    "engineering": "Engineering decisions",
+    "limitations": "Verification & limitations",
+    "evidence": "Source evidence",
+    "contribution": "Contribution and outcomes",
+    "contributionBody": "Personal responsibilities, team context, verified outcomes and publication permission are pending review.",
+    "stack": "Technology stack",
+    "caseNotice": "Representative case study · Draft",
+    "footerLine": "Software Engineer / Web Engineering"
   }
 }
