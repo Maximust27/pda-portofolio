@@ -22,7 +22,7 @@ test("catalog validates and release params match approved locales only", () => {
 
 test("publication selector excludes drafts, archives and unreviewed locale routes", () => {
   const template = structuredClone(projectCatalog[0]);
-  const published = { ...template, slug: "fixture-published", status: "published", publishedLocales: ["en"] };
+  const published = { ...template, slug: "fixture-published", status: "published", publishedLocales: ["en"], publicationApproved: false, contributionConfirmed: false, role: null };
   const draft = { ...template, slug: "fixture-draft", status: "draft", publishedLocales: ["en"] };
   const archived = { ...template, slug: "fixture-archived", status: "archived", publishedLocales: ["en"] };
   const records = [published, draft, archived];

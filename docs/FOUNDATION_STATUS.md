@@ -134,3 +134,5 @@ Removed the standalone Home capabilities section; About retains it. Selected Wor
 ### Phase 04A.1 — architecture and quality gate
 
 Moved production composition/motion out of the preview namespace, split Home into sections and the six unchanged catalog records into per-project files, shared the navigation shell and centralized identity/contact config. Added native unit tests, translation/content/media checks, production HTTP smoke, and Playwright production/review tests. No dependency or visual changes; npm lockfile handoff remains necessary for Playwright and unused dependency cleanup. Full Next lint/type/build/browser CI results pending; no approved media yet. See MAINTENANCE.md.
+
+First PR #7 CI run: dependency installation and lint passed; TypeScript found a nullable element captured by the signature hero pointer callback. Added a defensive guard without altering the animation. npm also reported existing ESLint 10/plugin peer incompatibilities; the npm handoff includes aligning ESLint to 9.x. No full build/browser success claimed until the subsequent run completes.

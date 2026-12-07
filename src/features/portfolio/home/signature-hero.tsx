@@ -111,7 +111,7 @@ export function SignatureHero({ name, projects, labels, notice, portrait = null,
       const rotateY = gsap.quickTo(cameraElement, "rotationY", { duration: 0.7, ease: "power3.out" });
       const rotateX = gsap.quickTo(cameraElement, "rotationX", { duration: 0.7, ease: "power3.out" });
       function pointer(event: PointerEvent) {
-        if (event.pointerType === "touch") return;
+        if (!element || event.pointerType === "touch") return;
         const rect = element.getBoundingClientRect();
         const x = Math.max(-1, Math.min(1, (event.clientX - rect.left) / Math.max(rect.width, 1) * 2 - 1));
         const y = Math.max(-1, Math.min(1, (event.clientY - rect.top) / Math.max(rect.height, 1) * 2 - 1));

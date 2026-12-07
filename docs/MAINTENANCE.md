@@ -33,11 +33,11 @@ The check script runs ESLint, next typegen, TypeScript, native unit tests and va
 
 ## Dependency handoff (not yet performed)
 
-Registry access is unavailable in the editing environment. Do not manually modify package-lock.json. next-themes is superseded by the existing theme provider; Motion is reserved for future evaluation and should only be kept if needed. Confirm imports before removing any dependency. The Playwright peer of Next is optional and not currently installed. On the owner machine, run:
+Registry access is unavailable in the editing environment. Do not manually modify package-lock.json. The first real CI install succeeded but reported ESLint 10 peer incompatibilities with locked eslint-plugin-import, eslint-plugin-react and eslint-plugin-jsx-a11y (their declared peer ranges end at ESLint 9). Align ESLint to the compatible 9.x release while generating the dependency lock. next-themes is superseded by the existing theme provider; Motion is reserved for future evaluation and should only be kept if needed. Confirm imports before removing any dependency. The Playwright peer of Next is optional and not currently installed. On the owner machine, run:
 
 ```sh
 npm uninstall next-themes
-npm install -D @playwright/test sharp
+npm install -D eslint@^9 @playwright/test sharp
 npx playwright install chromium
 git add package.json package-lock.json
 git commit -m "chore: lock browser testing and media validation dependencies"
