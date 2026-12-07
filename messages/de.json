@@ -110,5 +110,14 @@
     "providerDetails": "Über FormSubmit",
     "verification": "Über die Verifizierungsseite senden",
     "directEmail": "Direkte E-Mail"
+  },
+  "signatureHero": {
+    "open": "Signature-Hero B ausprobieren",
+    "back": "Hero A vergleichen",
+    "notice": "Experimenteller Hero B · 03C",
+    "portrait": "Porträtplatzhalter — Originalfoto ausstehend",
+    "film": "Engineering Film · Orbitstudie",
+    "media": "Typografische Studien · Projektbilder ausstehend",
+    "scroll": "Scrollen und entdecken"
   }
 }

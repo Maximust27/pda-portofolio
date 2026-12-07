@@ -110,5 +110,14 @@
     "providerDetails": "Tentang FormSubmit",
     "verification": "Kirim melalui halaman verifikasi",
     "directEmail": "Email langsung"
+  },
+  "signatureHero": {
+    "open": "Coba signature hero B",
+    "back": "Bandingkan hero A",
+    "notice": "Eksperimen hero B · 03C",
+    "portrait": "Slot portrait — foto asli menunggu persetujuan",
+    "film": "Engineering Film · studi orbit",
+    "media": "Studi tipografi · gambar project asli menunggu persetujuan",
+    "scroll": "Scroll untuk menjelajahi"
   }
 }

@@ -110,5 +110,14 @@
     "providerDetails": "FormSubmitについて",
     "verification": "認証ページから送信",
     "directEmail": "メールで直接連絡"
+  },
+  "signatureHero": {
+    "open": "シグネチャーヒーローBを試す",
+    "back": "ヒーローAと比較",
+    "notice": "ヒーローBの実験 · 03C",
+    "portrait": "ポートレートの仮素材 — 本人写真は準備中",
+    "film": "Engineering Film · 軌道スタディ",
+    "media": "タイポグラフィ見本 · 実際の画像は承認待ち",
+    "scroll": "スクロールして見る"
   }
 }

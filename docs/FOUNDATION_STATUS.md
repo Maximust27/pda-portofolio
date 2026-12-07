@@ -106,3 +106,7 @@ Owner clarified with two Komlabs screenshots that footer must rise above the fin
 ### 03B refinement — delayed footer overlap
 
 Owner requested ordinary footer entry until half visible, then foreground overlap. Adjusted measured sticky inset and overlap travel, retaining native footer flow, total scroll height, focus and compact/reduced-motion fallback. Standalone Chromium geometry assertions passed in eight viewport/content/preference combinations; complete Next.js build, browser and Lenis profiling remain pending. No dependency changes.
+
+### 03C — experimental signature hero B
+
+Added independent development-only /{locale}/prototype/signature-hero, sharing the existing experience below hero A. Ten CSS 3D tangent faces form a five-project repeating orbit; themed lighting, central graphic placeholder, opening, pointer and scroll choreography. No new dependencies, no WebGL, no actual portrait/project images, no final art approval. Full build/browser/performance checks pending. PR #5 remains open.

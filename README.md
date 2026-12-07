@@ -31,3 +31,5 @@ On Windows, stop the development server before reinstalling dependencies to avoi
 Art direction preview (development only): http://localhost:3000/en/prototype/art-direction. See [art direction notes](docs/ART_DIRECTION.md).
 
 Contact form: the art-direction preview reuses the legacy FormSubmit recipient. Optional public `NEXT_PUBLIC_FORMSUBMIT_ID` can select the provider's opaque form ID. No private mail key is needed. Verify activation, delivery and provider verification before launch. See docs/ART_DIRECTION.md for the Lenis dependency handoff.
+
+Experimental signature hero B (development only): http://localhost:3000/en/prototype/signature-hero. Compare with the existing art-direction hero A via the preview links. No dependency changes.

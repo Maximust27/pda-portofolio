@@ -16,14 +16,14 @@ export async function PrototypeShell({ locale, path, children }: {
     getTranslations({ locale, namespace: "navigation" }),
     getTranslations({ locale, namespace: "prototype" }),
   ]);
-  const home = localizedPath(locale, path === "/prototype/art-direction" ? path : "/prototype");
+  const artDirection = path === "/prototype/art-direction" || path === "/prototype/signature-hero";
+  const home = localizedPath(locale, artDirection ? path : "/prototype");
   const items: readonly NavigationItem[] = [
     { href: `${home}#work`, label: t("work"), compact: true },
     { href: `${home}#about`, label: t("about") },
     { href: `${home}#contact`, label: t("contact") },
   ];
 
-  const artDirection = path === "/prototype/art-direction";
   const footer = <SiteFooter homeHref={home} homeLabel={t("home")} navigationLabel={t("footer")} items={items} brandLine={p("footerLine")} githubLabel={t("github")} revealMark={artDirection} />;
 
   return (

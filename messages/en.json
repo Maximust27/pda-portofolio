@@ -110,5 +110,14 @@
     "providerDetails": "About FormSubmit",
     "verification": "Send using verification page",
     "directEmail": "Email directly"
+  },
+  "signatureHero": {
+    "open": "Try signature hero B",
+    "back": "Compare hero A",
+    "notice": "Experimental hero B · 03C",
+    "portrait": "Portrait placeholder — original photo pending",
+    "film": "Engineering Film · orbit study",
+    "media": "Typographic specimens · actual project images pending",
+    "scroll": "Scroll to explore"
   }
 }
