@@ -15,5 +15,16 @@ export const profile: { name: string; github: string; linkedin: string; contactE
   github: "https://github.com/Maximust27",
   linkedin: "https://www.linkedin.com/in/pradipa-d-ahnaf-6794a9347",
   contactEmail: "pradipaanf16@gmail.com",
-  portrait: null,
+  portrait: {
+    src: "/images/profile/portrait.webp",
+    width: 960,
+    height: 1280,
+    alt: {
+      en: "Studio portrait of Pradipa D Ahnaf",
+      id: "Potret studio Pradipa D Ahnaf",
+      de: "Studioporträt von Pradipa D Ahnaf",
+      ja: "Pradipa D Ahnaf のスタジオポートレート",
+    },
+    publicationApproved: true,
+  },
 };
