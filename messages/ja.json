@@ -6,7 +6,8 @@
   "home": {
     "profession": "ソフトウェアエンジニア · ウェブ開発",
     "status": "ポートフォリオは現在開発中です。",
-    "preview": "内部デザインシステムのプレビューを開く"
+    "preview": "内部デザインシステムのプレビューを開く",
+    "prototype": "ビジュアルプロトタイプを開く"
   },
   "controls": {
     "language": "言語",
@@ -14,5 +15,53 @@
     "system": "システム",
     "light": "ライト",
     "dark": "ダーク"
+  },
+  "navigation": {
+    "home": "ホーム",
+    "work": "制作実績",
+    "about": "プロフィール",
+    "contact": "お問い合わせ",
+    "menu": "メニュー",
+    "primary": "メインナビゲーション",
+    "footer": "フッターナビゲーション",
+    "skip": "本文へ移動",
+    "github": "GitHubプロフィール"
+  },
+  "prototype": {
+    "notice": "内部プロトタイプ · フェーズ03 · 公開前",
+    "index": "制作実績",
+    "identity": "01 / アイデンティティ",
+    "focus": "ソフトウェアエンジニア · ウェブ開発",
+    "manifesto": "目的を持ったエンジニアリング。意図のあるものづくり。",
+    "explore": "制作実績を見る",
+    "contact": "お問い合わせ",
+    "portrait": "承認済みのポートレートを準備中",
+    "portraitCaption": "ポートレートとEngineering Filmの素材は承認後に組み込みます。",
+    "film": "Engineering Film / レイアウト検討",
+    "featured": "02 / 主要プロジェクト",
+    "caseStudy": "ケーススタディのプレビュー",
+    "source": "ソースコード",
+    "mediaPending": "プロジェクト画像は確認中",
+    "mediaCaption": "レイアウト見本であり、実際の画面ではありません。",
+    "workChapter": "03 / プロジェクト一覧",
+    "workIntro": "異なる分野から選んだ5つのプロジェクト。",
+    "aboutChapter": "04 / エンジニア紹介",
+    "aboutTitle": "目的のあるエンジニアリング。",
+    "aboutBody": "Pradipa D Ahnafはウェブ開発を中心とするソフトウェアエンジニアです。このポートフォリオでは制作実績、背景にある課題、ソースコードから確認できる技術的な判断を紹介します。",
+    "contactChapter": "05 / コンタクト",
+    "contactTitle": "まずはお話ししましょう。",
+    "contactBody": "公開リポジトリをご覧ください。仕事用の連絡先と履歴書へのリンクは確認後に追加します。",
+    "back": "制作実績に戻る",
+    "overview": "概要",
+    "problem": "課題",
+    "solution": "解決策",
+    "engineering": "技術的な判断",
+    "limitations": "確認事項と制約",
+    "evidence": "ソースコードの根拠",
+    "contribution": "担当範囲と成果",
+    "contributionBody": "担当範囲、チームの状況、確認済みの成果、公開許可は確認中です。",
+    "stack": "技術スタック",
+    "caseNotice": "ケーススタディ見本 · 下書き",
+    "footerLine": "ソフトウェアエンジニア / ウェブ開発"
   }
 }

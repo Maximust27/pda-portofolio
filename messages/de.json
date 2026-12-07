@@ -6,7 +6,8 @@
   "home": {
     "profession": "Software Engineer · Webentwicklung",
     "status": "Das Portfolio befindet sich in Entwicklung.",
-    "preview": "Interne Designsystem-Vorschau öffnen"
+    "preview": "Interne Designsystem-Vorschau öffnen",
+    "prototype": "Visuellen Prototyp öffnen"
   },
   "controls": {
     "language": "Sprache",
@@ -14,5 +15,53 @@
     "system": "System",
     "light": "Hell",
     "dark": "Dunkel"
+  },
+  "navigation": {
+    "home": "Startseite",
+    "work": "Projekte",
+    "about": "Über mich",
+    "contact": "Kontakt",
+    "menu": "Menü",
+    "primary": "Hauptnavigation",
+    "footer": "Fußnavigation",
+    "skip": "Zum Inhalt springen",
+    "github": "GitHub-Profil"
+  },
+  "prototype": {
+    "notice": "Interner Prototyp · Phase 03 · Nicht zur Veröffentlichung",
+    "index": "Ausgewählte Projekte",
+    "identity": "01 / Identität",
+    "focus": "Software Engineer · Webentwicklung",
+    "manifesto": "Engineering mit Anspruch. Gestaltung mit Absicht.",
+    "explore": "Projekte entdecken",
+    "contact": "Kontakt aufnehmen",
+    "portrait": "Freigegebenes Porträt steht noch aus",
+    "portraitCaption": "Porträt und Engineering-Film-Medien werden nach Freigabe integriert.",
+    "film": "Engineering Film / Layoutstudie",
+    "featured": "02 / Schwerpunktprojekt",
+    "caseStudy": "Fallstudie ansehen",
+    "source": "Quellcode",
+    "mediaPending": "Projektbild noch in Prüfung",
+    "mediaCaption": "Layoutbeispiel, kein Screenshot der Anwendung.",
+    "workChapter": "03 / Projektübersicht",
+    "workIntro": "Fünf ausgewählte Projekte aus unterschiedlichen Anwendungsbereichen.",
+    "aboutChapter": "04 / Der Entwickler",
+    "aboutTitle": "Engineering mit Anspruch.",
+    "aboutBody": "Pradipa D Ahnaf ist Software Engineer mit Schwerpunkt Webentwicklung. Dieses Portfolio zeigt ausgewählte Arbeiten, die zugrunde liegenden Probleme und die im Quellcode sichtbaren technischen Entscheidungen.",
+    "contactChapter": "05 / Verbindung",
+    "contactTitle": "Ins Gespräch kommen.",
+    "contactBody": "Entdecken Sie die öffentlichen Repositories. Berufliche Kontakt- und Lebenslauf-Links folgen nach Bestätigung.",
+    "back": "Zurück zur Projektübersicht",
+    "overview": "Überblick",
+    "problem": "Problemstellung",
+    "solution": "Lösung",
+    "engineering": "Technische Entscheidungen",
+    "limitations": "Prüfung und Grenzen",
+    "evidence": "Quellcode-Nachweise",
+    "contribution": "Beitrag und Ergebnisse",
+    "contributionBody": "Persönliche Verantwortung, Teamkontext, verifizierte Ergebnisse und Veröffentlichungsfreigabe stehen noch aus.",
+    "stack": "Technologien",
+    "caseNotice": "Beispiel einer Fallstudie · Entwurf",
+    "footerLine": "Software Engineer / Webentwicklung"
   }
 }

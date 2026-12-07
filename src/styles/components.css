@@ -131,3 +131,11 @@ html[data-theme="light"] .pda-theme-value[data-preference="light"],
 html[data-theme="dark"] .pda-theme-value[data-preference="dark"] {
   display: flex;
 }
+
+.pda-button > svg, .pda-footer-link > svg { flex: 0 0 var(--icon-sm); width: var(--icon-sm); height: var(--icon-sm); }
+.pda-dropdown[data-placement="inline"] { inline-size: 100%; max-inline-size: 100%; }
+.pda-dropdown[data-placement="inline"] .pda-dropdown-menu {
+  position: static;
+  margin-block-start: var(--space-2);
+  box-shadow: none;
+}

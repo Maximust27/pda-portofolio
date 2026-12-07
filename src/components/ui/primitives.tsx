@@ -31,3 +31,7 @@ export function MediaFrame({ children, caption, shape = "media", className, ...p
     </figure>
   );
 }
+
+export function ActionLink({ variant = "primary", className, ...props }: ComponentPropsWithoutRef<"a"> & { variant?: ButtonVariant }) {
+  return <a {...props} className={classes("pda-button squircle type-control pda-transition", className)} data-variant={variant} data-shape="control" />;
+}

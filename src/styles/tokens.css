@@ -31,6 +31,11 @@
   --dropdown-menu-height: min(18rem, 50dvh);
   --dropdown-padding: var(--space-3);
   --nav-offset: 4.5rem;
+  --nav-menu-max: 24rem;
+  --hero-space: clamp(var(--space-12), 6vw, var(--space-24));
+  --portrait-ratio: 4 / 5;
+  --feature-ratio: 16 / 9;
+  --project-index-number: var(--space-10);
   --radius-xs: .5rem;
   --radius-sm: .75rem;
   --radius-md: 1.25rem;

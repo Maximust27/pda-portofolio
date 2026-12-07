@@ -6,7 +6,8 @@
   "home": {
     "profession": "Software Engineer · Rekayasa Web",
     "status": "Portofolio sedang dikembangkan.",
-    "preview": "Buka pratinjau sistem desain internal"
+    "preview": "Buka pratinjau sistem desain internal",
+    "prototype": "Buka prototype visual"
   },
   "controls": {
     "language": "Bahasa",
@@ -14,5 +15,53 @@
     "system": "Sistem",
     "light": "Terang",
     "dark": "Gelap"
+  },
+  "navigation": {
+    "home": "Beranda",
+    "work": "Karya",
+    "about": "Tentang",
+    "contact": "Kontak",
+    "menu": "Menu",
+    "primary": "Navigasi utama",
+    "footer": "Navigasi footer",
+    "skip": "Lewati ke konten",
+    "github": "Profil GitHub"
+  },
+  "prototype": {
+    "notice": "Prototype internal · Fase 03 · Belum untuk publikasi",
+    "index": "Karya pilihan",
+    "identity": "01 / Identitas",
+    "focus": "Software Engineer · Rekayasa Web",
+    "manifesto": "Rekayasa dengan tujuan. Berkarya dengan niat.",
+    "explore": "Jelajahi karya",
+    "contact": "Hubungi saya",
+    "portrait": "Foto potret menunggu persetujuan",
+    "portraitCaption": "Foto potret dan media Engineering Film akan diintegrasikan setelah aset disetujui.",
+    "film": "Engineering Film / studi tata letak",
+    "featured": "02 / Karya utama",
+    "caseStudy": "Pratinjau studi kasus",
+    "source": "Source code",
+    "mediaPending": "Screenshot project menunggu review",
+    "mediaCaption": "Contoh tata letak, bukan screenshot aplikasi.",
+    "workChapter": "03 / Indeks project",
+    "workIntro": "Lima project pilihan dari domain engineering yang berbeda.",
+    "aboutChapter": "04 / Sang engineer",
+    "aboutTitle": "Rekayasa dengan tujuan.",
+    "aboutBody": "Pradipa D Ahnaf adalah software engineer yang berfokus pada rekayasa web. Portofolio ini menyajikan karya pilihan, masalah yang melatarinya, dan keputusan engineering yang terlihat dari source code.",
+    "contactChapter": "05 / Koneksi",
+    "contactTitle": "Mari mulai percakapan.",
+    "contactBody": "Jelajahi repository publik karya pilihan. Tautan kontak profesional dan CV menyusul setelah dikonfirmasi.",
+    "back": "Kembali ke karya pilihan",
+    "overview": "Ringkasan",
+    "problem": "Masalah",
+    "solution": "Solusi",
+    "engineering": "Keputusan engineering",
+    "limitations": "Verifikasi & keterbatasan",
+    "evidence": "Bukti source code",
+    "contribution": "Kontribusi dan hasil",
+    "contributionBody": "Tanggung jawab personal, konteks tim, hasil terverifikasi, dan izin publikasi masih menunggu review.",
+    "stack": "Teknologi",
+    "caseNotice": "Contoh studi kasus · Draft",
+    "footerLine": "Software Engineer / Rekayasa Web"
   }
 }
