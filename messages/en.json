@@ -83,12 +83,14 @@
     "work": "04 / Selected work",
     "index": "Five projects. Different problems.",
     "preview": "Project preview · imagery pending",
-    "workNote": "Move your pointer or keyboard focus across the index. On touch, use direct project links.",
+    "workNote": "Scroll through the five projects. The next card comes forward as you reach its story.",
     "about": "05 / The engineer",
     "aboutTitle": "The person behind the systems.",
     "contact": "06 / Connection",
     "contactTitle": "Let's build something meaningful.",
-    "ribbon": "WEB ENGINEERING"
+    "ribbon": "WEB ENGINEERING",
+    "pauseRibbon": "Pause moving text",
+    "resumeRibbon": "Resume moving text"
   },
   "contactForm": {
     "title": "Send a message",

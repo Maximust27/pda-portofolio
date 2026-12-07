@@ -83,12 +83,14 @@
     "work": "04 / Ausgewählte Projekte",
     "index": "Fünf Projekte. Unterschiedliche Aufgaben.",
     "preview": "Projektvorschau · Bildfreigabe ausstehend",
-    "workNote": "Nutzen Sie Zeiger oder Tastaturfokus. Auf Touchscreens stehen direkte Projektlinks bereit.",
+    "workNote": "Scrollen Sie durch die fünf Projekte. Die nächste Karte erscheint mit ihrem Projektabschnitt.",
     "about": "05 / Der Entwickler",
     "aboutTitle": "Der Mensch hinter den Systemen.",
     "contact": "06 / Verbindung",
     "contactTitle": "Gemeinsam etwas Sinnvolles schaffen.",
-    "ribbon": "WEBENTWICKLUNG"
+    "ribbon": "WEBENTWICKLUNG",
+    "pauseRibbon": "Lauftext anhalten",
+    "resumeRibbon": "Lauftext fortsetzen"
   },
   "contactForm": {
     "title": "Nachricht senden",

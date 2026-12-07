@@ -83,12 +83,14 @@
     "work": "04 / Karya pilihan",
     "index": "Lima project. Masalah berbeda.",
     "preview": "Pratinjau project · gambar menunggu review",
-    "workNote": "Arahkan pointer atau fokus keyboard ke indeks. Pada layar sentuh, gunakan tautan project langsung.",
+    "workNote": "Scroll untuk menjelajahi lima project. Kartu berikutnya maju saat kamu mencapai ceritanya.",
     "about": "05 / Sang engineer",
     "aboutTitle": "Sosok di balik sistem.",
     "contact": "06 / Koneksi",
     "contactTitle": "Mari membangun sesuatu yang bermakna.",
-    "ribbon": "REKAYASA WEB"
+    "ribbon": "REKAYASA WEB",
+    "pauseRibbon": "Jeda teks bergerak",
+    "resumeRibbon": "Lanjutkan teks bergerak"
   },
   "contactForm": {
     "title": "Kirim pesan",

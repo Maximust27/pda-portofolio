@@ -94,3 +94,7 @@ PR #4 merged at 772de3b. The owner clarified that the structural prototype is no
 ### 03B iteration — stronger scroll choreography and contact
 
 Owner requested more visual impact, smooth scrolling and a legacy-style email form. Added a native-scroll sticky feature composition study, eased spatial motion, native anchor smoothing, accent manifesto, reusable four-locale FormSubmit contact form with native POST fallback and explicit privacy disclosure. Registry DNS failed in execution environment, so no dependency or lockfile changes; owner npm install of lenis/gsap/motion is the next integration prerequisite. Browser/build, email activation/delivery, and approved portrait/screenshots remain pending. No email submitted by the connector.
+
+### 03B iteration — scroll deck, ribbon and footer
+
+Owner installed Lenis/GSAP/Motion. Integrated Lenis and ScrollTrigger, scroll-driven reversible five-project deck, responsive full-width right-to-left ribbon with pause, and measured footer reveal. No new dependencies or real images. Old hover-based index retired. Static, reduced-motion and compact-height fallback, contact form and navigation retained. Local build/browser validation pending; PR #5 remains review-only.

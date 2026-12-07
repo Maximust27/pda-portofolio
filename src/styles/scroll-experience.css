@@ -1,0 +1,69 @@
+/* Scroll-driven work deck: static story cards are the default. */
+.pda-scroll-deck { min-inline-size: 0; }
+.pda-deck-stage { display: none; }
+.pda-deck-stories { list-style: none; margin: 0; padding: 0; min-inline-size: 0; }
+.pda-deck-step { padding-block: var(--stack-loose); border-block-start: 1px solid var(--color-line); min-inline-size: 0; }
+.pda-deck-story-content { overflow-wrap: anywhere; }
+.pda-deck-inline-media { overflow: hidden; border: 1px solid var(--color-control-border); margin-block-end: var(--stack-loose); }
+.pda-deck-artwork { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--space-2); padding: var(--panel-padding); block-size: 100%; min-block-size: 0; background: var(--color-surface-raised); color: var(--color-text); }
+.pda-deck-inline-media .pda-deck-artwork { min-block-size: var(--space-40); aspect-ratio: 16 / 9; }
+.pda-deck-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); color: var(--color-muted); overflow-wrap: anywhere; }
+.pda-deck-graphic { display: grid; align-content: center; justify-items: center; text-align: center; min-inline-size: 0; overflow: hidden; background: repeating-linear-gradient(135deg, transparent 0 28px, var(--color-line) 29px 30px); }
+.pda-deck-number { color: var(--color-accent); line-height: .95; }
+.pda-deck-artwork[data-project="sipandu"] .pda-deck-graphic { background: repeating-radial-gradient(circle, transparent 0 26px, var(--color-line) 27px 28px); }
+.pda-deck-artwork[data-project="m-natsir"] .pda-deck-graphic { background: repeating-linear-gradient(90deg, transparent 0 26px, var(--color-line) 27px 28px); }
+.pda-deck-artwork[data-project="edutalent"] .pda-deck-graphic { background: repeating-linear-gradient(0deg, transparent 0 26px, var(--color-line) 27px 28px); }
+.pda-deck-artwork[data-project="marketplace-kampus"] .pda-deck-graphic { background: repeating-linear-gradient(45deg, transparent 0 26px, var(--color-line) 27px 28px); }
+.pda-deck-link { display: inline-flex; align-items: center; gap: var(--control-gap); align-self: flex-start; min-block-size: var(--control-min); }
+.pda-deck-link svg { inline-size: var(--icon-sm); block-size: var(--icon-sm); flex-shrink: 0; }
+@media (min-width: 360px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-stage { position: sticky; inset-block-start: var(--nav-offset); z-index: 2; display: grid; gap: var(--space-2); padding-block: var(--space-3); background: var(--color-bg); }
+  .pda-deck-stage-header { display: flex; justify-content: space-between; gap: var(--space-2); color: var(--color-muted); }
+  .pda-deck-stack { position: relative; block-size: var(--deck-height); isolation: isolate; }
+  .pda-deck-card { position: absolute; inset: 12% 19% 0 0; overflow: hidden; transform-origin: center; border: 1px solid var(--color-control-border); box-shadow: var(--shadow-raised); }
+  .pda-deck-card .pda-deck-artwork { padding: var(--space-3); }
+  .pda-deck-card .pda-deck-number { font-size: var(--type-h1); }
+  .pda-deck-card .pda-deck-graphic .type-h2 { font-size: var(--type-h3); }
+  .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-inline-media { display: none; }
+  .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-step { min-block-size: var(--deck-step-space); display: grid; align-content: center; padding-inline: var(--space-3); }
+  .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-step[data-active="true"] { border-inline-start: 2px solid var(--color-accent); background: color-mix(in srgb, var(--color-surface) 45%, var(--color-bg)); }
+  .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-step:not([data-active="true"]) { border-inline-start: 2px solid transparent; }
+  .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-link { scroll-margin-block-start: calc(var(--deck-height) + var(--space-20)); }
+}
+@media (min-width: 768px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  .pda-scroll-deck[data-stack-enhanced="true"] { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--grid-gap); align-items: start; }
+  .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-stage { inset-block-start: calc(var(--nav-offset) + var(--space-6)); padding-block: var(--space-6); }
+  .pda-deck-stack { block-size: clamp(16rem, 45svh, 29rem); }
+  .pda-deck-card { inset: 12% 21% 0 0; }
+  .pda-deck-card .pda-deck-artwork { padding: var(--panel-padding); }
+  .pda-deck-card .pda-deck-number { font-size: var(--type-display-section); }
+  .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-link { scroll-margin-block-start: 0; }
+}
+
+/* Two equal repeated groups cover the entire viewport; the animation
+   advances exactly one group width, so the seam is invisible at any width. */
+.pda-full-ribbon { position: relative; inline-size: 100%; overflow: clip; padding-block: var(--space-6); }
+.pda-ribbon-bands { display: grid; gap: var(--space-1); }
+.pda-ribbon-band { overflow: clip; background: var(--color-surface-raised); color: var(--color-text); border-block: 1px solid var(--color-line); }
+.pda-ribbon-band[data-band="0"] { background: var(--color-accent); color: var(--color-on-accent); }
+.pda-ribbon-track { display: flex; inline-size: max-content; animation: pda-ribbon-loop var(--ribbon-duration, 28s) linear infinite; animation-play-state: paused; }
+.pda-ribbon-group { display: flex; flex-shrink: 0; align-items: center; justify-content: space-around; gap: var(--space-6); min-inline-size: 100vw; padding: var(--space-3) var(--space-6) var(--space-3) 0; white-space: nowrap; }
+.pda-ribbon-group > span { flex-shrink: 0; }
+.pda-full-ribbon[data-playing="true"][data-ribbon-visible="true"] .pda-ribbon-track { animation-play-state: running; }
+.pda-ribbon-control { display: flex; justify-content: flex-end; padding: var(--space-2) var(--page-gutter) 0; }
+.pda-ribbon-toggle { display: grid; place-items: center; min-block-size: var(--control-min); min-inline-size: var(--control-min); background: var(--color-surface); border: 1px solid var(--color-control-border); cursor: pointer; }
+.pda-ribbon-toggle svg { inline-size: var(--icon-xs); block-size: var(--icon-xs); }
+@keyframes pda-ribbon-loop { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .pda-ribbon-track { animation: none; } .pda-ribbon-control { display: none; } }
+
+/* Reveal footer from beneath the main sheet. No fixed-height assumptions. */
+.pda-footer-reveal-shell { position: relative; isolation: isolate; }
+.pda-footer-reveal-main { position: relative; z-index: 2; background: var(--color-bg); }
+.pda-footer-reveal-panel { position: relative; z-index: 1; }
+.pda-footer-reveal-shell[data-footer-reveal="true"] .pda-footer-reveal-main { border-end-start-radius: var(--footer-reveal-radius); border-end-end-radius: var(--footer-reveal-radius); box-shadow: var(--shadow-raised); }
+.pda-footer-reveal-shell[data-footer-reveal="true"] .pda-footer-reveal-main > .pda-art-direction { border-radius: inherit; }
+.pda-footer-reveal-shell[data-footer-reveal="true"] .pda-footer-reveal-panel { position: sticky; inset-block-end: 0; }
+.pda-footer-reveal-panel[data-keyboard-reveal="true"], .pda-footer-reveal-shell[data-footer-reveal="true"] .pda-footer-reveal-panel:focus-within { position: relative; }
+.pda-site-footer[data-variant="reveal"] { padding-block-start: var(--space-12); overflow: clip; }
+.pda-footer-giant-mark { font-size: clamp(5rem, 16vw, 15rem); line-height: .8; color: var(--color-text); opacity: .28; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .pda-footer-reveal-shell[data-footer-reveal="true"] .pda-footer-reveal-panel { position: relative; } }

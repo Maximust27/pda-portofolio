@@ -9,7 +9,9 @@ import { ContactForm, type ContactLabels } from "@/components/contact/contact-fo
 import { PrototypeShell } from "@/features/portfolio-preview/shell";
 import { getPreviewProjects } from "@/features/portfolio-preview/projects";
 import { SpatialScene } from "@/features/portfolio-preview/spatial-scene";
-import { InteractiveIndex } from "@/features/portfolio-preview/interactive-index";
+import { ScrollProjectStack } from "@/features/portfolio-preview/scroll-project-stack";
+import { FullWidthRibbon } from "@/features/portfolio-preview/full-width-ribbon";
+import { MotionRuntime } from "@/features/portfolio-preview/motion-runtime";
 import { localizedPath } from "@/i18n/paths";
 import { routing } from "@/i18n/routing";
 
@@ -56,6 +58,7 @@ export default async function ArtDirectionPage({ params }: { params: Promise<{ l
 
   return (
     <PrototypeShell locale={locale} path="/prototype/art-direction">
+      <MotionRuntime />
       <main id="main-content" tabIndex={-1} className="pda-art-direction">
         <Container><div className="pda-art-notice"><p className="type-caption text-secondary-text">{t("notice")}</p><a className="pda-link type-control" href={localizedPath(locale, "/prototype")}>{t("compare")} ↗</a></div></Container>
         <section className="pda-art-hero" aria-labelledby="art-hero-name">
@@ -118,12 +121,9 @@ export default async function ArtDirectionPage({ params }: { params: Promise<{ l
           </Container>
         </Section>
         <Section id="work" className="pda-art-work" aria-labelledby="art-work-title">
-          <Container><Stack gap="loose"><p className="type-code text-secondary-text">{t("work")}</p><h2 id="art-work-title" className="type-display-section">{t("index")}</h2><InteractiveIndex entries={entries} previewLabel={t("preview")} /><p className="type-caption text-secondary-text">{t("workNote")}</p></Stack></Container>
+          <Container><Stack gap="loose"><p className="type-code text-secondary-text">{t("work")}</p><h2 id="art-work-title" className="type-display-section">{t("index")}</h2><p className="type-caption text-secondary-text">{t("workNote")}</p><ScrollProjectStack entries={entries} previewLabel={t("preview")} /></Stack></Container>
         </Section>
-        <SpatialScene className="pda-art-ribbon-scene">
-          <div className="pda-art-ribbon pda-art-ribbon-one" aria-hidden="true">{[0, 1, 2, 3].map((i) => <span key={i} className="type-code">PDA. ✦ {t("ribbon")} / 01—05</span>)}</div>
-          <div className="pda-art-ribbon pda-art-ribbon-two" aria-hidden="true">{[0, 1, 2, 3].map((i) => <span key={i} className="type-code">PDA. / {t("ribbon")} ✦</span>)}</div>
-        </SpatialScene>
+        <FullWidthRibbon text={t("ribbon")} pauseLabel={t("pauseRibbon")} resumeLabel={t("resumeRibbon")} />
         <Section id="about" className="pda-art-about" aria-labelledby="art-about-title">
           <Container><EditorialGrid className="pda-art-about-grid"><GridItem wide={6}><Stack gap="loose"><p className="type-code text-secondary-text">{t("about")}</p><h2 id="art-about-title" className="type-display-section">{t("aboutTitle")}</h2><Prose><p className="type-lead">{p("aboutBody")}</p></Prose></Stack></GridItem><GridItem wide={6}><div className="pda-art-about-specimen" aria-hidden="true"><span className="wordmark">PDA.</span><span className="type-code">{t("focus")} / 01—05</span></div></GridItem></EditorialGrid></Container>
         </Section>
@@ -140,7 +140,6 @@ export default async function ArtDirectionPage({ params }: { params: Promise<{ l
               </GridItem>
               <GridItem wide={6}><ContactForm labels={contactLabels} /></GridItem>
             </EditorialGrid>
-            <div className="pda-art-endmark wordmark" aria-hidden="true">PDA.</div>
           </Container>
         </Section>
       </main>

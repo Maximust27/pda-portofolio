@@ -37,38 +37,13 @@
 .pda-art-caption { padding-block: var(--space-2); }
 .pda-art-feature-info { margin-block-start: var(--stack-loose); align-items: start; }
 .pda-art-work { border-block-start: 1px solid var(--color-line); }
-.pda-art-index-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--grid-gap); align-items: start; }
-.pda-art-index-preview { display: none; }
-.pda-art-index-sheet { position: relative; overflow: hidden; min-block-size: var(--space-40); aspect-ratio: 4 / 3; display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-3); background: var(--color-surface); border: 1px solid var(--color-line); padding: var(--panel-padding); animation: pda-art-preview-in var(--duration-normal) var(--ease-out) both; }
-.pda-art-sheet-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); color: var(--color-muted); }
-.pda-art-sheet-art { display: grid; align-content: center; justify-items: center; text-align: center; min-inline-size: 0; background: repeating-linear-gradient(135deg, transparent 0 28px, var(--color-line) 29px 30px); }
-.pda-art-sheet-number { color: var(--color-accent); }
-.pda-art-index-sheet[data-project="sipandu"] .pda-art-sheet-art { background: repeating-radial-gradient(circle at 50% 50%, transparent 0 26px, var(--color-line) 27px 28px); }
-.pda-art-index-sheet[data-project="m-natsir"] .pda-art-sheet-art { background: repeating-linear-gradient(90deg, transparent 0 26px, var(--color-line) 27px 28px); }
-.pda-art-index-sheet[data-project="edutalent"] .pda-art-sheet-art { background: repeating-linear-gradient(0deg, transparent 0 26px, var(--color-line) 27px 28px); }
-.pda-art-index-sheet[data-project="marketplace-kampus"] .pda-art-sheet-art { background: repeating-linear-gradient(45deg, transparent 0 26px, var(--color-line) 27px 28px); }
-.pda-art-index-list { list-style: none; padding: 0; margin: 0; border-block-start: 1px solid var(--color-line); }
-.pda-art-index-list li { border-block-end: 1px solid var(--color-line); }
-.pda-art-index-row { display: grid; grid-template-columns: var(--space-8) minmax(0, 1fr); align-items: center; gap: var(--space-3); min-block-size: var(--space-24); padding: var(--space-4) var(--space-2); }
-.pda-art-index-copy { min-inline-size: 0; display: grid; gap: var(--space-1); overflow-wrap: anywhere; }
-.pda-art-index-action { grid-column: 2; display: flex; align-items: center; gap: var(--space-2); }
-.pda-art-index-action svg { inline-size: var(--icon-sm); block-size: var(--icon-sm); flex-shrink: 0; }
-.pda-art-index-row:focus-visible { outline-offset: -2px; }
-.pda-art-ribbon-scene { min-block-size: var(--art-ribbon-height); display: grid; place-items: center; overflow: clip; }
-.pda-art-ribbon { position: absolute; display: flex; align-items: center; inline-size: max-content; white-space: nowrap; gap: var(--space-6); padding: var(--space-3); border-block: 1px solid var(--color-line); }
-.pda-art-ribbon-one { background: var(--color-accent); color: var(--color-on-accent); transform: translateX(calc(var(--scene-scroll) * var(--space-20))) rotate(7deg); }
-.pda-art-ribbon-two { background: var(--color-surface-raised); color: var(--color-text); transform: translateX(calc(var(--scene-scroll) * -1 * var(--space-20))) rotate(-5deg); }
 .pda-art-about-grid { align-items: center; }
 .pda-art-about-specimen { display: grid; align-content: center; justify-items: center; text-align: center; gap: var(--space-2); aspect-ratio: 4 / 3; background: radial-gradient(ellipse at 80% 20%, color-mix(in srgb, var(--color-accent) 16%, var(--color-surface)), var(--color-bg)); border-block: 1px solid var(--color-line); color: var(--color-muted); }
 .pda-art-about-specimen .wordmark { font-size: var(--art-display-mark); line-height: 1; }
 .pda-art-contact { border-block-start: 1px solid var(--color-line); padding-block-end: var(--space-6); }
-.pda-art-endmark { font-size: var(--art-display-mark); line-height: .95; color: var(--color-muted); opacity: .28; margin-block-start: var(--space-12); text-align: center; }
 @media (min-width: 768px) {
   .pda-art-manifesto-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 8fr) minmax(0, 1fr); }
   .pda-art-rule { display: block; }
-  .pda-art-index-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); }
-  .pda-art-index-preview { display: grid; gap: var(--space-2); position: sticky; inset-block-start: calc(var(--nav-offset) + var(--space-4)); }
-  .pda-art-index-row[data-active="true"] { background: var(--color-surface); box-shadow: inset 3px 0 var(--color-accent); }
 }
 @media (min-width: 1024px) {
   .pda-art-hero-grid { min-block-size: var(--art-stage-min); grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 1fr auto; gap: var(--grid-gap); align-items: center; }
@@ -77,8 +52,6 @@
   .pda-art-hero-role { grid-column: 9 / 13; grid-row: 2; align-self: end; }
   .pda-art-feature-panels { inline-size: 78%; margin-inline: auto; }
   .pda-art-feature-panel { aspect-ratio: 5 / 4; }
-  .pda-art-index-row { grid-template-columns: var(--space-8) minmax(0, 1fr) minmax(0, 9rem); gap: var(--space-3); }
-  .pda-art-index-action { grid-column: auto; justify-content: flex-end; text-align: end; }
 }
 @media (max-width: 1023px) {
   .pda-art-portrait { inline-size: min(100%, 27rem); margin-inline: auto; }
@@ -92,8 +65,7 @@
   .pda-art-feature-panel[data-panel="3"] { grid-column: 1 / -1; }
 }
 @media (hover: hover) and (pointer: fine) { .pda-art-index-row:hover { background: var(--color-surface); } }
-@keyframes pda-art-preview-in { from { opacity: .5; transform: translateY(var(--space-1)); } to { opacity: 1; transform: translateY(0); } }
-@media (prefers-reduced-motion: reduce) { .pda-spatial-scene { --scene-x: 0 !important; --scene-y: 0 !important; --scene-scroll: 0 !important; } .pda-art-index-sheet { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pda-spatial-scene { --scene-x: 0 !important; --scene-y: 0 !important; --scene-scroll: 0 !important; } }
 
 /* 03B iteration: the scene changes composition during ordinary scrolling. */
 .pda-spatial-scene { --scene-progress: 0; }

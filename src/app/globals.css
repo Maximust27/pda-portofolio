@@ -9,6 +9,7 @@
 @import "../styles/portfolio.css";
 @import "../styles/art-direction.css";
 @import "../styles/contact.css";
+@import "../styles/scroll-experience.css";
 
 @theme inline {
   --color-background: var(--color-bg);
