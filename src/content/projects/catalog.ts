@@ -538,7 +538,7 @@ export const projectCatalog: readonly ProjectRecord[] = [
       "Laravel 13",
       "Livewire 4"
     ],
-    "placement": "archive",
+    "placement": "home",
     "featureCandidate": false,
     "score": {
       "problem": 4,
@@ -569,7 +569,7 @@ export const projectCatalog: readonly ProjectRecord[] = [
       }
     ],
     "reviewNotes": [
-      "Related commerce domain but distinct two-sided marketplace problem; keep as archive candidate rather than crowd Home.",
+      "Owner selected for Home. Distinguish the two-sided campus marketplace (listing, cart, orders, messaging) from Flowmerce's retail inventory and point-of-sale operations.",
       "Review checkout, messaging and contribution scope in more detail before publication.",
       "No online payment, real-time capability, public deployment or user outcomes verified."
     ],

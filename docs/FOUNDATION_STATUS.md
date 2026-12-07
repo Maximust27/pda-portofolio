@@ -80,3 +80,5 @@ The owner reported that the saved palette stays correct on hard refresh, but the
 ### Phase 02 — Content curation
 
 PR #2 was merged by the owner at 2bf9a71. The owner reported that saved theme and label behave acceptably, with a small hard-refresh twitch remaining; retain as a production profiling/polishing item. Build/browser test results remain unverified in this session. Phase 02 evidence review, draft localized project catalog, publication selectors and case study contract are documented in [PROJECT_AUDIT.md](PROJECT_AUDIT.md) and [CASE_STUDY_TEMPLATE.md](CASE_STUDY_TEMPLATE.md). No draft project routes or media are published. Owner review and local lint/type/build gates are pending.
+
+Owner decision (2026-12-07): Selected Work contains exactly five launch candidates, in order: Flowmerce, SIPANDU, M-Natsir, EduTalent and Marketplace Kampus. Flowmerce remains the provisional featured candidate; PDA. is a separate future case study, not part of the launch five. This is a curation decision, not permission to publish unreviewed media or claims. All publication gates remain in force.

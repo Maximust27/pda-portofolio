@@ -14,9 +14,9 @@ Follow Master Blueprint section 07: problem value 30%, technical complexity 25%,
 | SIPANDU Platform | 5/5 | 4/5 | 4/5 | 62/70 | Home candidate |
 | M-Natsir | 4/5 | 5/5 | 5/5 | 64/70 | Home candidate |
 | EduTalent Holistic | 4/5 | 4/5 | 3/5 | 53/70 | Home candidate |
-| Marketplace Kampus | 4/5 | 3/5 | 3/5 | 48/70 | Archive candidate |
+| Marketplace Kampus | 4/5 | 3/5 | 3/5 | 48/70 | Home candidate (owner selected) |
 
-Proposed Home order: Flowmerce (featured candidate), SIPANDU, M-Natsir, EduTalent. Flowmerce offers a concrete transactional engineering story. SIPANDU adds a multi-role community-health workflow, M-Natsir adds publishing and search engineering, and EduTalent adds school progress/scheduling. Marketplace Kampus addresses a distinct two-sided marketplace, but overlaps the broader commerce story; keep it as archive candidate rather than repeating commerce on Home. PDA. should be a future case study only after meaningful implementation and verified results. Order is editorial, not strictly sorted by incomplete scores.
+Owner-confirmed five-project Home selection (2026-12-07), in this order: Flowmerce (provisional featured candidate), SIPANDU, M-Natsir, EduTalent, Marketplace Kampus. Flowmerce offers a concrete transactional engineering story. SIPANDU adds a multi-role community-health workflow, M-Natsir adds publishing and search engineering, and EduTalent adds school progress/scheduling. Marketplace Kampus joins Selected Work at the owner's request. Its two-sided campus marketplace story (listing, cart, orders and messaging) is distinct from Flowmerce's internal retail inventory and POS operations; emphasize that difference in the case studies. PDA. should be a future case study only after meaningful implementation and verified results. Order is editorial, not strictly sorted by incomplete scores.
 
 All six records remain **draft**. No definitive feature designation or selected published project exists. Before release, confirm contribution/permission, review images and translations, add verified results where available, and complete the missing two scoring dimensions. Existing public source or screenshots do not automatically grant permission to reproduce client or third-party content.
 
@@ -108,7 +108,7 @@ All six records remain **draft**. No definitive feature designation or selected 
 ### Marketplace Kampus
 
 - Source: [repository](https://github.com/Maximust27/marketplace-kampus), revision `9c6e550694c725f177f42a5d8516f7bdfaf29908`.
-- Placement: archive; feature candidate: no.
+- Placement: home; feature candidate: no.
 - Verified declared stack: PHP, Laravel 13, Livewire 4.
 - Recent commit sample: 7/7 returned commits associated with Maximust27; this is account-level evidence, not proof of solo authorship or a particular contribution.
 - Source evidence:
@@ -117,7 +117,7 @@ All six records remain **draft**. No definitive feature designation or selected 
 - Image candidates (existing legacy paths; not visually inspected or approved):
   - [legacy homepage cover](https://github.com/Maximust27/Maximust27.github.io/blob/5a2d2e1735b42b1207cee5fbea2487ca91cb8ec0/src/campushub.webp)
 - Before publishing:
-  - Related commerce domain but distinct two-sided marketplace problem; keep as archive candidate rather than crowd Home.
+  - Owner selected for Home. Distinguish two-sided marketplace workflows from Flowmerce's retail operations.
   - Review checkout, messaging and contribution scope in more detail before publication.
   - No online payment, real-time capability, public deployment or user outcomes verified.
 
@@ -163,5 +163,5 @@ Security/privacy note: some older public repos contain a tracked file named .env
 - `src/content/projects/index.ts` validates publication conditions and exposes published-only selectors and static params for future Work routes. No routes are added in this phase; zero projects are public.
 - Typed short-form data is used now to avoid introducing dependencies just for draft material. Full per-locale MDX case studies remain planned under Blueprint section 07/08; do not silently treat short drafts as finished long-form content.
 - Asset candidate links point to existing legacy source for review only. Do not hotlink, copy or render them publicly in PDA. until permission, dimensions, sanitization, localized alt/caption and visual QA are complete. Approved images will live under public/images/projects. Future Work route integration must verify actual image file existence and dimensions at build time.
-- Owner confirmation needed: project roles/team context and publication approval; use sanitized demonstration screenshots; choose exact featured selection after visual review; confirm résumé and portrait separately.
+- Owner confirmation needed: project roles/team context and publication approval; use sanitized demonstration screenshots; confirm featured designation after visual review (five-project selection already confirmed); confirm résumé and portrait separately.
 - Next phase: visual prototype/navigation using an explicitly development-only specimen, not public draft pages. Complete local lint/typecheck/build and phase 01B first-paint regression review. Full app execution, image verification and build/browser tests were not performed in this audit.
