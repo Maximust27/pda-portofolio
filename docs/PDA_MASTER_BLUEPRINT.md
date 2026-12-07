@@ -867,3 +867,7 @@ Use Hero B as the sole art direction for future homepage development. Retire Her
 ### Phase 04A implementation decision — real routes and publication gate
 
 Use the accepted Signature Hero composition at the actual locale homepage, with shared Work, case-study, About and Contact components. Local development may inspect the selected draft records with explicit review notices; every production build remains published-only and noindex until launch approval. A missing published project/locale is not a release page. Only register approved image derivatives; withhold unverified Experience, CV and links. See docs/PHASE_04.md.
+
+### Owner refinement — capabilities within Selected Work
+
+On Home, place engineering technologies alongside each selected project in the scroll-driven story, together with a short description, the problem and the implemented solution. Do not repeat the standalone capabilities list on Home; retain the overview on About and deeper engineering decisions, contribution and evidence in case studies. Keep the approved scroll-first composition and responsive readable fallback.

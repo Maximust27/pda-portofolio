@@ -7,7 +7,6 @@ import { ActionLink } from "@/components/ui/primitives";
 import Image from "next/image";
 import { PortfolioShell } from "@/features/portfolio/shell";
 import { ContactSection } from "@/features/portfolio/contact";
-import { Capabilities } from "@/features/portfolio/capabilities";
 import { ProjectImage } from "@/features/portfolio/media";
 import { getHomeProjects, getProjectMedia, getPortrait, isInternalReview, projectPath } from "@/features/portfolio/content";
 import { PrototypeShell } from "@/features/portfolio-preview/shell";
@@ -38,7 +37,8 @@ export async function ArtDirectionExperience({ params, preview = true }: { param
   const portrait = getPortrait(locale);
   const entries = projects.map((project) => ({
     slug: project.slug, title: project.title, summary: project.copy[locale].summary,
-    stack: project.stack.slice(1, 3).join(" / "),
+    problem: project.copy[locale].problem, solution: project.copy[locale].solution,
+    stack: project.stack,
     href: localizedPath(locale, projectPath(project.slug)), action: pages("caseStudy"),
     image: getProjectMedia(project, locale)[0],
   }));
@@ -94,10 +94,9 @@ export async function ArtDirectionExperience({ params, preview = true }: { param
           </Container>
         </Section>}
         {entries.length > 0 && <Section id="work" className="pda-art-work" aria-labelledby="art-work-title">
-          <Container><Stack gap="loose"><p className="type-code text-secondary-text">{t("work")}</p><h2 id="art-work-title" className="type-display-section">{review ? t("index") : pages("workTitle")}</h2><p className="type-caption text-secondary-text">{pages("scrollNote")}</p><ScrollProjectStack entries={entries} previewLabel={review ? t("preview") : undefined} /><ActionLink variant="secondary" className="pda-inline-action" href={localizedPath(locale, "/work")}>{pages("allWork")}<ArrowUpRight aria-hidden="true" /></ActionLink></Stack></Container>
+          <Container><Stack gap="loose"><p className="type-code text-secondary-text">{t("work")}</p><h2 id="art-work-title" className="type-display-section">{review ? t("index") : pages("workTitle")}</h2><p className="type-caption text-secondary-text">{pages("scrollNote")}</p><ScrollProjectStack entries={entries} labels={{ problem: p("problem"), solution: p("solution"), stack: p("stack") }} previewLabel={review ? t("preview") : undefined} /><ActionLink variant="secondary" className="pda-inline-action" href={localizedPath(locale, "/work")}>{pages("allWork")}<ArrowUpRight aria-hidden="true" /></ActionLink></Stack></Container>
         </Section>}
         <FullWidthRibbon text={t("ribbon")} pauseLabel={t("pauseRibbon")} resumeLabel={t("resumeRibbon")} />
-        <Capabilities locale={locale} projects={projects} />
         <Section id="about" className="pda-art-about" aria-labelledby="art-about-title">
           <Container><EditorialGrid className="pda-art-about-grid"><GridItem wide={6}><Stack gap="loose"><p className="type-code text-secondary-text">{t("about")}</p><h2 id="art-about-title" className="type-display-section">{t("aboutTitle")}</h2><Prose><p className="type-lead">{pages("aboutBody")}</p></Prose><ActionLink variant="secondary" className="pda-inline-action" href={localizedPath(locale, "/about")}>{n("about")}<ArrowUpRight aria-hidden="true" /></ActionLink></Stack></GridItem><GridItem wide={6}><div className="pda-art-about-specimen" aria-hidden="true"><span className="wordmark">PDA.</span><span className="type-code">{t("focus")}{projects.length ? ` / 01—${String(projects.length).padStart(2, "0")}` : ""}</span></div></GridItem></EditorialGrid></Container>
         </Section>

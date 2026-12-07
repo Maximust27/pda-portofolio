@@ -7,7 +7,8 @@ import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-type Entry = { slug: string; title: string; summary: string; stack: string; href: string; action: string; image?: LocalMedia };
+type Entry = { slug: string; title: string; summary: string; problem: string; solution: string; stack: readonly string[]; href: string; action: string; image?: LocalMedia };
+type StoryLabels = { problem: string; solution: string; stack: string };
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const number = (index: number) => String(index + 1).padStart(2, "0");
 
@@ -40,12 +41,12 @@ function DeckArtwork({ entry, index }: { entry: Entry; index: number }) {
         <span className="wordmark type-h2">{entry.title}</span>
         </>}
       </div>
-      <div className="pda-deck-meta type-caption"><span>{entry.stack}</span><span>+</span></div>
+      <div className="pda-deck-meta type-caption"><span>{entry.title}</span><span>+</span></div>
     </div>
   );
 }
 
-export function ScrollProjectStack({ entries, previewLabel }: { entries: readonly Entry[]; previewLabel?: string }) {
+export function ScrollProjectStack({ entries, labels, previewLabel }: { entries: readonly Entry[]; labels: StoryLabels; previewLabel?: string }) {
   const root = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const counter = useRef<HTMLSpanElement>(null);
@@ -164,11 +165,28 @@ export function ScrollProjectStack({ entries, previewLabel }: { entries: readonl
         {entries.map((entry, index) => (
           <li key={entry.slug} data-deck-step className="pda-deck-step">
             <div className="pda-deck-inline-media squircle" data-shape="sm" aria-hidden="true"><DeckArtwork entry={entry} index={index} /></div>
-            <div className="pda-deck-story-content pda-stack" data-gap="loose">
+            <div className="pda-deck-story-content pda-stack" data-gap="normal">
               <p className="type-code text-secondary-text">{number(index)} / {String(entries.length).padStart(2, "0")}</p>
               <h3 className="type-display-section">{entry.title}</h3>
               <p className="type-lead">{entry.summary}</p>
-              <p className="type-small text-secondary-text">{entry.stack}</p>
+              <dl className="pda-deck-details">
+                <div className="pda-deck-detail">
+                  <dt className="type-label text-secondary-text">{labels.problem}</dt>
+                  <dd className="type-body">{entry.problem}</dd>
+                </div>
+                <div className="pda-deck-detail">
+                  <dt className="type-label text-secondary-text">{labels.solution}</dt>
+                  <dd className="type-body">{entry.solution}</dd>
+                </div>
+                <div className="pda-deck-detail">
+                  <dt className="type-label text-secondary-text">{labels.stack}</dt>
+                  <dd>
+                    <ul className="pda-deck-technologies" role="list">
+                      {entry.stack.map((technology) => <li key={technology} className="pda-stack-tag squircle type-code" data-shape="xs">{technology}</li>)}
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
               <a className="pda-deck-link pda-link type-control" href={entry.href}>{entry.action}<ArrowUpRight aria-hidden="true" /></a>
             </div>
           </li>
