@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "title": "PDA. — Pradipa D Ahnaf, Software Engineer",
+    "description": "Portofolio rekayasa perangkat lunak dan pengembangan web Pradipa D Ahnaf."
+  },
+  "home": {
+    "profession": "Software Engineer · Rekayasa Web",
+    "status": "Portofolio sedang dikembangkan.",
+    "preview": "Buka pratinjau sistem desain internal"
+  },
+  "controls": {
+    "language": "Bahasa",
+    "theme": "Tampilan",
+    "system": "Sistem",
+    "light": "Terang",
+    "dark": "Gelap"
+  }
+}

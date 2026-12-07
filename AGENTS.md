@@ -22,6 +22,6 @@ Read `docs/PDA_MASTER_BLUEPRINT.md` before work and `docs/FOUNDATION_STATUS.md` 
 
 - Use semantic tokens from src/styles; global type roles, 4-point spacing, editorial grid, and squircle progressive enhancement. No ad hoc page-level font, colors, padding, gap or radius. Art-directed exceptions must be documented.
 - Server Components by default. Add client boundaries only for necessary interactivity. Keep primary content in semantic HTML and respect reduced motion.
-- EN/ID/DE/JA must share hierarchy and layout; use Japanese optical adjustments and German wrapping. Theme default is system; explicit theme preference will be persisted in Phase 01B.
+- EN/ID/DE/JA must share hierarchy and layout; use Japanese optical adjustments and German wrapping. Theme default is system; next-themes persists explicit choices using the pda-theme storage key. Localized pages use the [locale] root layout and statically generated explicit locale URLs. Keep the deterministic / → /en redirect and do not add locale-detection middleware. Use next-intl dictionaries for user-facing UI; update every locale together. Preserve same-page locale links and verify routes exist.
 - Keep preview development-only and unfinished site noindex. Do not publish invented project metrics, personal information, unapproved portrait, or placeholder case studies.
 - No paid dependencies or unnecessary backend. Commit package and lockfile together when adding dependencies. Validate lint, types, production build and browser checks before release.

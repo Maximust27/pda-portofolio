@@ -1,4 +1,4 @@
-:root {
+:root, [lang="en"], [lang="id"], [lang="de"] {
   --pda-font-sans: var(--font-latin-sans, system-ui), system-ui, sans-serif;
   --pda-font-mono: var(--font-latin-mono, ui-monospace), ui-monospace, monospace;
   --type-display-hero: clamp(3rem, 1.7rem + 5.5vw, 7rem);
@@ -37,6 +37,7 @@
   --tracking-lead: -.01em;
   --tracking-label: .025em;
 }
+[lang="en"], [lang="id"], [lang="de"] { font-family: var(--pda-font-sans); }
 [lang="ja"] {
   --pda-font-sans: var(--font-jp, sans-serif), var(--font-latin-sans, system-ui), system-ui, sans-serif;
   --pda-font-mono: var(--font-latin-mono, ui-monospace), var(--font-jp, sans-serif), monospace;
