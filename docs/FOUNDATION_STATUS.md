@@ -31,3 +31,48 @@ Implementation is committed for review, not certified as passing: the GitHub con
 ## Next phase — 01B
 
 Install next-intl and next-themes with an updated lockfile using npm; implement four locale routes and HTML lang, persistent light/dark/system switching, and localized controls; verify static rendering and hydration. Then audit project content, design prototype, and creative development. Keep noindex until production content is complete.
+
+## Phase 01B — Locale and appearance foundation
+
+Implementation delivered for review on the existing dependency branch. Phase 01A PR #1 was merged by the owner; the Windows dependency lock was resolved by stopping the dev server per owner report. Lint, typecheck, build and browser test results have not been independently confirmed.
+
+- Dependencies and npm lockfile installed and committed by the owner. No manual lockfile changes.
+- English, Indonesian, German and Japanese root layouts use one shared route segment, validated locale, `generateStaticParams`, correct HTML lang, localized metadata and next-intl dictionary loading. Next 16.3+ root params API avoids locale middleware; this must be verified on installed Next 16.5.0.
+- Root redirect: / to /en, always. Explicit locales are not automatically redirected; unsupported locale must return 404.
+- Language controls link to the same existing page in each language. No flag-only selection, cookies or geo detection. Home UI and controls translated; German and Japanese text is provisional pending review.
+- next-themes writes the resolved appearance to data-theme, with system as default and pda-theme localStorage preference. The selector waits until hydration; controls use shared spacing and squircle tokens. No JS is required for baseline system colors or language links.
+- Global CSS still owns all palettes, typography and shape tokens; no duplicate theme palettes.
+- Internal preview: /en/design-system, /id/design-system, /de/design-system, /ja/design-system only in development. Old /design-system redirects to /en/design-system only in development. The specimen instructions are intentionally English and marked lang=en; navigation controls and specimens exercise other locales.
+- All current content remains noindex; final canonical host, hreflang, sitemap, and SEO release configuration are not yet implemented. No final portfolio homepage yet.
+
+### Phase 01B validation (pending)
+
+Stop the dev server before npm ci on Windows. Run `npm ci`, `npm run lint`, `npx next typegen`, `npx tsc --noEmit`, `npm run build`, then `npm run dev` (or use `npm run start` after build for production checks).
+
+Check build output: all four locale homepage paths should be prerendered, not dynamically rendered. Verify / redirects to /en, correct HTML lang and localized title at each route, unknown locale returns 404, locale change retains current page, keyboard focus, no overflow at 320/390/768/1024/1440 px, German word wrapping and Japanese glyphs/line spacing. Verify appearance selection persists after reload and switching locale, system follows OS, no hydration warnings, no first-paint flash in production, and internal preview returns 404 in production. Inspect actual HTML and browser network for font behavior. Confirm Next's installed framework docs and next-intl root params behavior. If there is an ESLint peer warning, distinguish warnings from actual lint failures; do not force dependency resolution.
+
+### Next phase — 02
+
+After Phase 01B validation and review: audit public project repositories and existing portfolio, document evidence and contributions, select strongest nonredundant work, identify missing project assets, then build typed content manifest and case-study structure. Do not invent screenshots, metrics or personal claims.
+
+### Phase 01B follow-up — theme script compatibility and Dropdown
+
+The owner reported a React console error from next-themes 0.4.6 with Next.js 16.5.0 / React 19.3.1. Upstream issues #385, #387 and #397 document the script-rendering problem, including locale layout remounts. The blueprint allows an equivalent lightweight theme implementation.
+
+- Replaced the active next-themes provider with the internal PDA theme store, preserving the existing `pda-theme` localStorage key and system/light/dark preferences. The root data-theme now stores the preference (system/light/dark), not the resolved theme. CSS resolves system live via prefers-color-scheme. No runtime request data or new dependencies.
+- The fixed bootstrap is emitted with Next.js `useServerInsertedHTML` during initial server rendering, not returned as a client script element. The client store uses useSyncExternalStore, restores the current preference on locale remount and listens for cross-tab storage updates. Blocked storage degrades to an in-session choice.
+- `Dropdown` is a reusable client choice-menu primitive with icon slots, checked item, balanced horizontal padding, keyboard arrows/Home/End/Enter/Space/Escape/Tab, typeahead, and outside dismissal. ThemeSwitcher uses it. The design is driven by existing tokens and squircle fallback. No language links were replaced: real hrefs remain important for navigation and crawlability.
+- The superseded next-themes package is left installed in package.json and lockfile for now; remove with `npm uninstall next-themes` on a real npm checkout after this fix is validated, committing both files. No hand-edited lockfile.
+- Review the popup near viewport edges before integrating into final navigation; this baseline is anchored below the trigger and does not yet implement collision-aware placement.
+- Validation pending: lint, typegen/types, production build; hard refresh and client-switch all locales with DevTools open; assert no script warning, no hydration error, no visible flash; theme persistence, cross-tab sync, OS change in system mode, blocked storage fallback. Test dropdown with mouse, touch, keyboard and a screen reader, including reduced motion, 320px viewport and both themes. Confirm static rendering remains intact.
+
+References: https://github.com/pacocoursey/next-themes/issues/385, https://github.com/pacocoursey/next-themes/issues/387, https://github.com/pacocoursey/next-themes/issues/397, https://nextjs.org/docs/app/guides/css-in-js (server HTML insertion).
+
+### Phase 01B follow-up — first-paint theme indicator
+
+The owner reported that the saved palette stays correct on hard refresh, but the dropdown label briefly shows System before changing to the stored choice. The server snapshot intentionally returns system because server-rendered HTML cannot read browser storage. Changing that snapshot to read localStorage would risk a hydration mismatch.
+
+- Keep the deterministic server snapshot and existing server-only bootstrap. ThemeSwitcher supplies a reusable optional Dropdown value-content slot containing all three localized labels/icons in identical server/client markup.
+- CSS uses the root data-theme preference to display only the correct value; inactive values use display:none. This makes the displayed value follow the same root preference as the palette before hydration. The generic Dropdown default rendering is unchanged. Interactive checked state continues to use the subscribed React store.
+- No extra scripts, storage reads, dependencies, cookies, skeletons, timers, hydration suppression or dynamic server rendering introduced.
+- Verify in production and development: set OS dark, choose Light, hard reload with cache disabled and CPU/network throttling; invert the combination, test System, all four locales, cross-tab changes and blocked storage. Check visible label/icon, accessible button name, checked item, background, console, and layout. Browser/build validation is pending.

@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "title": "PDA. — Pradipa D Ahnaf｜ソフトウェアエンジニア",
+    "description": "Pradipa D Ahnaf のソフトウェア開発・ウェブ開発ポートフォリオ。"
+  },
+  "home": {
+    "profession": "ソフトウェアエンジニア · ウェブ開発",
+    "status": "ポートフォリオは現在開発中です。",
+    "preview": "内部デザインシステムのプレビューを開く"
+  },
+  "controls": {
+    "language": "言語",
+    "theme": "外観",
+    "system": "システム",
+    "light": "ライト",
+    "dark": "ダーク"
+  }
+}

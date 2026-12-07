@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
+import { FoundationControls } from "@/components/navigation/foundation-controls";
+import { localizedPath } from "@/i18n/paths";
+import { routing } from "@/i18n/routing";
 import { Cluster, Container, EditorialGrid, GridItem, Prose, Section, Stack } from "@/components/layout/primitives";
 import { Button, Divider, IconButton, MediaFrame, Shape, TextLink } from "@/components/ui/primitives";
 
@@ -16,17 +20,21 @@ const swatches = ["bg", "surface", "surface-raised", "text", "muted", "subtle", 
 const shapeSizes = ["square", "xs", "sm", "md", "lg", "xl"] as const;
 const spacing = [1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32, 40] as const;
 
-export default function DesignSystemPage() {
+export default async function DesignSystemPage({ params }: { params: Promise<{ locale: string }> }) {
   if (process.env.NODE_ENV !== "development") notFound();
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) notFound();
   return (
     <main>
       <Section density="compact">
         <Container>
           <Stack gap="loose">
             <Cluster>
-              <Link href="/" className="wordmark type-h3">PDA.</Link>
-              <span className="type-code text-secondary-text">INTERNAL / FOUNDATION 01A</span>
+              <Link href={localizedPath(locale)} className="wordmark type-h3">PDA.</Link>
+              <span className="type-code text-secondary-text">INTERNAL / FOUNDATION 01B</span>
             </Cluster>
+            <FoundationControls locale={locale} path="/design-system" />
+            <Stack gap="loose" lang="en">
             <h1 className="type-display-section">Design system.</h1>
             <p className="type-lead pda-prose">Global tokens, typography, layout and continuous corners. Development specimen only; not a public portfolio page.</p>
             <Divider />
@@ -103,7 +111,8 @@ export default function DesignSystemPage() {
             <MediaFrame id="media-specimen" caption="Decorative test surface, not a real project screenshot." shape="lg">
               <div className="pda-panel aspect-video flex items-center justify-center type-h3">PDA. / Media</div>
             </MediaFrame>
-            <p className="type-caption text-secondary-text">Squircle uses native corner-shape when supported; border-radius is the fallback. System theme follows the OS. Persistent theme switching and locale routing are reserved for Phase 01B.</p>
+            <p className="type-caption text-secondary-text">Squircle uses native corner-shape when supported; border-radius is the fallback. Change appearance using the reusable Dropdown above and switch locale to test routing. System follows OS preference. Test the menu with arrow keys, Escape, Tab, and pointer/touch.</p>
+            </Stack>
           </Stack>
         </Container>
       </Section>

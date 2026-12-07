@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "title": "PDA. — Pradipa D Ahnaf, Software Engineer",
+    "description": "Das Portfolio von Pradipa D Ahnaf für Softwareentwicklung und Web Engineering."
+  },
+  "home": {
+    "profession": "Software Engineer · Webentwicklung",
+    "status": "Das Portfolio befindet sich in Entwicklung.",
+    "preview": "Interne Designsystem-Vorschau öffnen"
+  },
+  "controls": {
+    "language": "Sprache",
+    "theme": "Darstellung",
+    "system": "System",
+    "light": "Hell",
+    "dark": "Dunkel"
+  }
+}
