@@ -56,6 +56,7 @@ export function getProjectMedia(project: ProjectRecord, locale: Locale): LocalMe
 export function getPortrait(locale: Locale): LocalMedia | null {
   const portrait = profile.portrait;
   if (!portrait?.publicationApproved) return null;
+  if (!routing.locales.every((locale) => portrait.alt[locale]?.trim())) throw new Error("[portfolio media] Missing localized portrait alt text");
   assertLocalMedia(portrait.src, portrait.width, portrait.height, "/images/profile/");
   return { src: portrait.src, width: portrait.width, height: portrait.height, alt: portrait.alt[locale], caption: "" };
 }

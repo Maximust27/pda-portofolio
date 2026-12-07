@@ -7,6 +7,7 @@ import { ActionLink } from "@/components/ui/primitives";
 import Image from "next/image";
 import { PortfolioShell } from "@/features/portfolio/shell";
 import { ContactSection } from "@/features/portfolio/contact";
+import { Capabilities } from "@/features/portfolio/capabilities";
 import { ProjectImage } from "@/features/portfolio/media";
 import { getHomeProjects, getProjectMedia, getPortrait, isInternalReview, projectPath } from "@/features/portfolio/content";
 import { PrototypeShell } from "@/features/portfolio-preview/shell";
@@ -78,7 +79,7 @@ export async function ArtDirectionExperience({ params, preview = true }: { param
               <div className="pda-art-feature-back" aria-hidden="true"><span className="wordmark">01.</span><div className="pda-art-feature-aperture" /></div>
               <div className="pda-art-feature-panels" aria-hidden="true">
                 {(featuredMedia.length >= 3 ? featuredMedia.slice(0, 3).map((media) => ({ label: media.caption, media })) : [t("inventory"), t("pos"), t("finance")].map((label) => ({ label, media: undefined }))).map(({ label, media }, i) => (
-                  <div className="pda-art-feature-panel squircle" data-shape="sm" data-panel={i + 1} key={i}><span className="type-code">{featured.title} / 0{i + 1}</span>{media ? <Image className="pda-feature-image" src={media.src} alt="" width={media.width} height={media.height} sizes="(max-width: 767px) 50vw, 360px" /> : <span className="pda-art-frame-lines" />}<span className="type-small">{label}</span></div>
+                  <div className="pda-art-feature-panel squircle" data-shape="sm" data-panel={i + 1} key={i}><span className="type-code">{featured.title} / 0{i + 1}</span>{media ? <Image className="pda-feature-image" src={media.src} alt="" width={media.width} height={media.height} sizes="(max-width: 767px) 50vw, 360px" /> : <span className="pda-art-frame-lines" />}<span className={media ? "type-small" : "type-h3"}>{label}</span></div>
                 ))}
               </div>
               <div className="pda-art-feature-title"><h2 id="art-feature-title" className="type-display-hero">{featured.title}</h2></div>
@@ -96,8 +97,9 @@ export async function ArtDirectionExperience({ params, preview = true }: { param
           <Container><Stack gap="loose"><p className="type-code text-secondary-text">{t("work")}</p><h2 id="art-work-title" className="type-display-section">{review ? t("index") : pages("workTitle")}</h2><p className="type-caption text-secondary-text">{pages("scrollNote")}</p><ScrollProjectStack entries={entries} previewLabel={review ? t("preview") : undefined} /><ActionLink variant="secondary" className="pda-inline-action" href={localizedPath(locale, "/work")}>{pages("allWork")}<ArrowUpRight aria-hidden="true" /></ActionLink></Stack></Container>
         </Section>}
         <FullWidthRibbon text={t("ribbon")} pauseLabel={t("pauseRibbon")} resumeLabel={t("resumeRibbon")} />
+        <Capabilities locale={locale} projects={projects} />
         <Section id="about" className="pda-art-about" aria-labelledby="art-about-title">
-          <Container><EditorialGrid className="pda-art-about-grid"><GridItem wide={6}><Stack gap="loose"><p className="type-code text-secondary-text">{t("about")}</p><h2 id="art-about-title" className="type-display-section">{t("aboutTitle")}</h2><Prose><p className="type-lead">{pages("aboutBody")}</p></Prose><ActionLink variant="secondary" className="pda-inline-action" href={localizedPath(locale, "/about")}>{n("about")}<ArrowUpRight aria-hidden="true" /></ActionLink></Stack></GridItem><GridItem wide={6}><div className="pda-art-about-specimen" aria-hidden="true"><span className="wordmark">PDA.</span><span className="type-code">{t("focus")} / 01—05</span></div></GridItem></EditorialGrid></Container>
+          <Container><EditorialGrid className="pda-art-about-grid"><GridItem wide={6}><Stack gap="loose"><p className="type-code text-secondary-text">{t("about")}</p><h2 id="art-about-title" className="type-display-section">{t("aboutTitle")}</h2><Prose><p className="type-lead">{pages("aboutBody")}</p></Prose><ActionLink variant="secondary" className="pda-inline-action" href={localizedPath(locale, "/about")}>{n("about")}<ArrowUpRight aria-hidden="true" /></ActionLink></Stack></GridItem><GridItem wide={6}><div className="pda-art-about-specimen" aria-hidden="true"><span className="wordmark">PDA.</span><span className="type-code">{t("focus")}{projects.length ? ` / 01—${String(projects.length).padStart(2, "0")}` : ""}</span></div></GridItem></EditorialGrid></Container>
         </Section>
         <ContactSection locale={locale} />
       </main>

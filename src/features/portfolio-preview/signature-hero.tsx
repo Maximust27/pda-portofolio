@@ -131,10 +131,9 @@ export function SignatureHero({ projects, labels, notice, portrait = null, workH
     return () => media.revert();
   }, []);
 
-  // A full orbit repeats the same five projects on both halves, not ten works.
-  // For five records, 36-degree steps meet at tangent edges. The radius/face
-  // ratio is calculated rather than depending on a fixed viewport width.
-  const frames = [...projects, ...projects];
+  // Repeat eligible artwork to keep the orbit geometry stable even if only
+  // a subset of projects is approved for a locale. Five works use ten faces.
+  const frames = projects.length ? Array.from({ length: Math.ceil(10 / projects.length) * projects.length }, (_, index) => projects[index % projects.length]) : [];
   const count = Math.max(frames.length, 3);
   const faceRatio = 2 * Math.tan(Math.PI / count);
 
@@ -186,7 +185,7 @@ export function SignatureHero({ projects, labels, notice, portrait = null, workH
           <p className="type-display-section">{labels.role}</p>
           <Cluster gap="tight">
             {projects.length > 0 && <ActionLink href={workHref}>{labels.explore}<ArrowDown aria-hidden="true" /></ActionLink>}
-            <ActionLink variant="secondary" href="#contact">{labels.contact}<ArrowUpRight aria-hidden="true" /></ActionLink>
+            <ActionLink variant={projects.length ? "secondary" : "primary"} href="#contact">{labels.contact}<ArrowUpRight aria-hidden="true" /></ActionLink>
           </Cluster>
         </div>
 
