@@ -33,3 +33,5 @@ Approved signature hero art-direction preview (development only): http://localho
 Contact form: the art-direction preview reuses the legacy FormSubmit recipient. Optional public `NEXT_PUBLIC_FORMSUBMIT_ID` can select the provider's opaque form ID. No private mail key is needed. Verify activation, delivery and provider verification before launch. See docs/ART_DIRECTION.md for the Lenis dependency handoff.
 
 Hero A is retired. Old art-direction preview URLs redirect to the selected signature hero in development. Actual approved media and local validation remain pending.
+
+Phase 04A: the actual locale homepage now uses Signature Hero. Local development routes `/en/work`, `/en/work/[slug]`, `/en/about` and `/en/contact` are available for review. Production uses approved projects only and remains noindex. See [Phase 04 notes](docs/PHASE_04.md). No original portrait or CV is stored in Git.

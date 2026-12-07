@@ -74,3 +74,7 @@ Owner screenshot shows the next accent-colored manifesto section visible at the 
 ### Owner selection — signature hero approved for implementation
 
 The owner approved Hero B after the first-viewport refinement and requested that Hero A be removed. `/prototype/signature-hero` is now the sole art-direction implementation for all four locales; the old `/prototype/art-direction` path redirects there only in development for compatibility. Removed the original conditional hero markup, A-only CSS and comparison controls. The earlier structural prototype remains a separate development specimen, not an alternative art direction. The approved first-screen wrapper, orbit, scroll project deck, Lenis runtime, ribbon, contact form, and 50%-delayed foreground footer are unchanged. This supersedes earlier A/B comparison instructions. Approval concerns the hero design direction; final approved portrait/screenshots, release content, full build and browser QA remain pending.
+
+### Phase 04A — accepted design becomes site composition
+
+See [PHASE_04.md](PHASE_04.md). The real locale homepage reuses Signature Hero and the chosen lower sections, with approved-media slots. Local development retains labeled review drafts; production selects only approved records, hides unavailable project sections, and keeps noindex. Hero B is unchanged as the visual baseline. No owner image has been received or committed.

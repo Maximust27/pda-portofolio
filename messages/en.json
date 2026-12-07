@@ -116,5 +116,31 @@
     "film": "Engineering Film · orbit study",
     "media": "Typographic specimens · actual project images pending",
     "scroll": "Scroll to explore"
+  },
+  "pages": {
+    "reviewNotice": "Internal development review · Draft project content · Not for publication",
+    "designSystem": "Design system",
+    "caseStudy": "View case study",
+    "workTitle": "Selected work",
+    "workIntro": "Explore the engineering decisions, technical scope and evidence behind the selected projects.",
+    "allWork": "View all work",
+    "scrollNote": "Scroll to explore the project stories.",
+    "engineeringFilm": "Engineering Film",
+    "aboutBody": "Pradipa D Ahnaf is a software engineer focused on web engineering, with an approach that combines thoughtful systems and purposeful digital experiences.",
+    "aboutTitle": "About the engineer",
+    "aboutIntro": "Software engineering, focused on building useful web experiences.",
+    "capabilities": "Engineering capabilities",
+    "capabilitiesIntro": "Technologies and engineering domains demonstrated by the available project evidence.",
+    "projectRole": "Personal contribution",
+    "gallery": "Project gallery",
+    "relatedWork": "Related work",
+    "breadcrumb": "Breadcrumb",
+    "localeFallback": "↗ indicates that this translation is unavailable; the link opens the relevant work index or home instead.",
+    "contactTitle": "Contact",
+    "approachTitle": "Engineering approach",
+    "aboutLink": "More about me",
+    "projectDraft": "Internal case-study draft · Contribution and imagery pending review",
+    "workDraft": "Internal work review · Project details pending approval",
+    "backWork": "Back to work"
   }
 }

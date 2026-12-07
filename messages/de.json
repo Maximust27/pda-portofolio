@@ -116,5 +116,31 @@
     "film": "Engineering Film · Orbitstudie",
     "media": "Typografische Studien · Projektbilder ausstehend",
     "scroll": "Scrollen und entdecken"
+  },
+  "pages": {
+    "reviewNotice": "Interne Entwicklungsvorschau · Projektentwürfe · Nicht zur Veröffentlichung",
+    "designSystem": "Designsystem",
+    "caseStudy": "Fallstudie ansehen",
+    "workTitle": "Ausgewählte Projekte",
+    "workIntro": "Entdecken Sie die technischen Entscheidungen, den Umfang und die Nachweise der ausgewählten Projekte.",
+    "allWork": "Alle Projekte ansehen",
+    "scrollNote": "Scrollen Sie durch die Projektgeschichten.",
+    "engineeringFilm": "Engineering Film",
+    "aboutBody": "Pradipa D Ahnaf ist Software Engineer mit Schwerpunkt Webentwicklung. Sein Ansatz verbindet durchdachte Systeme mit zielgerichteten digitalen Erlebnissen.",
+    "aboutTitle": "Über den Entwickler",
+    "aboutIntro": "Softwareentwicklung mit Fokus auf nützliche Web-Erlebnisse.",
+    "capabilities": "Technische Kompetenzen",
+    "capabilitiesIntro": "Technologien und Anwendungsbereiche, die durch vorhandene Projektnachweise belegt sind.",
+    "projectRole": "Persönlicher Beitrag",
+    "gallery": "Projektgalerie",
+    "relatedWork": "Weitere Projekte",
+    "breadcrumb": "Brotkrumennavigation",
+    "localeFallback": "↗ bedeutet, dass diese Übersetzung noch nicht verfügbar ist. Der Link führt zur Projektübersicht oder Startseite.",
+    "contactTitle": "Kontakt",
+    "approachTitle": "Technischer Ansatz",
+    "aboutLink": "Mehr über mich",
+    "projectDraft": "Interner Fallstudienentwurf · Beitrag und Bilder in Prüfung",
+    "workDraft": "Interne Projektvorschau · Freigabe ausstehend",
+    "backWork": "Zur Projektübersicht"
   }
 }

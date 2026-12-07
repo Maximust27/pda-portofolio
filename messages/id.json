@@ -116,5 +116,31 @@
     "film": "Engineering Film · studi orbit",
     "media": "Studi tipografi · gambar project asli menunggu persetujuan",
     "scroll": "Scroll untuk menjelajahi"
+  },
+  "pages": {
+    "reviewNotice": "Review pengembangan internal · Konten project draft · Belum untuk publikasi",
+    "designSystem": "Design system",
+    "caseStudy": "Lihat studi kasus",
+    "workTitle": "Karya pilihan",
+    "workIntro": "Jelajahi keputusan engineering, cakupan teknis, dan bukti di balik project pilihan.",
+    "allWork": "Lihat semua karya",
+    "scrollNote": "Scroll untuk menjelajahi cerita setiap project.",
+    "engineeringFilm": "Engineering Film",
+    "aboutBody": "Pradipa D Ahnaf adalah software engineer yang berfokus pada rekayasa web, dengan pendekatan yang menggabungkan sistem yang dirancang dengan matang dan pengalaman digital yang memiliki tujuan.",
+    "aboutTitle": "Tentang sang engineer",
+    "aboutIntro": "Software engineering yang berfokus pada pengalaman web yang bermanfaat.",
+    "capabilities": "Kemampuan engineering",
+    "capabilitiesIntro": "Teknologi dan domain engineering berdasarkan bukti project yang tersedia.",
+    "projectRole": "Kontribusi personal",
+    "gallery": "Galeri project",
+    "relatedWork": "Karya terkait",
+    "breadcrumb": "Jejak navigasi",
+    "localeFallback": "↗ menandakan terjemahan belum tersedia; tautan membuka indeks karya yang relevan atau beranda.",
+    "contactTitle": "Kontak",
+    "approachTitle": "Pendekatan engineering",
+    "aboutLink": "Lebih lanjut tentang saya",
+    "projectDraft": "Draft studi kasus internal · Kontribusi dan aset menunggu review",
+    "workDraft": "Review karya internal · Detail project menunggu persetujuan",
+    "backWork": "Kembali ke karya"
   }
 }

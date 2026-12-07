@@ -122,3 +122,11 @@ Hero B now fills the initial viewport with header/notice included, using measure
 ### 03C — owner selects signature hero
 
 Owner approved B and retired A. One art-direction implementation at `/{locale}/prototype/signature-hero`; previous art-direction URL is a development-only redirect. Removed A markup/styles and comparison controls, retained structural specimen separately. No dependency or lower-section changes. Local lint/type/build/browser checks remain pending before merging PR #5.
+
+### Phase 04A — actual portfolio page architecture
+
+Branch stacked on PR #5 at d420096, without merging it. Real Home, Work, dynamic case-study, About and Contact routes use the accepted design and shared contact form; local review shows five draft projects while production is published-only with locale-specific fallback and noindex. Media slots await approved derivatives. Experience/CV withheld pending verified information. No new dependencies. Local lint, typegen, build and browser verification pending. See PHASE_04.md.
+
+### Phase 04A refinement — project-centered capabilities
+
+Removed the standalone Home capabilities section; About retains it. Selected Work now displays the localized summary, problem, solution and full technology stack beside each scroll-linked card, with case-study links for deeper decisions/evidence. Existing scroll logic, fallback, hero, form and footer remain unchanged. No new dependencies or publication approvals. Local visual/build validation pending.

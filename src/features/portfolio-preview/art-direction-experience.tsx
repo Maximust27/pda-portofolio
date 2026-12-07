@@ -4,9 +4,12 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Container, EditorialGrid, GridItem, Stack, Cluster, Prose, Section } from "@/components/layout/primitives";
 import { ActionLink } from "@/components/ui/primitives";
-import { ContactForm, type ContactLabels } from "@/components/contact/contact-form";
+import Image from "next/image";
+import { PortfolioShell } from "@/features/portfolio/shell";
+import { ContactSection } from "@/features/portfolio/contact";
+import { ProjectImage } from "@/features/portfolio/media";
+import { getHomeProjects, getProjectMedia, getPortrait, isInternalReview, projectPath } from "@/features/portfolio/content";
 import { PrototypeShell } from "@/features/portfolio-preview/shell";
-import { getPreviewProjects } from "@/features/portfolio-preview/projects";
 import { SpatialScene } from "@/features/portfolio-preview/spatial-scene";
 import { ScrollProjectStack } from "@/features/portfolio-preview/scroll-project-stack";
 import { FullWidthRibbon } from "@/features/portfolio-preview/full-width-ribbon";
@@ -15,61 +18,48 @@ import { SignatureHero } from "@/features/portfolio-preview/signature-hero";
 import { localizedPath } from "@/i18n/paths";
 import { routing } from "@/i18n/routing";
 
-export async function ArtDirectionExperience({ params }: { params: Promise<{ locale: string }> }) {
-  if (process.env.NODE_ENV !== "development") notFound();
+export async function ArtDirectionExperience({ params, preview = true }: { params: Promise<{ locale: string }>; preview?: boolean }) {
+  if (preview && !isInternalReview()) notFound();
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
-  const [t, p, n, c, hero] = await Promise.all([
+  const [t, p, n, hero, pages] = await Promise.all([
     getTranslations({ locale, namespace: "artDirection" }),
     getTranslations({ locale, namespace: "prototype" }),
     getTranslations({ locale, namespace: "navigation" }),
-    getTranslations({ locale, namespace: "contactForm" }),
     getTranslations({ locale, namespace: "signatureHero" }),
+    getTranslations({ locale, namespace: "pages" }),
   ]);
-  const contactLabels: ContactLabels = {
-    title: c("title"),
-    name: c("name"),
-    email: c("email"),
-    message: c("message"),
-    namePlaceholder: c("namePlaceholder"),
-    emailPlaceholder: c("emailPlaceholder"),
-    messagePlaceholder: c("messagePlaceholder"),
-    send: c("send"),
-    sending: c("sending"),
-    accepted: c("accepted"),
-    failed: c("failed"),
-    invalid: c("invalid"),
-    privacy: c("privacy"),
-    providerDetails: c("providerDetails"),
-    verification: c("verification"),
-    directEmail: c("directEmail")
-  };
-  const projects = getPreviewProjects();
-  const featured = projects.find((project) => project.featureCandidate);
-  if (!featured) notFound();
-  const caseHref = localizedPath(locale, "/prototype/work/flowmerce");
+  const review = isInternalReview();
+  const projects = getHomeProjects(locale);
+  const featured = projects.find((project) => review ? project.featureCandidate : project.featured);
+  const caseHref = featured ? localizedPath(locale, projectPath(featured.slug)) : undefined;
+  const featuredMedia = featured ? getProjectMedia(featured, locale) : [];
+  const portrait = getPortrait(locale);
   const entries = projects.map((project) => ({
     slug: project.slug, title: project.title, summary: project.copy[locale].summary,
-    stack: project.stack.slice(1, 3).join(" / "),
-    href: project.featureCandidate ? caseHref : project.repositoryUrl,
-    action: project.featureCandidate ? p("caseStudy") : p("source"),
+    problem: project.copy[locale].problem, solution: project.copy[locale].solution,
+    stack: project.stack,
+    href: localizedPath(locale, projectPath(project.slug)), action: pages("caseStudy"),
+    image: getProjectMedia(project, locale)[0],
   }));
 
-  const notice = (
+  const notice = review ? (
     <Container>
       <div className="pda-art-notice">
-        <p className="type-caption text-secondary-text">{hero("notice")}</p>
+        <p className="type-caption text-secondary-text">{pages("reviewNotice")}</p>
+        {!preview && <a className="pda-link type-control" href={localizedPath(locale, "/design-system")}>{pages("designSystem")} ↗</a>}
       </div>
     </Container>
-  );
+  ) : null;
+  const Shell = preview ? PrototypeShell : PortfolioShell;
 
   return (
-    <PrototypeShell locale={locale} path="/prototype/signature-hero">
+    <Shell locale={locale} path={preview ? "/prototype/signature-hero" : "/"} {...(!preview ? { overlay: true } : {})}>
       <MotionRuntime />
       <main id="main-content" tabIndex={-1} className="pda-art-direction">
-        <SignatureHero notice={notice} projects={projects.map(({ slug, title }) => ({ slug, title }))} labels={{
+        <SignatureHero notice={notice} portrait={portrait} projects={entries.map(({ slug, title, image }) => ({ slug, title, image }))} workHref={projects.length ? "#work" : undefined} labels={{
           chapter: t("chapter"), role: t("role"), focus: t("focus"),
-          portrait: hero("portrait"), film: hero("film"), media: hero("media"),
+          portrait: review && !portrait ? hero("portrait") : undefined, film: projects.length ? (review ? hero("film") : pages("engineeringFilm")) : undefined, media: review ? hero("media") : undefined,
           scroll: hero("scroll"), explore: p("explore"), contact: p("contact"),
         }} />
         <Section id="manifesto" className="pda-art-manifesto" aria-labelledby="art-manifesto-title">
@@ -81,51 +71,37 @@ export async function ArtDirectionExperience({ params }: { params: Promise<{ loc
             </SpatialScene>
           </Container>
         </Section>
-        <Section className="pda-art-feature" aria-labelledby="art-feature-title">
+        {featured && caseHref && <Section className="pda-art-feature" aria-labelledby="art-feature-title">
           <Container>
             <p className="type-code text-secondary-text">{t("feature")} / 01</p>
-            <SpatialScene className="pda-art-feature-track" track>
+            {review || featuredMedia.length >= 3 ? <SpatialScene className="pda-art-feature-track" track>
               <div className="pda-art-feature-scene" data-scene-stage>
               <div className="pda-art-feature-back" aria-hidden="true"><span className="wordmark">01.</span><div className="pda-art-feature-aperture" /></div>
               <div className="pda-art-feature-panels" aria-hidden="true">
-                {[t("inventory"), t("pos"), t("finance")].map((label, i) => (
-                  <div className="pda-art-feature-panel squircle" data-shape="sm" data-panel={i + 1} key={label}><span className="type-code">FLOWMERCE / 0{i + 1}</span><span className="pda-art-frame-lines" /><span className="type-h3">{label}</span></div>
+                {(featuredMedia.length >= 3 ? featuredMedia.slice(0, 3).map((media) => ({ label: media.caption, media })) : [t("inventory"), t("pos"), t("finance")].map((label) => ({ label, media: undefined }))).map(({ label, media }, i) => (
+                  <div className="pda-art-feature-panel squircle" data-shape="sm" data-panel={i + 1} key={i}><span className="type-code">{featured.title} / 0{i + 1}</span>{media ? <Image className="pda-feature-image" src={media.src} alt="" width={media.width} height={media.height} sizes="(max-width: 767px) 50vw, 360px" /> : <span className="pda-art-frame-lines" />}<span className={media ? "type-small" : "type-h3"}>{label}</span></div>
                 ))}
               </div>
               <div className="pda-art-feature-title"><h2 id="art-feature-title" className="type-display-hero">{featured.title}</h2></div>
               <div className="pda-art-feature-meter" aria-hidden="true"><span /><span /><span /></div>
               </div>
-            </SpatialScene>
-            <p className="type-caption text-secondary-text pda-art-caption">{t("placeholder")}</p>
+            </SpatialScene> : <Stack><h2 id="art-feature-title" className="type-display-section">{featured.title}</h2>{featuredMedia[0] && <ProjectImage media={featuredMedia[0]} />}</Stack>}
+            {review && featuredMedia.length < 3 && <p className="type-caption text-secondary-text pda-art-caption">{t("placeholder")}</p>}
             <EditorialGrid className="pda-art-feature-info">
               <GridItem wide={7}><p className="type-lead pda-prose">{featured.copy[locale].solution}</p></GridItem>
-              <GridItem wide={5}><Stack><p className="type-small text-secondary-text">{featured.copy[locale].engineering}</p><Cluster><ActionLink href={caseHref} variant="secondary">{p("caseStudy")}<ArrowUpRight aria-hidden="true" /></ActionLink><a className="pda-link type-control" href={featured.repositoryUrl}>{p("source")}</a></Cluster></Stack></GridItem>
+              <GridItem wide={5}><Stack><p className="type-small text-secondary-text">{featured.copy[locale].engineering}</p><Cluster><ActionLink href={caseHref} variant="secondary">{pages("caseStudy")}<ArrowUpRight aria-hidden="true" /></ActionLink><a className="pda-link type-control" href={featured.repositoryUrl}>{p("source")}</a></Cluster></Stack></GridItem>
             </EditorialGrid>
           </Container>
-        </Section>
-        <Section id="work" className="pda-art-work" aria-labelledby="art-work-title">
-          <Container><Stack gap="loose"><p className="type-code text-secondary-text">{t("work")}</p><h2 id="art-work-title" className="type-display-section">{t("index")}</h2><p className="type-caption text-secondary-text">{t("workNote")}</p><ScrollProjectStack entries={entries} previewLabel={t("preview")} /></Stack></Container>
-        </Section>
+        </Section>}
+        {entries.length > 0 && <Section id="work" className="pda-art-work" aria-labelledby="art-work-title">
+          <Container><Stack gap="loose"><p className="type-code text-secondary-text">{t("work")}</p><h2 id="art-work-title" className="type-display-section">{review ? t("index") : pages("workTitle")}</h2><p className="type-caption text-secondary-text">{pages("scrollNote")}</p><ScrollProjectStack entries={entries} labels={{ problem: p("problem"), solution: p("solution"), stack: p("stack") }} previewLabel={review ? t("preview") : undefined} /><ActionLink variant="secondary" className="pda-inline-action" href={localizedPath(locale, "/work")}>{pages("allWork")}<ArrowUpRight aria-hidden="true" /></ActionLink></Stack></Container>
+        </Section>}
         <FullWidthRibbon text={t("ribbon")} pauseLabel={t("pauseRibbon")} resumeLabel={t("resumeRibbon")} />
         <Section id="about" className="pda-art-about" aria-labelledby="art-about-title">
-          <Container><EditorialGrid className="pda-art-about-grid"><GridItem wide={6}><Stack gap="loose"><p className="type-code text-secondary-text">{t("about")}</p><h2 id="art-about-title" className="type-display-section">{t("aboutTitle")}</h2><Prose><p className="type-lead">{p("aboutBody")}</p></Prose></Stack></GridItem><GridItem wide={6}><div className="pda-art-about-specimen" aria-hidden="true"><span className="wordmark">PDA.</span><span className="type-code">{t("focus")} / 01—05</span></div></GridItem></EditorialGrid></Container>
+          <Container><EditorialGrid className="pda-art-about-grid"><GridItem wide={6}><Stack gap="loose"><p className="type-code text-secondary-text">{t("about")}</p><h2 id="art-about-title" className="type-display-section">{t("aboutTitle")}</h2><Prose><p className="type-lead">{pages("aboutBody")}</p></Prose><ActionLink variant="secondary" className="pda-inline-action" href={localizedPath(locale, "/about")}>{n("about")}<ArrowUpRight aria-hidden="true" /></ActionLink></Stack></GridItem><GridItem wide={6}><div className="pda-art-about-specimen" aria-hidden="true"><span className="wordmark">PDA.</span><span className="type-code">{t("focus")}{projects.length ? ` / 01—${String(projects.length).padStart(2, "0")}` : ""}</span></div></GridItem></EditorialGrid></Container>
         </Section>
-        <Section id="contact" className="pda-art-contact" aria-labelledby="art-contact-title" data-footer-stage>
-          <Container>
-            <EditorialGrid className="pda-art-contact-grid">
-              <GridItem wide={6}>
-                <Stack gap="loose">
-                  <p className="type-code text-secondary-text">{t("contact")}</p>
-                  <h2 id="art-contact-title" className="type-display-section">{t("contactTitle")}</h2>
-                  <p className="type-lead pda-prose text-secondary-text">{c("intro")}</p>
-                  <Cluster><ActionLink variant="secondary" href="https://github.com/Maximust27">{n("github")}<ArrowUpRight aria-hidden="true" /></ActionLink></Cluster>
-                </Stack>
-              </GridItem>
-              <GridItem wide={6}><ContactForm labels={contactLabels} /></GridItem>
-            </EditorialGrid>
-          </Container>
-        </Section>
+        <ContactSection locale={locale} />
       </main>
-    </PrototypeShell>
+    </Shell>
   );
 }
