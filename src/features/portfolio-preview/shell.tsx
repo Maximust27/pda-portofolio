@@ -30,7 +30,7 @@ export async function PrototypeShell({ locale, path, children }: {
     <>
       <SiteHeader homeHref={home} homeLabel={t("home")} navigationLabel={t("primary")} menuLabel={t("menu")} skipLabel={t("skip")} items={items}
         controls={<FoundationControls locale={locale} path={path} placement="inline" />} />
-      {artDirection ? <FooterOverlay footer={footer}>{children}</FooterOverlay> : <>{children}{footer}</>}
+      {artDirection ? <FooterOverlay key={`${locale}:${path}`} footer={footer}>{children}</FooterOverlay> : <>{children}{footer}</>}
     </>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 
 // Keep the footer in document flow, above the final content chapter.
 // The contact chapter sticks only after half the footer is visible; an equal spacer/negative margin
@@ -9,7 +9,7 @@ export function FooterOverlay({ children, footer }: { children: ReactNode; foote
   const shell = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = shell.current;
     const footerPanel = panel.current;
     const stage = root?.querySelector<HTMLElement>("[data-footer-stage]");
@@ -18,9 +18,10 @@ export function FooterOverlay({ children, footer }: { children: ReactNode; foote
     const header = document.querySelector<HTMLElement>(".pda-site-header");
     const preference = window.matchMedia("(min-width: 360px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)");
     let previous = "";
+    let active = true;
 
     function measure() {
-      if (!root || !footerPanel || !stage) return;
+      if (!active || !root || !footerPanel || !stage || !stage.isConnected) return;
       const viewport = window.innerHeight;
       const navHeight = header?.offsetHeight ?? 0;
       const available = viewport - navHeight;
@@ -60,12 +61,18 @@ export function FooterOverlay({ children, footer }: { children: ReactNode; foote
     resize?.observe(footerPanel);
     if (header) resize?.observe(header);
     window.addEventListener("resize", measure, { passive: true });
+    window.addEventListener("pageshow", measure);
+    // Locale-specific fonts can alter contact/footer height after hydration.
+    // ResizeObserver handles reflow; this also covers a cached-page restore.
+    void document.fonts?.ready.then(() => { if (active) measure(); });
     preference.addEventListener("change", measure);
     measure();
 
     return () => {
+      active = false;
       resize?.disconnect();
       window.removeEventListener("resize", measure);
+      window.removeEventListener("pageshow", measure);
       preference.removeEventListener("change", measure);
       delete root.dataset.footerOverlay;
       root.style.removeProperty("--footer-overlay-distance");

@@ -110,3 +110,7 @@ Owner requested ordinary footer entry until half visible, then foreground overla
 ### 03C — experimental signature hero B
 
 Added independent development-only /{locale}/prototype/signature-hero, sharing the existing experience below hero A. Ten CSS 3D tangent faces form a five-project repeating orbit; themed lighting, central graphic placeholder, opening, pointer and scroll choreography. No new dependencies, no WebGL, no actual portrait/project images, no final art approval. Full build/browser/performance checks pending. PR #5 remains open.
+
+### 03C refinement — lighter portrait-first orbit
+
+Hero B selected for further review. Lower/thinner transparent orbit with distinct front/rear opacity and reduced pitch; actual portrait and screenshots pending. Both A and B already shared the latest footer; added route/locale remount key and measurement on layout, fonts and page restoration to avoid stale geometry. The 50% overlap contract is unchanged. Source integration checked; reported footer behavior and complete visual/build validation require local testing.

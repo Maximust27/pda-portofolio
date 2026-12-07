@@ -29,7 +29,9 @@ function FilmFrame({ project, index, angle }: { project: Project; index: number;
           <span className="pda-signature-film-title">{project.title}</span>
         </div>
       </div>
-      <div className="pda-signature-film-face pda-signature-film-back" />
+      <div className="pda-signature-film-face pda-signature-film-back" data-project={project.slug}>
+        <div className="pda-signature-film-image" />
+      </div>
     </div>
   );
 }
@@ -62,7 +64,7 @@ export function SignatureHero({ projects, labels }: { projects: readonly Project
       });
       animation
         .fromTo(orbitElement, { "--orbit-turn": "-15deg", "--orbit-lift": "0px" }, {
-          "--orbit-turn": "63deg", "--orbit-lift": "40px", duration: 1, ease: "none",
+          "--orbit-turn": "49deg", "--orbit-lift": "12px", duration: 1, ease: "none",
           immediateRender: false,
         }, 0)
         .fromTo(exitElement, { "--scene-scale": 1, "--exit-lift": "0px" }, {
@@ -87,8 +89,8 @@ export function SignatureHero({ projects, labels }: { projects: readonly Project
         const rect = element.getBoundingClientRect();
         const x = Math.max(-1, Math.min(1, (event.clientX - rect.left) / Math.max(rect.width, 1) * 2 - 1));
         const y = Math.max(-1, Math.min(1, (event.clientY - rect.top) / Math.max(rect.height, 1) * 2 - 1));
-        rotateY(x * 5);
-        rotateX(y * -4);
+        rotateY(x * 4);
+        rotateX(y * -2.5);
       }
       function leave() { rotateY(0); rotateX(0); }
       element.addEventListener("pointermove", pointer, { passive: true });

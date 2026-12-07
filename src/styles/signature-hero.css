@@ -11,7 +11,10 @@
   position: relative; margin: 0; min-inline-size: 0; isolation: isolate;
   --orbit-radius: var(--signature-orbit-radius);
   --face-width: calc(var(--orbit-radius) * var(--orbit-face-ratio) + 1px);
-  --face-height: calc(var(--face-width) * .76);
+  --face-height: calc(var(--face-width) * .45);
+  --film-near-opacity: .46;
+  --film-edge-opacity: .28;
+  --film-back-opacity: .19;
 }
 .pda-signature-view { position: relative; block-size: var(--signature-scene-height); perspective: var(--art-perspective); perspective-origin: 50% 46%; }
 .pda-signature-light { position: absolute; inset: -5% -12% 0; background: radial-gradient(ellipse at 62% 40%, color-mix(in srgb, var(--color-accent) 26%, var(--color-bg)) 0%, var(--color-bg) 68%); pointer-events: none; }
@@ -33,32 +36,41 @@
 .pda-signature-portrait-lines { position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in srgb, var(--color-line) 60%, transparent) 3px 4px); opacity: .22; }
 .pda-signature-portrait-monogram { position: relative; font-size: var(--art-display-mark); line-height: 1; color: var(--color-text); letter-spacing: -.065em; opacity: .85; }
 .pda-signature-portrait-registration { position: absolute; inset-block-end: 15%; color: var(--color-muted); }
-.pda-signature-orbit { --orbit-turn: -15deg; --orbit-lift: 0px; transform: translateY(calc(var(--face-height) * .55 + var(--orbit-lift))) rotateZ(-12deg) rotateX(13deg) rotateY(var(--orbit-turn)); }
+.pda-signature-orbit { --orbit-turn: -15deg; --orbit-lift: 0px; transform: translateY(calc(20% + var(--orbit-lift))) rotateZ(10deg) rotateX(9deg) rotateY(var(--orbit-turn)); }
 .pda-signature-film-frame {
   position: absolute; inset-block-start: 50%; inset-inline-start: 50%;
   inline-size: var(--face-width); block-size: var(--face-height);
   transform: translate(-50%, -50%) rotateY(var(--face-angle)) translateZ(var(--orbit-radius)); transform-style: preserve-3d;
 }
 .pda-signature-film-face {
-  position: absolute; inset: 0; padding: calc(var(--face-height) * .14) 2px; backface-visibility: hidden;
-  background: color-mix(in srgb, var(--color-text) 88%, var(--color-accent));
+  position: absolute; inset: 0; padding: calc(var(--face-height) * .12) 1px; backface-visibility: hidden;
+  /* Opacity belongs on the individual face, never on a preserve-3d ancestor. */
+  opacity: var(--film-near-opacity);
+  background: color-mix(in srgb, var(--color-text) 66%, var(--color-accent));
   color: var(--color-bg);
 }
 .pda-signature-film-face::before, .pda-signature-film-face::after {
   content: ""; position: absolute; inset-inline: 1px; block-size: 8%;
-  background: repeating-linear-gradient(90deg, transparent 0 4px, var(--color-bg) 4px 11px, transparent 11px 15px);
+  background: repeating-linear-gradient(90deg, transparent 0 4px, var(--color-bg) 4px 9px, transparent 9px 14px);
 }
 .pda-signature-film-face::before { inset-block-start: 3%; }
 .pda-signature-film-face::after { inset-block-end: 3%; }
-.pda-signature-film-back { transform: rotateY(180deg); background: color-mix(in srgb, var(--color-text) 72%, var(--color-accent)); }
-.pda-signature-film-image { position: relative; isolation: isolate; display: grid; align-content: space-between; gap: 2px; padding: 5%; block-size: 100%; overflow: hidden; background: var(--color-surface-raised); color: var(--color-text); }
+.pda-signature-film-back { transform: rotateY(180deg); opacity: var(--film-back-opacity); background: color-mix(in srgb, var(--color-text) 45%, var(--color-surface)); }
+/* Side-facing frames fade smoothly with their angular depth. Older browsers
+   retain the fixed near/rear opacity rather than losing the film. */
+@supports (opacity: calc(.28 + .18 * cos(0deg))) {
+  .pda-signature-film-face:not(.pda-signature-film-back) {
+    opacity: calc(var(--film-edge-opacity) + (var(--film-near-opacity) - var(--film-edge-opacity)) * max(0, cos(calc(var(--face-angle) + var(--orbit-turn)))));
+  }
+}
+.pda-signature-film-image { position: relative; isolation: isolate; display: grid; align-content: space-between; gap: 1px; padding: 4%; block-size: 100%; overflow: hidden; background: var(--color-surface-raised); color: var(--color-text); }
 .pda-signature-film-image::before { content: ""; position: absolute; z-index: -1; inset: 0; opacity: .8; background: repeating-linear-gradient(135deg, transparent 0 9px, var(--color-line) 9px 10px); }
 .pda-signature-film-face[data-project="sipandu"] .pda-signature-film-image::before { background: repeating-radial-gradient(circle, transparent 0 7px, var(--color-line) 7px 8px); }
 .pda-signature-film-face[data-project="m-natsir"] .pda-signature-film-image::before { background: repeating-linear-gradient(90deg, transparent 0 9px, var(--color-line) 9px 10px); }
 .pda-signature-film-face[data-project="edutalent"] .pda-signature-film-image::before { background: repeating-linear-gradient(0deg, transparent 0 9px, var(--color-line) 9px 10px); }
 .pda-signature-film-face[data-project="marketplace-kampus"] .pda-signature-film-image::before { background: repeating-linear-gradient(45deg, transparent 0 9px, var(--color-line) 9px 10px); }
-.pda-signature-film-number { font: var(--weight-medium) clamp(1.4rem, 4vw, 3rem)/1 var(--font-latin-sans, system-ui); color: var(--color-accent); }
-.pda-signature-film-title { font-size: clamp(.56rem, .9vw, .85rem); line-height: 1.1; font-weight: var(--weight-semibold); overflow-wrap: anywhere; }
+.pda-signature-film-number { font: var(--weight-medium) clamp(.8rem, 2vw, 1.75rem)/1 var(--font-latin-sans, system-ui); color: var(--color-accent); }
+.pda-signature-film-title { font-size: clamp(.48rem, .68vw, .7rem); line-height: 1.1; font-weight: var(--weight-semibold); overflow-wrap: anywhere; }
 .pda-signature-cross { position: absolute; inline-size: var(--space-5); block-size: var(--space-5); pointer-events: none; opacity: .65; background: linear-gradient(var(--color-control-border),var(--color-control-border)) center / 100% 1px no-repeat, linear-gradient(var(--color-control-border),var(--color-control-border)) center / 1px 100% no-repeat; }
 .pda-signature-cross-left { inset-inline-start: 4%; inset-block-start: 32%; }
 .pda-signature-cross-right { inset-inline-end: 4%; inset-block-end: 25%; }
@@ -90,6 +102,8 @@
 }
 @media (max-width: 479px) {
   .pda-signature-portrait-plane { inset-inline: 14%; }
+  .pda-signature-film-image { align-content: center; }
+  .pda-signature-film-number { display: none; }
   .pda-signature-role .type-display-section { max-inline-size: none; }
   .pda-signature-caption { text-align: start; }
   .pda-signature-bottom > span:nth-child(2) { flex-basis: 100%; order: 3; }
@@ -102,7 +116,7 @@
 }
 @keyframes pda-signature-name-in { from { transform: translateY(.14em); } to { transform: translateY(0); } }
 @keyframes pda-signature-portrait-in { from { transform: translateY(10px) translateZ(0); } to { transform: translateY(0) translateZ(0); } }
-@keyframes pda-signature-form { from { transform: rotateY(-38deg) scale(.83); } to { transform: rotateY(0deg) scale(1); } }
+@keyframes pda-signature-form { from { transform: rotateY(-24deg) scale(.91); } to { transform: rotateY(0deg) scale(1); } }
 @supports not (transform-style: preserve-3d) {
   .pda-signature-formation { display: none; }
 }
