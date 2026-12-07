@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { profile } from "@/content/profile";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -36,7 +37,7 @@ export default async function PrototypePage({ params }: { params: Promise<{ loca
               <GridItem wide={7} medium={4}>
                 <Stack gap="loose" className="pda-hero-copy">
                   <p className="type-code text-secondary-text">{t("identity")}</p>
-                  <h1 id="hero-title" className="type-display-hero pda-identity-name">Pradipa D Ahnaf</h1>
+                  <h1 id="hero-title" className="type-display-hero pda-identity-name">{profile.name}</h1>
                   <p className="type-h3">{t("focus")}</p>
                   <p className="type-lead pda-prose text-secondary-text">{t("manifesto")}</p>
                   <Cluster>
@@ -112,7 +113,7 @@ export default async function PrototypePage({ params }: { params: Promise<{ loca
             <Stack gap="loose">
               <Divider />
               <SectionHeading id="contact-title" kicker={t("contactChapter")} title={t("contactTitle")} description={t("contactBody")}
-                action={<ActionLink href="https://github.com/Maximust27">{n("github")}<ArrowUpRight aria-hidden="true" /></ActionLink>} />
+                action={<ActionLink href={profile.github}>{n("github")}<ArrowUpRight aria-hidden="true" /></ActionLink>} />
             </Stack>
           </Container>
         </Section>
