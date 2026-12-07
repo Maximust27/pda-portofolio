@@ -15,7 +15,7 @@ export async function SelectedWorkSection({ locale, entries, review }: { locale:
   ]);
   return (
     <Section id="work" className="pda-art-work" aria-labelledby="art-work-title">
-      <Container><Stack gap="loose"><p className="type-code text-secondary-text">{t("work")}</p><h2 id="art-work-title" className="type-display-section">{review ? t("index") : pages("workTitle")}</h2><p className="type-caption text-secondary-text">{pages("scrollNote")}</p><ScrollProjectStack entries={entries} labels={{ problem: p("problem"), solution: p("solution"), stack: p("stack") }} previewLabel={review ? t("preview") : undefined} /><ActionLink variant="secondary" className="pda-inline-action" href={localizedPath(locale, "/work")}>{pages("allWork")}<ArrowUpRight aria-hidden="true" /></ActionLink></Stack></Container>
+      <Container><Stack gap="loose"><p className="type-code text-secondary-text">{t("work")}</p><h2 id="art-work-title" className="type-display-section">{review ? t("index") : pages("workTitle")}</h2><p className="type-caption text-secondary-text">{pages("scrollNote")}</p><ScrollProjectStack entries={entries} labels={{ problem: p("problem"), solution: p("solution"), stack: p("stack") }} previewLabel={review && entries.some(entry => !entry.image) ? t("preview") : undefined} /><ActionLink variant="secondary" className="pda-inline-action" href={localizedPath(locale, "/work")}>{pages("allWork")}<ArrowUpRight aria-hidden="true" /></ActionLink></Stack></Container>
     </Section>
   );
 }

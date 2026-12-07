@@ -5,6 +5,7 @@ import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import catalog from "../.quality/content/projects/catalog.js";
+import profileModule from "../.quality/content/profile.js";
 import projects from "../.quality/content/projects/index.js";
 import { localeCodes } from "./quality-helpers.mjs";
 
@@ -63,6 +64,12 @@ try {
     await visit(`/${locale}/design-system`, 404);
   }
   await visit("/zz", 404);
+  // Check registered static files, independent of draft-page visibility.
+  const assets = [...catalog.projectCatalog.flatMap(project => project.assets), ...(profileModule.profile.portrait ? [profileModule.profile.portrait] : [])];
+  for (const asset of assets) {
+    const response = await visit(asset.src, 200);
+    assert.match(response.headers.get("content-type") ?? "", /^image\//, `Invalid image response: ${asset.src}`);
+  }
   console.log(`Production smoke OK: ${count} HTTP route assertions.`);
 } finally {
   if (server.exitCode === null && !spawnError) {

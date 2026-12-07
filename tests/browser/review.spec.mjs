@@ -91,3 +91,18 @@ test("wheel continues scrolling over contact form and footer", async ({ page }, 
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(start + 100);
   // No real form submission, and the menu's native nested-scroll exemption remains.
 });
+
+test("owner portrait and every reviewed project cover replace the actual placeholders", async ({ page }) => {
+  await page.goto("/en");
+  const portrait = page.locator(".pda-hero-portrait-image");
+  await expect(portrait).toHaveCount(1);
+  await expect.poll(() => portrait.evaluate(node => node.complete && node.naturalWidth > 0)).toBe(true);
+  await expect(page.locator(".pda-signature-portrait-monogram")).toHaveCount(0);
+  await expect(page.locator(".pda-film-screenshot")).toHaveCount(10);
+  for (const entry of expected) {
+    const response = await page.request.get(entry.assets[0].src);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toMatch(/^image\//);
+  }
+  await expect(page.getByText("Typographic specimens · actual project images pending", { exact: true })).toHaveCount(0);
+});
