@@ -871,3 +871,7 @@ Use the accepted Signature Hero composition at the actual locale homepage, with 
 ### Owner refinement — capabilities within Selected Work
 
 On Home, place engineering technologies alongside each selected project in the scroll-driven story, together with a short description, the problem and the implemented solution. Do not repeat the standalone capabilities list on Home; retain the overview on About and deeper engineering decisions, contribution and evidence in case studies. Keep the approved scroll-first composition and responsive readable fallback.
+
+### Phase 04A.1 — maintainable production ownership
+
+Keep production Home sections and motion under `features/portfolio`, review wrappers separate, shared SiteShell/navigation in components, per-project source entries behind one catalog and profile configuration. All release visibility is determined by existing publication/locale approval rules. Run content and media validation before build, native unit tests and production route smoke checks in CI; add locked Playwright tooling for browser regression. No speculative backend or new visual sections.

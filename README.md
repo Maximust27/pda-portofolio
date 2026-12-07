@@ -35,3 +35,15 @@ Contact form: the art-direction preview reuses the legacy FormSubmit recipient. 
 Hero A is retired. Old art-direction preview URLs redirect to the selected signature hero in development. Actual approved media and local validation remain pending.
 
 Phase 04A: the actual locale homepage now uses Signature Hero. Local development routes `/en/work`, `/en/work/[slug]`, `/en/about` and `/en/contact` are available for review. Production uses approved projects only and remains noindex. See [Phase 04 notes](docs/PHASE_04.md). No original portrait or CV is stored in Git.
+
+## Maintenance and quality
+
+Project records live in `src/content/projects/entries/`; `catalog.ts` controls ordering. The profile and approved portrait are in `src/content/profile.ts`. Home sections and motion are separate features. See [Maintenance](docs/MAINTENANCE.md).
+
+```sh
+npm run check
+npm run build
+npm run test:smoke
+```
+
+Playwright configs/tests are prepared; install the locked test dependency and Chromium as described in Maintenance before running `npm run test:e2e` or `npm run test:e2e:review`. No real contact submission is made by tests.

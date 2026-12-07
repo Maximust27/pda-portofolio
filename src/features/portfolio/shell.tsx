@@ -1,36 +1,14 @@
-import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
-import { FoundationControls } from "@/components/navigation/foundation-controls";
-import { SiteHeader, type NavigationItem } from "@/components/navigation/site-header";
-import { SiteFooter } from "@/components/navigation/site-footer";
-import { FooterOverlay } from "@/components/navigation/footer-overlay";
-import { localizedPath, type LocalizedPath } from "@/i18n/paths";
-import type { Locale } from "@/i18n/routing";
+import { SiteShell, type SiteShellProps } from "@/components/navigation/site-shell";
+import type { NavigationItem } from "@/components/navigation/site-header";
+import { localizedPath } from "@/i18n/paths";
 import { getPortfolioProjects } from "./content";
 
-export async function PortfolioShell({ locale, path, children, overlay = false, localePaths }: {
-  locale: Locale;
-  path: LocalizedPath;
-  children: ReactNode;
-  overlay?: boolean;
-  localePaths?: Partial<Record<Locale, LocalizedPath>>;
-}) {
-  const [n, p, t] = await Promise.all([
-    getTranslations({ locale, namespace: "navigation" }),
-    getTranslations({ locale, namespace: "prototype" }),
-    getTranslations({ locale, namespace: "pages" }),
-  ]);
+export async function PortfolioShell({ locale, path, children, overlay = false, localePaths }: Omit<SiteShellProps, "homeHref" | "items">) {
+  const n = await getTranslations({ locale, namespace: "navigation" });
   const home = localizedPath(locale);
   const items: NavigationItem[] = [];
   if (getPortfolioProjects(locale).length) items.push({ href: localizedPath(locale, "/work"), label: n("work"), compact: true });
   items.push({ href: localizedPath(locale, "/about"), label: n("about") }, { href: localizedPath(locale, "/contact"), label: n("contact"), compact: !items.length });
-  const footer = <SiteFooter homeHref={home} homeLabel={n("home")} navigationLabel={n("footer")} items={items} brandLine={p("footerLine")} githubLabel={n("github")} revealMark={overlay} />;
-
-  return (
-    <>
-      <SiteHeader homeHref={home} homeLabel={n("home")} navigationLabel={n("primary")} menuLabel={n("menu")} skipLabel={n("skip")} items={items}
-        controls={<FoundationControls locale={locale} path={path} placement="inline" localePaths={localePaths} fallbackLabel={t("localeFallback")} />} />
-      {overlay ? <FooterOverlay key={`${locale}:${path}`} footer={footer}>{children}</FooterOverlay> : <>{children}{footer}</>}
-    </>
-  );
+  return <SiteShell locale={locale} path={path} homeHref={home} items={items} overlay={overlay} localePaths={localePaths}>{children}</SiteShell>;
 }

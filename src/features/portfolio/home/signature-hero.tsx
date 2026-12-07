@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import type { LocalMedia } from "@/features/portfolio/content";
+import type { LocalMedia } from "@/content/media-types";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -43,7 +43,8 @@ function FilmFrame({ project, index, angle }: { project: Project; index: number;
 // No GPU canvas or new dependency yet: ten tangent faces form a continuous
 // 3D film orbit. The central artwork is intentionally not a synthetic portrait.
 // GSAP owns scroll values; pointer changes only the camera; CSS owns opening.
-export function SignatureHero({ projects, labels, notice, portrait = null, workHref = "#work" }: { projects: readonly Project[]; labels: Labels; notice: ReactNode; portrait?: LocalMedia | null; workHref?: string }) {
+export function SignatureHero({ name, projects, labels, notice, portrait = null, workHref = "#work" }: { name: string; projects: readonly Project[]; labels: Labels; notice: ReactNode; portrait?: LocalMedia | null; workHref?: string }) {
+  const [firstName, ...remainingNames] = name.split(" ");
   const firstScreen = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLElement>(null);
   const camera = useRef<HTMLDivElement>(null);
@@ -110,7 +111,7 @@ export function SignatureHero({ projects, labels, notice, portrait = null, workH
       const rotateY = gsap.quickTo(cameraElement, "rotationY", { duration: 0.7, ease: "power3.out" });
       const rotateX = gsap.quickTo(cameraElement, "rotationX", { duration: 0.7, ease: "power3.out" });
       function pointer(event: PointerEvent) {
-        if (event.pointerType === "touch") return;
+        if (!element || event.pointerType === "touch") return;
         const rect = element.getBoundingClientRect();
         const x = Math.max(-1, Math.min(1, (event.clientX - rect.left) / Math.max(rect.width, 1) * 2 - 1));
         const y = Math.max(-1, Math.min(1, (event.clientY - rect.top) / Math.max(rect.height, 1) * 2 - 1));
@@ -145,8 +146,8 @@ export function SignatureHero({ projects, labels, notice, portrait = null, workH
         <div className="pda-signature-title">
           <p className="type-code text-secondary-text">{labels.chapter} — PDA.</p>
           <h1 id="signature-name" className="type-display-hero pda-identity-name">
-            <span className="pda-signature-name-mask"><span>Pradipa</span></span>
-            <span className="pda-signature-name-mask"><span>D Ahnaf</span></span>
+            <span className="pda-signature-name-mask"><span>{firstName}</span></span>
+            <span className="pda-signature-name-mask"><span>{remainingNames.join(" ")}</span></span>
           </h1>
           <p className="type-lead">{labels.focus}</p>
         </div>

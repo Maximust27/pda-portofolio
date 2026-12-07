@@ -6,7 +6,16 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "quality:compile": "tsc -p tsconfig.quality.json",
+    "test:unit": "npm run quality:compile && node --test \"tests/unit/*.test.mjs\"",
+    "validate:content": "npm run quality:compile && node scripts/validate-content.mjs",
+    "check": "npm run lint && npm run typecheck && npm run test:unit && npm run validate:content",
+    "prebuild": "npm run validate:content",
+    "test:smoke": "node scripts/smoke.mjs",
+    "test:e2e": "playwright test",
+    "test:e2e:review": "playwright test --config=playwright.review.config.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

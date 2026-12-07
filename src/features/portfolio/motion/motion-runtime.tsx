@@ -25,6 +25,11 @@ export function MotionRuntime() {
         lerp: 0.1,
         anchors: true,
         stopInertiaOnNavigate: true,
+        // Keep page wheel ownership consistent across the contact form. Only
+        // bypass smoothing for a textarea that actually has nested overflow.
+        prevent: (node) => node instanceof HTMLTextAreaElement &&
+          node.hasAttribute("data-native-scroll-when-overflowing") &&
+          node.scrollHeight > node.clientHeight + 1,
       });
       const update = () => ScrollTrigger.update();
       const tick = (seconds: number) => lenis.raf(seconds * 1000);

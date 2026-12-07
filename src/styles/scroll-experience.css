@@ -77,20 +77,25 @@
     display: block;
     block-size: var(--footer-overlay-distance, 0px);
     pointer-events: none;
+    overflow-anchor: none;
   }
   .pda-footer-overlay-shell[data-footer-overlay="true"] .pda-footer-overlay-main [data-footer-stage] {
     position: sticky;
     inset-block-start: var(--footer-stage-top, var(--nav-offset));
     background: var(--color-bg);
+    /* The chapter intentionally holds while the footer advances. Do not
+       let scroll anchoring counteract this movement during content reflow. */
+    overflow-anchor: none;
   }
   .pda-footer-overlay-shell[data-footer-overlay="true"] .pda-footer-overlay-panel {
     margin-block-start: calc(-1 * var(--footer-overlay-distance, 0px));
+    overflow-anchor: none;
   }
   /* Keep the form and contact links reachable when focused, including
      keyboard navigation back from footer. Only sticky is disabled;
      the equal spacer/margin stay in place to avoid changing scroll length. */
   .pda-footer-overlay-shell[data-footer-overlay="true"] .pda-footer-overlay-main [data-footer-stage]:focus-within {
-    position: relative;
+    /* An auto inset releases the hold without changing positioning mode. */
     inset-block-start: auto;
   }
 }

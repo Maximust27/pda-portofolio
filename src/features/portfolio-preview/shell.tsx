@@ -1,21 +1,10 @@
 import { getTranslations } from "next-intl/server";
-import type { ReactNode } from "react";
-import { FoundationControls } from "@/components/navigation/foundation-controls";
-import { SiteHeader, type NavigationItem } from "@/components/navigation/site-header";
-import { SiteFooter } from "@/components/navigation/site-footer";
-import { FooterOverlay } from "@/components/navigation/footer-overlay";
-import { localizedPath, type LocalizedPath } from "@/i18n/paths";
-import type { Locale } from "@/i18n/routing";
+import { SiteShell, type SiteShellProps } from "@/components/navigation/site-shell";
+import type { NavigationItem } from "@/components/navigation/site-header";
+import { localizedPath } from "@/i18n/paths";
 
-export async function PrototypeShell({ locale, path, children }: {
-  locale: Locale;
-  path: LocalizedPath;
-  children: ReactNode;
-}) {
-  const [t, p] = await Promise.all([
-    getTranslations({ locale, namespace: "navigation" }),
-    getTranslations({ locale, namespace: "prototype" }),
-  ]);
+export async function PrototypeShell({ locale, path, children }: Pick<SiteShellProps, "locale" | "path" | "children">) {
+  const t = await getTranslations({ locale, namespace: "navigation" });
   const artDirection = path === "/prototype/signature-hero";
   const home = localizedPath(locale, artDirection ? path : "/prototype");
   const items: readonly NavigationItem[] = [
@@ -23,14 +12,5 @@ export async function PrototypeShell({ locale, path, children }: {
     { href: `${home}#about`, label: t("about") },
     { href: `${home}#contact`, label: t("contact") },
   ];
-
-  const footer = <SiteFooter homeHref={home} homeLabel={t("home")} navigationLabel={t("footer")} items={items} brandLine={p("footerLine")} githubLabel={t("github")} revealMark={artDirection} />;
-
-  return (
-    <>
-      <SiteHeader homeHref={home} homeLabel={t("home")} navigationLabel={t("primary")} menuLabel={t("menu")} skipLabel={t("skip")} items={items}
-        controls={<FoundationControls locale={locale} path={path} placement="inline" />} />
-      {artDirection ? <FooterOverlay key={`${locale}:${path}`} footer={footer}>{children}</FooterOverlay> : <>{children}{footer}</>}
-    </>
-  );
+  return <SiteShell locale={locale} path={path} homeHref={home} items={items} overlay={artDirection}>{children}</SiteShell>;
 }

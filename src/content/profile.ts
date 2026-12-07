@@ -1,4 +1,4 @@
-import type { Locale } from "@/i18n/routing";
+import type { Locale } from "../i18n/locales";
 
 export type ApprovedPortrait = {
   src: `/images/profile/${string}`;
@@ -10,8 +10,9 @@ export type ApprovedPortrait = {
 
 // Only a final, owner-approved derivative belongs in the public repository.
 // Keep original photos, EXIF and draft résumés outside Git.
-export const profile: { name: string; github: string; portrait: ApprovedPortrait | null } = {
+export const profile: { name: string; github: string; contactEmail: string; portrait: ApprovedPortrait | null } = {
   name: "Pradipa D Ahnaf",
   github: "https://github.com/Maximust27",
+  contactEmail: "pradipaanf16@gmail.com",
   portrait: null,
 };

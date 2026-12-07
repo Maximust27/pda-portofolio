@@ -1,0 +1,56 @@
+name: Portfolio quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: portfolio-quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Lint, types, unit tests and content
+        run: npm run check
+      - name: Production build
+        run: npm run build
+      - name: Production route smoke tests
+        run: npm run test:smoke
+      - name: Check browser dependency handoff
+        id: browser
+        shell: bash
+        run: |
+          if node -e "if (!require('./package.json').devDependencies?.['@playwright/test']) process.exit(1); require.resolve('@playwright/test')"; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Playwright is not yet locked; browser tests NOT executed. Follow docs/MAINTENANCE.md."
+          fi
+      - name: Install Chromium
+        if: steps.browser.outputs.ready == 'true'
+        run: npm exec -- playwright install --with-deps chromium
+      - name: Production browser regression
+        if: steps.browser.outputs.ready == 'true'
+        run: npm run test:e2e
+      - name: Development review regression
+        if: steps.browser.outputs.ready == 'true'
+        run: npm run test:e2e:review
