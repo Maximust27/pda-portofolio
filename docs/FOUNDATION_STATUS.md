@@ -140,3 +140,7 @@ First PR #7 CI run: dependency installation and lint passed; TypeScript found a 
 ### Footer stability follow-up
 
 Owner reported intermittent footer stutter. Source inspection found a whole-form Lenis exclusion and the focus-dependent positioning switch. Narrowed the native nested-scroll exemption to an actually overflowing textarea, kept sticky positioning mode with an auto inset during focus, prevented moving overlap elements becoming scroll anchors, and coalesced geometry remeasurement. The 50% threshold and equal spacer/margin remain. Pure geometry unit cases and development browser regressions added. Root cause not reproduced on the owner's device; visual/browser performance verification pending.
+
+### Owner-approved baseline and current verification (2026-12-07)
+
+PR #7 merged into main at 7134c03. The owner confirmed the footer refinement feels good and locked the design/interaction baseline. Main quality job 146474970128 completed successfully: dependency installation, lint/type/unit/content checks, production build and production HTTP smoke tests passed. Chromium installation and both Playwright suites were skipped because the dependency handoff is still outstanding. Actual portrait and project imagery remain unregistered; production project approvals remain pending. This supersedes earlier core-build-pending notes, not browser/asset validation requirements. Next is Phase 04B content and remaining v1 routes.
