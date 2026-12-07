@@ -1,0 +1,17 @@
+# PDA. — Phase 04A: actual portfolio routes and media integration
+
+## Scope
+Stacked on PR #5, not merged automatically. The approved Signature Hero is shared by the real locale homepage and the internal signature preview. Real routes:
+- /{locale}: signature homepage, manifesto, featured/selected work when eligible, capabilities, about, contact, ribbon and delayed foreground footer.
+- /{locale}/work: curated archive; /{locale}/work/[slug]: one reusable case-study template, with breadcrumb, evidence, problem, solution, contribution only when confirmed, engineering, limitations, approved gallery and related work.
+- /{locale}/about and /{locale}/contact: professional identity, evidence-linked technologies, and the existing FormSubmit component.
+- Experience, résumé, LinkedIn and other links requiring owner confirmation are intentionally withheld. Lab/Insights remain hidden until content exists.
+
+## Internal versus release content
+Development on localhost explicitly labels draft project review on the real routes. All five selected projects can be inspected locally; the internal signature preview and older structural specimen remain. In production (including preview builds), selectors return only published/locale-approved records; unapproved projects are never passed to the page/client components. Work index without published records and absent/draft/untranslated case studies return 404. Missing translation links fall back to an existing Work index or Home with an explanatory label. Home omits absent work, film and related capabilities; it uses intentional PDA. brand artwork until portrait approval. Noindex remains set. This is an implementation/approval gate, not a public launch.
+
+## Approved assets
+The owner offered to provide a portrait. Request the highest-resolution original, head to waist, face unobstructed, no filters; transparent cutout may be prepared later with owner review. Do not commit originals, EXIF, private CVs or unapproved screenshots. Put only approved derivatives under public/images/profile/ and public/images/projects/, register intrinsic dimensions and four-language text in the profile or project catalog, check actual dimensions, consent, permissions, anonymization and sanitized metadata. Existing candidate asset URLs are not approved, and were not copied. The media loader checks local path, extension, dimensions metadata and actual file existence (not actual decoded image dimensions). Next Image renders local derivatives in the portrait, film, stack, featured panels, archive and gallery. Real portrait and screenshots are not present. Precise image dimensions/crop, final 3D and animation profiling remain follow-up gates.
+
+## Review
+Stop dev; pull branch; npm run lint, npx next typegen, npx tsc --noEmit, npm run build, npm run dev. Verify /en, /en/work, /en/work/flowmerce, /en/work/sipandu, /en/work/m-natsir, /en/work/edutalent, /en/work/marketplace-kampus, /en/about, /en/contact and each locale. Actual slugs follow the catalog. Production: draft Work routes 404, no draft content or placeholder media labels, noindex; Home/About/Contact render. Test unsupported locale/slug, missing translated case fallback, responsive layouts, theme, keyboard, native scroll/reduced motion, first viewport, footer and form (no real test email sent). Build/browser execution and installed framework docs are unavailable to this connector; official Next.js routing docs reviewed. No new packages. Phase 04B is owner asset/content approval and Experience/CV integration, then Phase 05 real motion/3D tuning.

@@ -863,3 +863,7 @@ Preserve hero A as comparison and explore hero B on a separate internal route. A
 ### Owner decision — signature hero selected (supersedes 03C experiment)
 
 Use Hero B as the sole art direction for future homepage development. Retire Hero A and its comparison controls. Preserve first-viewport composition, lower translucent film, all five projects, scroll stack, continuous ribbon, contact form, and delayed foreground footer overlap. The earlier structural prototype remains an internal specimen. Actual portrait/project imagery and production content still require approval and validation.
+
+### Phase 04A implementation decision — real routes and publication gate
+
+Use the accepted Signature Hero composition at the actual locale homepage, with shared Work, case-study, About and Contact components. Local development may inspect the selected draft records with explicit review notices; every production build remains published-only and noindex until launch approval. A missing published project/locale is not a release page. Only register approved image derivatives; withhold unverified Experience, CV and links. See docs/PHASE_04.md.

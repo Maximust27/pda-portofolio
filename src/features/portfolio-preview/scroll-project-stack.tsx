@@ -1,11 +1,13 @@
 "use client";
 
+import Image from "next/image";
+import type { LocalMedia } from "@/features/portfolio/content";
 import { ArrowUpRight } from "lucide-react";
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-type Entry = { slug: string; title: string; summary: string; stack: string; href: string; action: string };
+type Entry = { slug: string; title: string; summary: string; stack: string; href: string; action: string; image?: LocalMedia };
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const number = (index: number) => String(index + 1).padStart(2, "0");
 
@@ -33,15 +35,17 @@ function DeckArtwork({ entry, index }: { entry: Entry; index: number }) {
     <div className="pda-deck-artwork" data-project={entry.slug}>
       <div className="pda-deck-meta type-code"><span>PDA. / WORK</span><span>{number(index)}</span></div>
       <div className="pda-deck-graphic">
+        {entry.image ? <Image className="pda-deck-photo" src={entry.image.src} alt="" width={entry.image.width} height={entry.image.height} sizes="(max-width: 767px) 90vw, 640px" /> : <>
         <span className="pda-deck-number type-display-hero">{number(index)}</span>
         <span className="wordmark type-h2">{entry.title}</span>
+        </>}
       </div>
       <div className="pda-deck-meta type-caption"><span>{entry.stack}</span><span>+</span></div>
     </div>
   );
 }
 
-export function ScrollProjectStack({ entries, previewLabel }: { entries: readonly Entry[]; previewLabel: string }) {
+export function ScrollProjectStack({ entries, previewLabel }: { entries: readonly Entry[]; previewLabel?: string }) {
   const root = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const counter = useRef<HTMLSpanElement>(null);
@@ -154,7 +158,7 @@ export function ScrollProjectStack({ entries, previewLabel }: { entries: readonl
             </div>
           ))}
         </div>
-        <p className="type-caption text-secondary-text">{previewLabel}</p>
+        {previewLabel && <p className="type-caption text-secondary-text">{previewLabel}</p>}
       </div>
       <ol className="pda-deck-stories">
         {entries.map((entry, index) => (

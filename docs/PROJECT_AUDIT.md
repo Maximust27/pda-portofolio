@@ -165,3 +165,7 @@ Security/privacy note: some older public repos contain a tracked file named .env
 - Asset candidate links point to existing legacy source for review only. Do not hotlink, copy or render them publicly in PDA. until permission, dimensions, sanitization, localized alt/caption and visual QA are complete. Approved images will live under public/images/projects. Future Work route integration must verify actual image file existence and dimensions at build time.
 - Owner confirmation needed: project roles/team context and publication approval; use sanitized demonstration screenshots; confirm featured designation after visual review (five-project selection already confirmed); confirm résumé and portrait separately.
 - Next phase: visual prototype/navigation using an explicitly development-only specimen, not public draft pages. Complete local lint/typecheck/build and phase 01B first-paint regression review. Full app execution, image verification and build/browser tests were not performed in this audit.
+
+## Phase 04A review workflow
+
+All five selected records can be reviewed at /{locale}/work/[slug] in development. No publication status was changed. Approve individual project responsibility, team context, translation and sanitized media before enabling a release locale. The source evidence does not prove sole authorship or measured outcomes.

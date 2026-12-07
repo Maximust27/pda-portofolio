@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import type { LocalMedia } from "@/features/portfolio/content";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -7,14 +9,14 @@ import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode 
 import { Cluster, Container } from "@/components/layout/primitives";
 import { ActionLink } from "@/components/ui/primitives";
 
-type Project = { slug: string; title: string };
+type Project = { slug: string; title: string; image?: LocalMedia };
 type Labels = {
   chapter: string;
   role: string;
   focus: string;
-  portrait: string;
-  film: string;
-  media: string;
+  portrait?: string;
+  film?: string;
+  media?: string;
   scroll: string;
   explore: string;
   contact: string;
@@ -25,8 +27,10 @@ function FilmFrame({ project, index, angle }: { project: Project; index: number;
     <div className="pda-signature-film-frame" style={{ "--face-angle": `${angle}deg` } as CSSProperties}>
       <div className="pda-signature-film-face" data-project={project.slug}>
         <div className="pda-signature-film-image">
+          {project.image ? <Image className="pda-film-screenshot" src={project.image.src} alt="" width={project.image.width} height={project.image.height} sizes="220px" /> : <>
           <span className="pda-signature-film-number">{String(index + 1).padStart(2, "0")}</span>
           <span className="pda-signature-film-title">{project.title}</span>
+          </>}
         </div>
       </div>
       <div className="pda-signature-film-face pda-signature-film-back" data-project={project.slug}>
@@ -39,7 +43,7 @@ function FilmFrame({ project, index, angle }: { project: Project; index: number;
 // No GPU canvas or new dependency yet: ten tangent faces form a continuous
 // 3D film orbit. The central artwork is intentionally not a synthetic portrait.
 // GSAP owns scroll values; pointer changes only the camera; CSS owns opening.
-export function SignatureHero({ projects, labels, notice }: { projects: readonly Project[]; labels: Labels; notice: ReactNode }) {
+export function SignatureHero({ projects, labels, notice, portrait = null, workHref = "#work" }: { projects: readonly Project[]; labels: Labels; notice: ReactNode; portrait?: LocalMedia | null; workHref?: string }) {
   const firstScreen = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLElement>(null);
   const camera = useRef<HTMLDivElement>(null);
@@ -154,10 +158,12 @@ export function SignatureHero({ projects, labels, notice }: { projects: readonly
             <div className="pda-signature-exit" ref={exit}>
               <div className="pda-signature-camera" ref={camera}>
                 <div className="pda-signature-portrait-plane">
-                  <div className="pda-signature-portrait-core">
+                  <div className="pda-signature-portrait-core" data-image={portrait ? "true" : undefined}>
+                    {portrait ? <Image className="pda-hero-portrait-image" src={portrait.src} alt="" width={portrait.width} height={portrait.height} sizes="(max-width: 767px) 75vw, 500px" loading="eager" /> : <>
                     <div className="pda-signature-portrait-lines" />
                     <span className="pda-signature-portrait-monogram wordmark">PDA.</span>
                     <span className="pda-signature-portrait-registration type-code">01 / PDA.</span>
+                    </>}
                   </div>
                 </div>
                 <div className="pda-signature-formation">
@@ -172,21 +178,21 @@ export function SignatureHero({ projects, labels, notice }: { projects: readonly
             <div className="pda-signature-cross pda-signature-cross-left" />
             <div className="pda-signature-cross pda-signature-cross-right" />
           </div>
-          <figcaption className="pda-signature-caption type-caption text-secondary-text">{labels.portrait}</figcaption>
+          {labels.portrait && <figcaption className="pda-signature-caption type-caption text-secondary-text">{labels.portrait}</figcaption>}
         </figure>
 
         <div className="pda-signature-role">
-          <p className="type-code text-secondary-text">{labels.film}</p>
+          {labels.film && <p className="type-code text-secondary-text">{labels.film}</p>}
           <p className="type-display-section">{labels.role}</p>
           <Cluster gap="tight">
-            <ActionLink href="#work">{labels.explore}<ArrowDown aria-hidden="true" /></ActionLink>
+            {projects.length > 0 && <ActionLink href={workHref}>{labels.explore}<ArrowDown aria-hidden="true" /></ActionLink>}
             <ActionLink variant="secondary" href="#contact">{labels.contact}<ArrowUpRight aria-hidden="true" /></ActionLink>
           </Cluster>
         </div>
 
         <div className="pda-signature-bottom">
-          <span className="type-code text-secondary-text">01—05 / PDA.</span>
-          <span className="type-caption text-secondary-text">{labels.media}</span>
+          <span className="type-code text-secondary-text">{projects.length ? `01—${String(projects.length).padStart(2, "0")} / PDA.` : "PDA."}</span>
+          {labels.media && <span className="type-caption text-secondary-text">{labels.media}</span>}
           <a href="#manifesto" className="pda-signature-scroll type-control pda-link">{labels.scroll}<ArrowDown aria-hidden="true" /></a>
         </div>
       </Container>
