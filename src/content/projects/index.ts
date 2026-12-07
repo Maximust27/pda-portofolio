@@ -1,4 +1,4 @@
-import { routing, type Locale } from "@/i18n/routing";
+import { localeCodes, type Locale } from "../../i18n/locales";
 import { projectCatalog, type ProjectRecord } from "./catalog";
 
 export type { ProjectCopy, ProjectRecord } from "./catalog";
@@ -31,16 +31,16 @@ export function validateProjects(records: readonly ProjectRecord[]) {
     invariant(project.assetCandidates.every((item) => isHttpsUrl(item.sourceUrl)), `invalid asset candidate: ${slug}`);
     invariant(project.stack.length > 0 && new Set(project.stack).size === project.stack.length, `invalid stack: ${slug}`);
     invariant(!project.score || Object.values(project.score).every((value) => Number.isInteger(value) && value >= 0 && value <= 5), `invalid score: ${slug}`);
-    for (const locale of routing.locales) {
+    for (const locale of localeCodes) {
       const copy = project.copy[locale];
       invariant(copy && [copy.summary, copy.problem, copy.solution, copy.engineering, copy.limitations].every((text) => text.trim().length > 0), `missing copy: ${slug}/${locale}`);
     }
-    invariant(new Set(project.publishedLocales).size === project.publishedLocales.length && project.publishedLocales.every((locale) => routing.locales.includes(locale)), `invalid published locales: ${slug}`);
-    invariant(new Set(project.translationReviewedLocales).size === project.translationReviewedLocales.length && project.translationReviewedLocales.every((locale) => routing.locales.includes(locale)), `invalid reviewed locales: ${slug}`);
+    invariant(new Set(project.publishedLocales).size === project.publishedLocales.length && project.publishedLocales.every((locale) => localeCodes.includes(locale)), `invalid published locales: ${slug}`);
+    invariant(new Set(project.translationReviewedLocales).size === project.translationReviewedLocales.length && project.translationReviewedLocales.every((locale) => localeCodes.includes(locale)), `invalid reviewed locales: ${slug}`);
     for (const asset of project.assets) {
       invariant(asset.src.startsWith("/images/projects/") && !asset.src.includes("..") && !asset.src.includes("\\") && !asset.src.includes("?") && !asset.src.includes("#"), `unapproved asset path: ${slug}`);
       invariant(Number.isInteger(asset.width) && asset.width > 0 && Number.isInteger(asset.height) && asset.height > 0 && asset.publicationApproved, `invalid asset: ${slug}`);
-      invariant(routing.locales.every((locale) => asset.alt[locale]?.trim() && asset.caption[locale]?.trim()), `missing localized asset description: ${slug}`);
+      invariant(localeCodes.every((locale) => asset.alt[locale]?.trim() && asset.caption[locale]?.trim()), `missing localized asset description: ${slug}`);
     }
     if (project.status !== "published") {
       invariant(!project.featured && !project.selected && project.publishedLocales.length === 0, `draft/archive exposed: ${slug}`);
@@ -58,13 +58,19 @@ export function validateProjects(records: readonly ProjectRecord[]) {
   }
 }
 
-// This runs when the catalog is imported by a server route. The future Work
-// routes must also check existence/dimensions of approved local image files.
+// Fail closed when invalid content is loaded. File validation is separate.
 validateProjects(projectCatalog);
 
 // No draft records or unapproved assets may be passed to public page components.
+export function selectPublishedProjects(records: readonly ProjectRecord[], locale: Locale) {
+  return records.filter(project => project.status === "published" && project.publishedLocales.includes(locale));
+}
 export function getPublishedProjects(locale: Locale) {
-  return projectCatalog.filter((project) => project.status === "published" && project.publishedLocales.includes(locale));
+  return selectPublishedProjects(projectCatalog, locale);
+}
+export function getReviewProjects() {
+  if (process.env.NODE_ENV !== "development") throw new Error("[project catalog] Review data is development-only");
+  return projectCatalog.filter(project => project.placement === "home");
 }
 export function getSelectedProjects(locale: Locale) {
   return getPublishedProjects(locale).filter((project) => project.selected);
@@ -76,5 +82,5 @@ export function getPublishedProject(locale: Locale, slug: string) {
   return getPublishedProjects(locale).find((project) => project.slug === slug);
 }
 export function getPublishedProjectParams() {
-  return routing.locales.flatMap((locale) => getPublishedProjects(locale).map(({ slug }) => ({ locale, slug })));
+  return localeCodes.flatMap((locale) => getPublishedProjects(locale).map(({ slug }) => ({ locale, slug })));
 }

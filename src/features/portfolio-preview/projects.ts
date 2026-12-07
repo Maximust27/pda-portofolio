@@ -1,12 +1,10 @@
 import { notFound } from "next/navigation";
-import { projectCatalog } from "@/content/projects/catalog";
-import { validateProjects } from "@/content/projects";
+import { getReviewProjects } from "@/content/projects";
 
 // Internal-only data access. Public pages must use the published selectors.
 export function getPreviewProjects() {
   if (process.env.NODE_ENV !== "development") notFound();
-  validateProjects(projectCatalog);
-  return projectCatalog.filter((project) => project.placement === "home");
+  return getReviewProjects();
 }
 
 export function getPreviewProject(slug: string) {
