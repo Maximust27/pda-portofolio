@@ -4,7 +4,6 @@
 .pda-art-direction { overflow: clip; --section-space: clamp(var(--space-16), 7vw, var(--space-32)); }
 .pda-art-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2); padding-block: var(--space-2); }
 .pda-spatial-scene { --scene-x: 0; --scene-y: 0; --scene-scroll: 0; --scene-progress: 0; position: relative; isolation: isolate; }
-.pda-art-frame-lines { display: block; min-block-size: var(--space-2); border: 1px solid var(--color-line); background: repeating-linear-gradient(0deg, transparent 0 8px, var(--color-line) 8px 9px); }
 
 /* A quiet typographic interlude between two image-led chapters. */
 .pda-art-manifesto { background: var(--color-bg); color: var(--color-text); }
@@ -63,7 +62,7 @@
 }
 @media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
   .pda-art-feature-track[data-scene-ready="true"] { min-block-size: max(36rem, 102svh); }
-  .pda-art-feature-track[data-scene-ready="true"] .pda-art-feature-scene { position: sticky; inset-block-start: var(--nav-offset); min-block-size: clamp(26rem, 72svh, 46rem); }
+  .pda-art-feature-track[data-scene-ready="true"] .pda-art-feature-scene { position: sticky; inset-block-start: var(--header-height, var(--nav-offset)); min-block-size: clamp(26rem, 72svh, 46rem); }
   .pda-art-feature-track[data-scene-ready="true"] .pda-art-feature-cover { transform: translate3d(calc((1 - var(--scene-progress)) * var(--space-8)), calc(-50% + (1 - var(--scene-progress)) * var(--space-6)), 0) rotateY(calc(-10deg * (1 - var(--scene-progress)))) rotateZ(calc(-5deg * (1 - var(--scene-progress)))); }
   .pda-art-feature-track[data-scene-ready="true"] .pda-art-feature-meter { display: flex; }
 }

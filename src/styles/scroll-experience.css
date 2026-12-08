@@ -22,7 +22,7 @@
 .pda-deck-link { display: inline-flex; align-items: center; gap: var(--control-gap); align-self: flex-start; min-block-size: var(--control-min); }
 .pda-deck-link svg { inline-size: var(--icon-sm); block-size: var(--icon-sm); flex-shrink: 0; }
 @media (min-width: 360px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
-  .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-stage { position: sticky; inset-block-start: var(--nav-offset); z-index: 2; display: grid; gap: var(--space-2); padding-block: var(--space-3); background: var(--color-bg); }
+  .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-stage { position: sticky; inset-block-start: var(--header-height, var(--nav-offset)); z-index: 2; display: grid; gap: var(--space-2); padding-block: var(--space-3); background: var(--color-bg); }
   .pda-deck-stage-header { display: flex; justify-content: space-between; gap: var(--space-2); color: var(--color-muted); }
   .pda-deck-stack { position: relative; block-size: var(--deck-height); isolation: isolate; }
   .pda-deck-card { position: absolute; inset: 12% 19% 0 0; overflow: hidden; transform-origin: center; border: 1px solid var(--color-control-border); box-shadow: var(--shadow-raised); }
@@ -37,7 +37,7 @@
 }
 @media (min-width: 768px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
   .pda-scroll-deck[data-stack-enhanced="true"] { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(var(--space-6), 5vw, var(--space-16)); align-items: start; }
-  .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-stage { inset-block-start: calc(var(--nav-offset) + var(--space-6)); padding-block: var(--space-6); }
+  .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-stage { inset-block-start: calc(var(--header-height, var(--nav-offset)) + var(--space-6)); padding-block: var(--space-6); }
   .pda-deck-stack { block-size: clamp(16rem, 43svh, 28rem); }
   .pda-deck-card { inset: 10% 17% 0 0; }
   .pda-deck-card .pda-deck-artwork { padding: var(--space-2); }

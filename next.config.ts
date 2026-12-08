@@ -13,9 +13,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/", destination: "/en", permanent: true },
-      ...(process.env.NODE_ENV === "development"
-        ? [{ source: "/design-system", destination: "/en/design-system", permanent: false }]
-        : []),
     ];
   },
 };

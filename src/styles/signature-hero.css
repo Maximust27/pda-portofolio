@@ -5,7 +5,7 @@
 .pda-signature-first-screen {
   display: flex;
   flex-direction: column;
-  min-block-size: max(0px, calc(100svh - var(--signature-header-height, calc(var(--nav-offset) + 1px))));
+  min-block-size: max(0px, calc(100svh - var(--header-height, calc(var(--nav-offset) + 1px))));
 }
 .pda-signature-first-screen > .pda-container { flex: 0 0 auto; }
 .pda-signature-first-screen > .pda-signature-hero { flex: 1 0 auto; display: grid; }
