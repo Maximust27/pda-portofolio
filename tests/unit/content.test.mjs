@@ -7,17 +7,26 @@ import catalogModule from "../../.quality/content/projects/catalog.js";
 import selectors from "../../.quality/content/projects/index.js";
 import media from "../../.quality/content/media-validation.js";
 import { localeCodes, validateDictionaries } from "../../scripts/quality-helpers.mjs";
+import paths from "../../.quality/i18n/paths.js";
 
 const { projectCatalog } = catalogModule;
-const { validateProjects, selectPublishedProjects, getPublishedProjects, getPublishedProjectParams, getReviewProjects } = selectors;
+const { validateProjects, selectPublishedProjects, getPublishedProjects, getSelectedProjects, getReviewProjects } = selectors;
 
-test("catalog validates and release params match approved locales only", () => {
+test("catalog and one-page selection match approved locales only", () => {
   validateProjects(projectCatalog);
-  const expected = localeCodes.flatMap(locale => projectCatalog.filter(p => p.status === "published" && p.publishedLocales.includes(locale)).map(p => ({ locale, slug: p.slug })));
-  assert.deepEqual(getPublishedProjectParams(), expected);
   for (const locale of localeCodes) {
-    assert.deepEqual(getPublishedProjects(locale).map(p => p.slug), expected.filter(p => p.locale === locale).map(p => p.slug));
+    const expected = projectCatalog.filter(p => p.status === "published" && p.publishedLocales.includes(locale));
+    assert.deepEqual(getPublishedProjects(locale), expected);
+    assert.deepEqual(getSelectedProjects(locale), expected.filter(p => p.selected));
   }
+});
+
+test("navigation follows available sections and stable project anchors", () => {
+  assert.deepEqual(paths.sectionIds({ hasWork: true, hasCareer: true }), ["work", "about", "experience", "contact"]);
+  assert.deepEqual(paths.sectionIds({ hasWork: false, hasCareer: false }), ["about", "contact"]);
+  assert.deepEqual(paths.sectionIds({ hasWork: true, hasCareer: false }), ["work", "about", "contact"]);
+  for (const locale of localeCodes) assert.equal(paths.localizedPath(locale), `/${locale}`);
+  for (const project of projectCatalog) assert.equal(paths.projectAnchor(project.slug), "#" + paths.projectId(project.slug));
 });
 
 test("publication selector excludes drafts, archives and unreviewed locale routes", () => {

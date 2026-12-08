@@ -5,7 +5,10 @@ import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import catalog from "../.quality/content/projects/catalog.js";
+import profileModule from "../.quality/content/profile.js";
 import projects from "../.quality/content/projects/index.js";
+import career from "../.quality/content/career.js";
+import paths from "../.quality/i18n/paths.js";
 import { localeCodes } from "./quality-helpers.mjs";
 
 const require = createRequire(import.meta.url);
@@ -46,23 +49,55 @@ try {
   const redirect = await visit("/", 308);
   assert.equal(new URL(redirect.headers.get("location"), base).pathname, "/en");
   for (const locale of localeCodes) {
-    const published = projects.getPublishedProjects(locale);
-    for (const path of ["", "/about", "/contact"]) {
-      const response = await visit(`/${locale}${path}`, 200);
-      const html = await response.text();
-      assert(new RegExp(`<html[^>]*lang="${locale}"`).test(html), `Incorrect document language: ${locale}${path}`);
-      assert(/<meta[^>]*name="robots"[^>]*noindex/i.test(html), `Missing prelaunch noindex: ${locale}${path}`);
-      assert(!html.includes("pda-preview-notice"), "Review-only notice exposed");
+    const selected = projects.getSelectedProjects(locale);
+    const hasCareer = career.careerReviewedLocales.includes(locale);
+    const response = await visit(`/${locale}`, 200);
+    assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+    assert.equal(response.headers.get("x-frame-options"), "DENY");
+    assert.equal(response.headers.get("x-powered-by"), null);
+    assert.match(response.headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/);
+    assert.match(response.headers.get("content-security-policy") ?? "", /form-action 'self' https:\/\/formsubmit\.co/);
+    assert(!response.headers.get("content-security-policy")?.includes("unsafe-eval"));
+    assert.match(response.headers.get("x-robots-tag") ?? "", /noindex/);
+    const html = await response.text();
+    assert.match(html, /<meta[^>]*property="og:title"/i);
+    assert.match(html, /application\/ld\+json/);
+    assert(new RegExp(`<html[^>]*lang="${locale}"`).test(html), `Incorrect document language: ${locale}`);
+    assert(/<meta[^>]*name="robots"[^>]*noindex/i.test(html), `Missing prelaunch noindex: ${locale}`);
+    assert(!html.includes("pda-art-notice"), "Review-only notice exposed");
+    const ids = [...html.matchAll(/<[a-z][^>]*\sid="([^"]+)"/gi)].map(match => match[1]);
+    const hrefs = [...html.matchAll(/<a\b[^>]*\shref="#([^"]+)"/gi)].map(match => match[1]);
+    for (const id of ["home", "manifesto", ...paths.sectionIds({ hasWork: selected.length > 0, hasCareer })]) {
+      assert.equal(ids.filter(value => value === id).length, 1, `Missing or duplicate section: ${locale}#${id}`);
     }
-    await visit(`/${locale}/work`, published.length ? 200 : 404);
+    for (const id of hrefs) assert.equal(ids.filter(value => value === id).length, 1, `Broken anchor: ${locale}#${id}`);
+    assert.equal(ids.includes("work"), selected.length > 0);
+    assert.equal(ids.includes("experience"), hasCareer);
     for (const project of catalog.projectCatalog) {
-      await visit(`/${locale}/work/${project.slug}`, published.some(p => p.slug === project.slug) ? 200 : 404);
+      assert.equal(ids.includes(paths.projectId(project.slug)), selected.some(entry => entry.slug === project.slug));
+      await visit(`/${locale}/work/${project.slug}`, 404);
     }
-    await visit(`/${locale}/work/unknown-project`, 404);
-    await visit(`/${locale}/prototype/signature-hero`, 404);
-    await visit(`/${locale}/design-system`, 404);
+    for (const oldPath of ["/about", "/contact", "/experience", "/work", "/prototype", "/prototype/signature-hero", "/prototype/art-direction", "/design-system"]) {
+      await visit(`/${locale}${oldPath}`, 404);
+    }
   }
   await visit("/zz", 404);
+  const robots = await visit("/robots.txt", 200);
+  assert(!(await robots.text()).includes("Sitemap:"));
+  const sitemap = await visit("/sitemap.xml", 200);
+  assert(!(await sitemap.text()).includes("<loc>"));
+  const icon = await visit("/icon.svg", 200);
+  assert.match(icon.headers.get("content-type") ?? "", /^image\/svg\+xml/);
+  // Check registered static files, independent of draft-page visibility.
+  const assets = [...catalog.projectCatalog.flatMap(project => project.assets), ...(profileModule.profile.portrait ? [profileModule.profile.portrait] : [])];
+  for (const asset of assets) {
+    const response = await visit(asset.src, 200);
+    assert.match(response.headers.get("content-type") ?? "", /^image\//, `Invalid image response: ${asset.src}`);
+  }
+  if (profileModule.profile.portrait?.heroMask) {
+    const response = await visit(profileModule.profile.portrait.heroMask, 200);
+    assert.match(response.headers.get("content-type") ?? "", /^image\/svg\+xml/);
+  }
   console.log(`Production smoke OK: ${count} HTTP route assertions.`);
 } finally {
   if (server.exitCode === null && !spawnError) {

@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import catalog from "../../.quality/content/projects/catalog.js";
 
 const expected = catalog.projectCatalog.filter(project => project.placement === "home");
-test("review renders every selected story and real case-study link", async ({ page }) => {
+test("review expands real case-study details in place", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/en");
   await expect(page.locator(".pda-scroll-deck")).toBeVisible();
@@ -13,11 +13,16 @@ test("review renders every selected story and real case-study link", async ({ pa
     const step = page.locator("[data-deck-step]").nth(index);
     await expect(step.locator("h3")).toHaveText(project.title);
     await expect(step.locator(".pda-deck-detail")).toHaveCount(3);
-    await expect(step.locator(".pda-deck-link")).toHaveAttribute("href", `/en/work/${project.slug}`);
+    await expect(step).toHaveAttribute("id", `project-${project.slug}`);
+    const detail = step.locator(".pda-case-disclosure");
+    await detail.locator("summary").click();
+    await expect(detail).toHaveAttribute("open", "");
+    await expect(detail.locator(".pda-deck-link")).toHaveAttribute("href", project.repositoryUrl);
+    await expect(detail.locator(".pda-case-image")).toHaveCount(project.assets.length);
+    await detail.locator("summary").click();
   }
-  const response = await page.goto(`/en/work/${expected[0].slug}`);
-  expect(response?.status()).toBe(200);
-  await expect(page.locator("h1")).toHaveText(expected[0].title);
+  await expect(page).toHaveURL(/\/en$/);
+  await expect(page.locator("#experience")).toBeVisible();
 });
 
 test("desktop first viewport and scroll deck retain the accepted composition", async ({ page }, info) => {
@@ -90,4 +95,87 @@ test("wheel continues scrolling over contact form and footer", async ({ page }, 
   await page.mouse.wheel(0, -180);
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(start + 100);
   // No real form submission, and the menu's native nested-scroll exemption remains.
+});
+
+test("owner portrait and every reviewed project cover replace the actual placeholders", async ({ page }) => {
+  await page.goto("/en");
+  const portrait = page.locator(".pda-hero-portrait-image");
+  await expect(portrait).toHaveCount(1);
+  await expect(page.locator(".pda-signature-portrait-plane")).toHaveAttribute("data-cutout", "true");
+  expect(await portrait.evaluate(node => getComputedStyle(node).maskImage)).toContain("/images/profile/portrait-mask.svg");
+  expect((await page.request.get("/images/profile/portrait-mask.svg")).status()).toBe(200);
+  await expect.poll(() => portrait.evaluate(node => node.complete && node.naturalWidth > 0)).toBe(true);
+  await expect(page.locator(".pda-signature-portrait-monogram")).toHaveCount(0);
+  await expect(page.locator(".pda-film-screenshot")).toHaveCount(10);
+  for (const entry of expected) {
+    const response = await page.request.get(entry.assets[0].src);
+    expect(response.status()).toBe(200);
+    expect(response.headers()["content-type"]).toMatch(/^image\//);
+  }
+  await expect(page.getByText("Typographic specimens · actual project images pending", { exact: true })).toHaveCount(0);
+});
+
+test("editorial flow uses actual media, direct controls and intact content", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en");
+  await expect(page.locator(".pda-language-trigger")).toBeVisible();
+  await expect(page.locator(".pda-header-controls .pda-dropdown-trigger")).toBeVisible();
+  await expect(page.locator(".pda-nav-trigger")).toHaveCount(0);
+  await expect(page.locator(".pda-header-nav a")).toHaveCount(4);
+  await expect(page.locator(".pda-signature-intro")).toBeVisible();
+  await expect(page.locator(".pda-art-feature-cover img")).toHaveCount(1);
+  await expect(page.locator(".pda-art-about-portrait")).toHaveCount(1);
+  await expect(page.locator("[data-deck-step]")).toHaveCount(expected.length);
+  await expect(page.locator(".pda-contact-form")).toBeVisible();
+  await expect(page.locator(".pda-footer-giant-mark")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+  const trigger = page.locator(".pda-language-trigger");
+  await trigger.focus();
+  await trigger.press("Enter");
+  await expect(page.locator(".pda-language-panel .pda-language-link")).toHaveCount(4);
+  await expect(page.locator(".pda-language-disclosure")).toHaveAttribute("open", "");
+  await trigger.press("Escape");
+  await expect(page.locator(".pda-language-disclosure")).not.toHaveAttribute("open", "");
+  await expect(trigger).toBeFocused();
+});
+
+test("header uses in-document navigation without a reload", async ({ page }) => {
+  await page.goto("/en");
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
+  await page.evaluate(() => { window.__pdaNavigationMarker = "same-document"; });
+  for (const id of ["work", "about", "experience", "contact", "home"]) {
+    const link = id === "home" ? page.locator(".pda-site-header .pda-brand-link") : page.locator(`.pda-header-nav a[href="#${id}"]`);
+    await link.click();
+    await expect(page).toHaveURL(new RegExp(`/en#${id}$`));
+    await expect.poll(() => page.evaluate(id => {
+      const target = document.getElementById(id);
+      const header = document.querySelector(".pda-site-header");
+      return Math.abs(target.getBoundingClientRect().top - header.getBoundingClientRect().bottom);
+    }, id), { timeout: 10000 }).toBeLessThanOrEqual(12);
+    expect(await page.evaluate(() => window.__pdaNavigationMarker)).toBe("same-document");
+  }
+});
+
+test("entry splash is decorative, bounded and not repeated after reload", async ({ page }) => {
+  await page.goto("/en");
+  expect(await page.evaluate(() => sessionStorage.getItem("pda-entry-seen"))).toBe("1");
+  await expect(page.locator(".pda-entry-splash")).toBeHidden({ timeout: 3000 });
+  await page.reload();
+  await expect(page.locator("html")).not.toHaveAttribute("data-pda-entry", "play");
+  await expect(page.locator(".pda-entry-splash")).toBeHidden();
+});
+test("reduced motion bypasses the decorative entry", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en#about");
+  await expect(page.locator(".pda-entry-splash")).toBeHidden();
+  await expect(page.locator("html")).not.toHaveAttribute("data-pda-entry", "play");
+});
+test("the current chapter is reflected in anchor navigation", async ({ page }) => {
+  await page.goto("/en");
+  for (const id of ["work", "about", "experience", "contact"]) {
+    const link = page.locator(`.pda-header-nav a[href="#${id}"]`);
+    await link.click();
+    await expect(link).toHaveAttribute("aria-current", "location", { timeout: 10000 });
+    await expect(page.locator('.pda-header-nav a[aria-current="location"]')).toHaveCount(1);
+  }
 });

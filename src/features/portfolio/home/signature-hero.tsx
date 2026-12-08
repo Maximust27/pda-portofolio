@@ -14,6 +14,8 @@ type Labels = {
   chapter: string;
   role: string;
   focus: string;
+  intro: string;
+  github: string;
   portrait?: string;
   film?: string;
   media?: string;
@@ -41,9 +43,10 @@ function FilmFrame({ project, index, angle }: { project: Project; index: number;
 }
 
 // No GPU canvas or new dependency yet: ten tangent faces form a continuous
-// 3D film orbit. The central artwork is intentionally not a synthetic portrait.
+// 3D film orbit. The central artwork uses the owner-approved portrait or fallback.
 // GSAP owns scroll values; pointer changes only the camera; CSS owns opening.
-export function SignatureHero({ name, projects, labels, notice, portrait = null, workHref = "#work" }: { name: string; projects: readonly Project[]; labels: Labels; notice: ReactNode; portrait?: LocalMedia | null; workHref?: string }) {
+export function SignatureHero({ name, projects, labels, notice, portrait = null, portraitMask, links }: { name: string; projects: readonly Project[]; labels: Labels; notice: ReactNode; portrait?: LocalMedia | null; portraitMask?: string; links: { github: string; linkedin: string } }) {
+  const hasCutout = Boolean(portrait && portraitMask);
   const [firstName, ...remainingNames] = name.split(" ");
   const firstScreen = useRef<HTMLDivElement>(null);
   const root = useRef<HTMLElement>(null);
@@ -58,7 +61,7 @@ export function SignatureHero({ name, projects, labels, notice, portrait = null,
     const header = document.querySelector<HTMLElement>(".pda-site-header");
     if (!screen || !header) return;
     function measure() {
-      if (screen && header) screen.style.setProperty("--signature-header-height", `${header.getBoundingClientRect().height}px`);
+      if (screen && header) document.documentElement.style.setProperty("--header-height", `${header.getBoundingClientRect().height}px`);
     }
     const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
     observer?.observe(header);
@@ -67,7 +70,7 @@ export function SignatureHero({ name, projects, labels, notice, portrait = null,
     return () => {
       observer?.disconnect();
       window.removeEventListener("resize", measure);
-      screen.style.removeProperty("--signature-header-height");
+      document.documentElement.style.removeProperty("--header-height");
     };
   }, []);
 
@@ -139,7 +142,7 @@ export function SignatureHero({ name, projects, labels, notice, portrait = null,
   const faceRatio = 2 * Math.tan(Math.PI / count);
 
   return (
-    <div ref={firstScreen} className="pda-signature-first-screen">
+    <div ref={firstScreen} id="home" className="pda-signature-first-screen">
       {notice}
     <section ref={root} className="pda-signature-hero" aria-labelledby="signature-name">
       <Container className="pda-signature-inner">
@@ -149,17 +152,18 @@ export function SignatureHero({ name, projects, labels, notice, portrait = null,
             <span className="pda-signature-name-mask"><span>{firstName}</span></span>
             <span className="pda-signature-name-mask"><span>{remainingNames.join(" ")}</span></span>
           </h1>
-          <p className="type-lead">{labels.focus}</p>
+          <p className="type-lead pda-signature-focus">{labels.focus}</p>
+          <p className="type-body pda-signature-intro">{labels.intro}</p>
+          <div className="pda-signature-links"><a className="pda-link type-control" href={links.github}>{labels.github}<ArrowUpRight aria-hidden="true" /></a><a className="pda-link type-control" href={links.linkedin}>LinkedIn<ArrowUpRight aria-hidden="true" /></a></div>
         </div>
 
         <figure className="pda-signature-visual" style={{ "--orbit-face-ratio": faceRatio } as CSSProperties}>
           <div className="pda-signature-view" aria-hidden="true">
-            <div className="pda-signature-light" />
             <div className="pda-signature-exit" ref={exit}>
               <div className="pda-signature-camera" ref={camera}>
-                <div className="pda-signature-portrait-plane">
+                <div className="pda-signature-portrait-plane" data-cutout={hasCutout ? "true" : undefined} style={hasCutout ? { "--portrait-mask": `url("${portraitMask}")` } as CSSProperties : undefined}>
                   <div className="pda-signature-portrait-core" data-image={portrait ? "true" : undefined}>
-                    {portrait ? <Image className="pda-hero-portrait-image" src={portrait.src} alt="" width={portrait.width} height={portrait.height} sizes="(max-width: 767px) 75vw, 500px" loading="eager" /> : <>
+                    {portrait ? <Image className="pda-hero-portrait-image" src={portrait.src} alt="" width={portrait.width} height={portrait.height} sizes={hasCutout ? "(max-width: 767px) 85vw, (max-width: 1023px) 75vw, 680px" : "(max-width: 767px) 75vw, 500px"} loading="eager" /> : <>
                     <div className="pda-signature-portrait-lines" />
                     <span className="pda-signature-portrait-monogram wordmark">PDA.</span>
                     <span className="pda-signature-portrait-registration type-code">01 / PDA.</span>
@@ -185,7 +189,7 @@ export function SignatureHero({ name, projects, labels, notice, portrait = null,
           {labels.film && <p className="type-code text-secondary-text">{labels.film}</p>}
           <p className="type-display-section">{labels.role}</p>
           <Cluster gap="tight">
-            {projects.length > 0 && <ActionLink href={workHref}>{labels.explore}<ArrowDown aria-hidden="true" /></ActionLink>}
+            {projects.length > 0 && <ActionLink href="#work">{labels.explore}<ArrowDown aria-hidden="true" /></ActionLink>}
             <ActionLink variant={projects.length ? "secondary" : "primary"} href="#contact">{labels.contact}<ArrowUpRight aria-hidden="true" /></ActionLink>
           </Cluster>
         </div>

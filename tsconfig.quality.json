@@ -26,7 +26,11 @@
     "src/i18n/paths.ts",
     "src/lib/theme.ts",
     "src/features/portfolio/home/deck-pose.ts",
-    "src/components/navigation/footer-geometry.ts"
+    "src/components/navigation/footer-geometry.ts",
+    "src/content/career.ts",
+    "src/lib/site.ts",
+    "src/lib/security.ts",
+    "src/lib/contact.ts"
   ],
   "exclude": [
     "node_modules",

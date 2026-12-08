@@ -3,8 +3,11 @@ import { Geist, Geist_Mono, Noto_Sans_JP } from "next/font/google";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { EntrySplash } from "@/components/navigation/entry-splash";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { routing } from "@/i18n/routing";
+import { isIndexable, languageAlternates, openGraphLocales, pageUrl, siteOrigin } from "@/lib/site";
+import { profile } from "@/content/profile";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -36,11 +39,24 @@ export async function generateMetadata({ params }: LocaleParams): Promise<Metada
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   const t = await getTranslations({ locale, namespace: "metadata" });
+  const title = t("title");
+  const description = t("description");
+  const url = pageUrl(locale);
+  const portrait = profile.portrait?.publicationApproved ? profile.portrait : null;
+  const images = siteOrigin && portrait ? [{
+    url: new URL(portrait.src, siteOrigin).href, width: portrait.width, height: portrait.height, alt: portrait.alt[locale],
+  }] : undefined;
   return {
-    title: t("title"),
-    description: t("description"),
-    // No indexing or final canonical host until launch approval.
-    robots: { index: false, follow: false },
+    title, description,
+    ...(siteOrigin ? { metadataBase: new URL(siteOrigin), alternates: { canonical: url, languages: languageAlternates() } } : {}),
+    robots: { index: isIndexable, follow: isIndexable },
+    openGraph: {
+      type: "website", title, description, siteName: "PDA.",
+      locale: openGraphLocales[locale],
+      alternateLocale: routing.locales.filter(target => target !== locale).map(target => openGraphLocales[target]),
+      ...(url ? { url } : {}), ...(images ? { images } : {}),
+    },
+    twitter: { card: "summary", title, description, ...(images ? { images } : {}) },
   };
 }
 
@@ -54,7 +70,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${japanese.variable} antialiased`}
     >
-      <body><ThemeProvider>{children}</ThemeProvider></body>
+      <body><ThemeProvider><EntrySplash />{children}</ThemeProvider></body>
     </html>
   );
 }

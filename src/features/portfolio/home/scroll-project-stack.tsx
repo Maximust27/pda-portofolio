@@ -3,19 +3,19 @@
 import Image from "next/image";
 import type { LocalMedia } from "@/content/media-types";
 import { getDeckPose } from "./deck-pose";
-import { ArrowUpRight } from "lucide-react";
-import { useLayoutEffect, useRef } from "react";
+import { projectId } from "@/i18n/paths";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-export type ProjectStory = { slug: string; title: string; summary: string; problem: string; solution: string; stack: readonly string[]; href: string; action: string; image?: LocalMedia };
+export type ProjectStory = { slug: string; title: string; summary: string; problem: string; solution: string; stack: readonly string[]; details: ReactNode; image?: LocalMedia };
 type StoryLabels = { problem: string; solution: string; stack: string };
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const number = (index: number) => String(index + 1).padStart(2, "0");
 
 function DeckArtwork({ entry, index }: { entry: ProjectStory; index: number }) {
   return (
-    <div className="pda-deck-artwork" data-project={entry.slug}>
+    <div className="pda-deck-artwork" data-project={entry.slug} data-media={entry.image ? "image" : undefined}>
       <div className="pda-deck-meta type-code"><span>PDA. / WORK</span><span>{number(index)}</span></div>
       <div className="pda-deck-graphic">
         {entry.image ? <Image className="pda-deck-photo" src={entry.image.src} alt="" width={entry.image.width} height={entry.image.height} sizes="(max-width: 767px) 90vw, 640px" /> : <>
@@ -136,7 +136,7 @@ export function ScrollProjectStack({ entries, labels, previewLabel }: { entries:
         <div className="pda-deck-stage-header type-code"><span>PDA. / SELECTED WORK</span><span><span ref={counter}>01</span> / {String(entries.length).padStart(2, "0")}</span></div>
         <div className="pda-deck-stack">
           {entries.map((entry, index) => (
-            <div key={entry.slug} className="pda-deck-card squircle" data-shape="sm" data-deck-card>
+            <div key={entry.slug} className="pda-deck-card" data-deck-card>
               <DeckArtwork entry={entry} index={index} />
             </div>
           ))}
@@ -145,8 +145,8 @@ export function ScrollProjectStack({ entries, labels, previewLabel }: { entries:
       </div>
       <ol className="pda-deck-stories">
         {entries.map((entry, index) => (
-          <li key={entry.slug} data-deck-step className="pda-deck-step">
-            <div className="pda-deck-inline-media squircle" data-shape="sm" aria-hidden="true"><DeckArtwork entry={entry} index={index} /></div>
+          <li key={entry.slug} id={projectId(entry.slug)} data-deck-step className="pda-deck-step">
+            <div className="pda-deck-inline-media" aria-hidden="true"><DeckArtwork entry={entry} index={index} /></div>
             <div className="pda-deck-story-content pda-stack" data-gap="normal">
               <p className="type-code text-secondary-text">{number(index)} / {String(entries.length).padStart(2, "0")}</p>
               <h3 className="type-display-section">{entry.title}</h3>
@@ -169,7 +169,7 @@ export function ScrollProjectStack({ entries, labels, previewLabel }: { entries:
                   </dd>
                 </div>
               </dl>
-              <a className="pda-deck-link pda-link type-control" href={entry.href}>{entry.action}<ArrowUpRight aria-hidden="true" /></a>
+              {entry.details}
             </div>
           </li>
         ))}

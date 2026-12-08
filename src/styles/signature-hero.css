@@ -1,15 +1,27 @@
-/* Internal hero B. The ten tangent film faces form a continuous 3D ring.
+/* Signature Hero. The ten tangent film faces form a continuous 3D ring.
    All content stays readable in the static markup; the orbit is decorative. */
 /* Header plus notice and hero fill the first viewport. Natural content
    can exceed this minimum on compact screens or at larger text sizes. */
 .pda-signature-first-screen {
   display: flex;
   flex-direction: column;
-  min-block-size: max(0px, calc(100svh - var(--signature-header-height, calc(var(--nav-offset) + 1px))));
+  min-block-size: max(0px, calc(100svh - var(--header-height, calc(var(--nav-offset) + 1px))));
 }
 .pda-signature-first-screen > .pda-container { flex: 0 0 auto; }
 .pda-signature-first-screen > .pda-signature-hero { flex: 1 0 auto; display: grid; }
-.pda-signature-hero { border-block-end: 1px solid var(--color-line); overflow: clip; position: relative; background: var(--color-bg); }
+.pda-signature-hero {
+  overflow: clip; position: relative;
+  background:
+    linear-gradient(0deg, var(--color-bg), transparent 24%),
+    radial-gradient(ellipse at 74% 24%, color-mix(in srgb, var(--color-muted) 38%, var(--color-bg)), transparent 66%),
+    linear-gradient(125deg, var(--color-bg) 15%, var(--color-surface) 72%, var(--color-bg));
+}
+.pda-signature-intro { max-inline-size: 34ch; color: var(--color-muted); }
+.pda-signature-focus { color: var(--color-text); }
+.pda-signature-links { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.pda-signature-links a { display: inline-flex; align-items: center; gap: var(--space-1); min-block-size: var(--control-min); }
+.pda-signature-links svg { width: var(--icon-xs); height: var(--icon-xs); }
+
 .pda-signature-inner { position: relative; display: grid; gap: var(--stack-loose); padding-block: var(--space-8) var(--space-4); }
 .pda-signature-title, .pda-signature-role { position: relative; min-inline-size: 0; z-index: 2; display: grid; gap: var(--space-3); align-content: start; }
 .pda-signature-title h1 { line-height: var(--leading-display); }
@@ -21,12 +33,11 @@
   --orbit-radius: var(--signature-orbit-radius);
   --face-width: calc(var(--orbit-radius) * var(--orbit-face-ratio) + 1px);
   --face-height: calc(var(--face-width) * .45);
-  --film-near-opacity: .46;
-  --film-edge-opacity: .28;
-  --film-back-opacity: .19;
+  --film-near-opacity: .63;
+  --film-edge-opacity: .30;
+  --film-back-opacity: .15;
 }
 .pda-signature-view { position: relative; block-size: var(--signature-scene-height); perspective: var(--art-perspective); perspective-origin: 50% 46%; }
-.pda-signature-light { position: absolute; inset: -5% -12% 0; background: radial-gradient(ellipse at 62% 40%, color-mix(in srgb, var(--color-accent) 26%, var(--color-bg)) 0%, var(--color-bg) 68%); pointer-events: none; }
 .pda-signature-exit, .pda-signature-camera, .pda-signature-formation, .pda-signature-orbit { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
 .pda-signature-exit { --scene-scale: 1; --exit-lift: 0px; transform: translateY(var(--exit-lift)) scale(var(--scene-scale)); }
 .pda-signature-portrait-plane {
@@ -80,7 +91,7 @@
 .pda-signature-film-face[data-project="marketplace-kampus"] .pda-signature-film-image::before { background: repeating-linear-gradient(45deg, transparent 0 9px, var(--color-line) 9px 10px); }
 .pda-signature-film-number { font: var(--weight-medium) clamp(.8rem, 2vw, 1.75rem)/1 var(--font-latin-sans, system-ui); color: var(--color-accent); }
 .pda-signature-film-title { font-size: clamp(.48rem, .68vw, .7rem); line-height: 1.1; font-weight: var(--weight-semibold); overflow-wrap: anywhere; }
-.pda-signature-cross { position: absolute; inline-size: var(--space-5); block-size: var(--space-5); pointer-events: none; opacity: .65; background: linear-gradient(var(--color-control-border),var(--color-control-border)) center / 100% 1px no-repeat, linear-gradient(var(--color-control-border),var(--color-control-border)) center / 1px 100% no-repeat; }
+.pda-signature-cross { position: absolute; inline-size: var(--space-5); block-size: var(--space-5); pointer-events: none; opacity: .38; background: linear-gradient(var(--color-control-border),var(--color-control-border)) center / 100% 1px no-repeat, linear-gradient(var(--color-control-border),var(--color-control-border)) center / 1px 100% no-repeat; }
 .pda-signature-cross-left { inset-inline-start: 4%; inset-block-start: 32%; }
 .pda-signature-cross-right { inset-inline-end: 4%; inset-block-end: 25%; }
 .pda-signature-caption { position: relative; z-index: 2; text-align: center; margin-block-start: var(--space-2); }
@@ -94,17 +105,17 @@
   .pda-signature-role .type-display-section { max-inline-size: none; }
 }
 @media (min-width: 1024px) {
-  .pda-signature-inner { min-block-size: 0; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(min-content, 1fr) auto auto; column-gap: var(--grid-gap); row-gap: var(--space-4); padding-block-start: var(--space-12); }
-  .pda-signature-title { grid-column: 1 / 7; grid-row: 1; align-self: start; pointer-events: none; }
-  .pda-signature-title h1 { text-shadow: 0 1px 18px var(--color-bg); }
+  .pda-signature-inner { min-block-size: 0; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(min-content, 1fr) auto; column-gap: var(--grid-gap); row-gap: var(--space-4); padding-block-start: clamp(var(--space-8), 5svh, var(--space-12)); }
+  .pda-signature-title { grid-column: 1 / 6; grid-row: 1; align-self: center; padding-block-end: 10%; }
+  .pda-signature-title h1 { font-size: clamp(3.5rem, min(6.5vw, 11.5svh), 7rem); text-shadow: 0 1px 18px var(--color-bg); }
   .pda-signature-title .type-lead { max-inline-size: 22ch; }
-  .pda-signature-visual { --orbit-radius: clamp(13rem, 19vw, 18rem); position: absolute; inset: 0; z-index: 0; grid-column: 3 / 11; grid-row: 1 / 3; align-self: stretch; }
+  .pda-signature-visual { --orbit-radius: clamp(13rem, 19vw, 18rem); position: absolute; inset: 0; z-index: 0; grid-column: 3 / 12; grid-row: 1; align-self: stretch; }
   .pda-signature-view { block-size: 100%; }
   .pda-signature-portrait-plane { inset-inline: 23%; inset-block: 0 4%; }
   .pda-signature-caption { position: absolute; inset-block-end: var(--space-1); inset-inline: 0; margin: 0; }
-  .pda-signature-role { grid-column: 9 / 13; grid-row: 2; align-self: end; padding-block-end: var(--space-3); }
-  .pda-signature-role .type-display-section { max-inline-size: 10ch; overflow-wrap: anywhere; text-shadow: 0 1px 18px var(--color-bg); }
-  .pda-signature-bottom { grid-column: 1 / -1; grid-row: 3; }
+  .pda-signature-role { grid-column: 9 / 13; grid-row: 1; align-self: end; justify-self: end; padding-block-end: var(--space-6); }
+  .pda-signature-role .type-display-section { font-size: clamp(2.25rem, min(4.5vw, 7.3svh), 4.75rem); max-inline-size: 11ch; overflow-wrap: anywhere; text-shadow: 0 1px 18px var(--color-bg); }
+  .pda-signature-bottom { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (min-width: 1024px) and (max-height: 760px) {
   .pda-signature-visual { --orbit-radius: clamp(12rem, 17vw, 16rem); }
@@ -132,6 +143,46 @@
 
 /* Only approved local derivatives are supplied to these slots. */
 .pda-signature-portrait-core[data-image="true"] { mask-image: none; background: none; }
+/* Blend the approved studio photograph into both theme backgrounds without changing the orbit or layout. */
+.pda-signature-portrait-core[data-image="true"] .pda-hero-portrait-image { mask-image: radial-gradient(ellipse 77% 76% at 50% 46%, #000 55%, transparent 100%); }
 .pda-signature-portrait-core[data-image="true"]::before { content: none; }
 .pda-hero-portrait-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
-.pda-film-screenshot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pda-film-screenshot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.86); }
+
+/* Owner-approved portrait refinement. Only the image is masked: never flatten
+   the 3D camera/orbit ancestors. A matching contain/bottom alignment keeps
+   the vector silhouette attached to the same photograph at every size. */
+@supports (mask-image: url("/images/profile/portrait-mask.svg")) {
+  .pda-signature-portrait-plane[data-cutout="true"] { inset-inline: 14%; inset-block: -5% 1%; }
+  .pda-signature-portrait-plane[data-cutout="true"] .pda-hero-portrait-image {
+    mask-image: var(--portrait-mask);
+    mask-size: contain;
+    mask-position: center bottom;
+    mask-repeat: no-repeat;
+  }
+  @supports (mask-composite: intersect) {
+    .pda-signature-portrait-plane[data-cutout="true"] .pda-hero-portrait-image {
+      mask-image: var(--portrait-mask), linear-gradient(to bottom, #000 91%, transparent 100%);
+      mask-size: contain, 100% 100%;
+      mask-position: center bottom, center bottom;
+      mask-repeat: no-repeat;
+      mask-composite: intersect;
+    }
+  }
+  @media (max-width: 479px) {
+    .pda-signature-portrait-plane[data-cutout="true"] { inset-inline: 7%; inset-block: -3% 1%; }
+  }
+  @media (min-width: 1024px) {
+    .pda-signature-portrait-plane[data-cutout="true"] { inset-inline: 7%; inset-block: -11% -1%; }
+  }
+  @media (min-width: 1024px) and (max-height: 760px) {
+    .pda-signature-portrait-plane[data-cutout="true"] { inset-inline: 12%; inset-block: -5% 0; }
+  }
+}
+
+/* Keep the lower portrait, controls and film distinct on compact desktop screens. */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .pda-signature-title { padding-block-end: 0; }
+  .pda-signature-intro { font-size: var(--type-small); }
+  .pda-signature-role { padding-block-end: var(--space-3); }
+}

@@ -9,8 +9,8 @@
 .pda-deck-detail dd { margin: 0; min-inline-size: 0; }
 .pda-deck-technologies { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: 0; padding: 0; }
 .pda-deck-technologies > li { max-inline-size: 100%; }
-.pda-deck-inline-media { overflow: hidden; border: 1px solid var(--color-control-border); margin-block-end: var(--stack-loose); }
-.pda-deck-artwork { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--space-2); padding: var(--panel-padding); block-size: 100%; min-block-size: 0; background: var(--color-surface-raised); color: var(--color-text); }
+.pda-deck-inline-media { overflow: hidden; border: 1px solid var(--color-line); margin-block-end: var(--stack-loose); }
+.pda-deck-artwork { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--space-2); padding: var(--space-2); block-size: 100%; min-block-size: 0; background: var(--color-surface-raised); color: var(--color-text); }
 .pda-deck-inline-media .pda-deck-artwork { min-block-size: var(--space-40); aspect-ratio: 16 / 9; }
 .pda-deck-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); color: var(--color-muted); overflow-wrap: anywhere; }
 .pda-deck-graphic { display: grid; align-content: center; justify-items: center; text-align: center; min-inline-size: 0; overflow: hidden; background: repeating-linear-gradient(135deg, transparent 0 28px, var(--color-line) 29px 30px); }
@@ -22,25 +22,25 @@
 .pda-deck-link { display: inline-flex; align-items: center; gap: var(--control-gap); align-self: flex-start; min-block-size: var(--control-min); }
 .pda-deck-link svg { inline-size: var(--icon-sm); block-size: var(--icon-sm); flex-shrink: 0; }
 @media (min-width: 360px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
-  .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-stage { position: sticky; inset-block-start: var(--nav-offset); z-index: 2; display: grid; gap: var(--space-2); padding-block: var(--space-3); background: var(--color-bg); }
+  .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-stage { position: sticky; inset-block-start: var(--header-height, var(--nav-offset)); z-index: 2; display: grid; gap: var(--space-2); padding-block: var(--space-3); background: var(--color-bg); }
   .pda-deck-stage-header { display: flex; justify-content: space-between; gap: var(--space-2); color: var(--color-muted); }
   .pda-deck-stack { position: relative; block-size: var(--deck-height); isolation: isolate; }
   .pda-deck-card { position: absolute; inset: 12% 19% 0 0; overflow: hidden; transform-origin: center; border: 1px solid var(--color-control-border); box-shadow: var(--shadow-raised); }
-  .pda-deck-card .pda-deck-artwork { padding: var(--space-3); }
+  .pda-deck-card .pda-deck-artwork { padding: var(--space-2); }
   .pda-deck-card .pda-deck-number { font-size: var(--type-h1); }
   .pda-deck-card .pda-deck-graphic .type-h2 { font-size: var(--type-h3); }
   .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-inline-media { display: none; }
   .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-step { min-block-size: var(--deck-step-space); display: grid; align-content: center; padding-inline: var(--space-3); }
-  .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-step[data-active="true"] { border-inline-start: 2px solid var(--color-accent); background: color-mix(in srgb, var(--color-surface) 45%, var(--color-bg)); }
+  .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-step[data-active="true"] { border-inline-start: 2px solid var(--color-accent); background: transparent; }
   .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-step:not([data-active="true"]) { border-inline-start: 2px solid transparent; }
   .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-link { scroll-margin-block-start: calc(var(--deck-height) + var(--space-20)); }
 }
 @media (min-width: 768px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
-  .pda-scroll-deck[data-stack-enhanced="true"] { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--grid-gap); align-items: start; }
-  .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-stage { inset-block-start: calc(var(--nav-offset) + var(--space-6)); padding-block: var(--space-6); }
-  .pda-deck-stack { block-size: clamp(16rem, 45svh, 29rem); }
-  .pda-deck-card { inset: 12% 21% 0 0; }
-  .pda-deck-card .pda-deck-artwork { padding: var(--panel-padding); }
+  .pda-scroll-deck[data-stack-enhanced="true"] { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(var(--space-6), 5vw, var(--space-16)); align-items: start; }
+  .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-stage { inset-block-start: calc(var(--header-height, var(--nav-offset)) + var(--space-6)); padding-block: var(--space-6); }
+  .pda-deck-stack { block-size: clamp(16rem, 43svh, 28rem); }
+  .pda-deck-card { inset: 10% 17% 0 0; }
+  .pda-deck-card .pda-deck-artwork { padding: var(--space-2); }
   .pda-deck-card .pda-deck-number { font-size: var(--type-display-section); }
   .pda-scroll-deck[data-stack-enhanced="true"] .pda-deck-link { scroll-margin-block-start: 0; }
 }
@@ -48,11 +48,11 @@
 /* Two equal repeated groups cover the entire viewport; the animation
    advances exactly one group width, so the seam is invisible at any width. */
 .pda-full-ribbon { position: relative; inline-size: 100%; overflow: clip; padding-block: var(--space-6); }
-.pda-ribbon-bands { display: grid; gap: var(--space-1); }
+.pda-ribbon-bands { display: grid; gap: var(--space-1); transform: rotate(-2deg); inline-size: 110%; margin-inline-start: -5%; }
 .pda-ribbon-band { overflow: clip; background: var(--color-surface-raised); color: var(--color-text); border-block: 1px solid var(--color-line); }
-.pda-ribbon-band[data-band="0"] { background: var(--color-accent); color: var(--color-on-accent); }
+.pda-ribbon-band[data-band="0"] { background: var(--color-text); color: var(--color-bg); }
 .pda-ribbon-track { display: flex; inline-size: max-content; animation: pda-ribbon-loop var(--ribbon-duration, 28s) linear infinite; animation-play-state: paused; }
-.pda-ribbon-group { display: flex; flex-shrink: 0; align-items: center; justify-content: space-around; gap: var(--space-6); min-inline-size: 100vw; padding: var(--space-3) var(--space-6) var(--space-3) 0; white-space: nowrap; }
+.pda-ribbon-group { display: flex; flex-shrink: 0; align-items: center; justify-content: space-around; gap: var(--space-6); min-inline-size: 110vw; padding: var(--space-3) var(--space-6) var(--space-3) 0; white-space: nowrap; }
 .pda-ribbon-group > span { flex-shrink: 0; }
 .pda-full-ribbon[data-playing="true"][data-ribbon-visible="true"] .pda-ribbon-track { animation-play-state: running; }
 .pda-ribbon-control { display: flex; justify-content: flex-end; padding: var(--space-2) var(--page-gutter) 0; }
@@ -69,7 +69,7 @@
 .pda-footer-overlay-main { position: relative; z-index: 1; background: var(--color-bg); }
 .pda-footer-overlay-panel { position: relative; z-index: 2; }
 .pda-site-footer[data-variant="reveal"] { padding-block-start: var(--space-12); overflow: clip; background: var(--color-surface-raised); }
-.pda-footer-giant-mark { font-size: clamp(5rem, 16vw, 15rem); line-height: .8; color: var(--color-text); opacity: .28; text-align: center; }
+.pda-footer-giant-mark { font-size: clamp(5rem, 18vw, 16rem); line-height: .82; color: var(--color-text); opacity: .23; text-align: start; }
 
 @media (min-width: 360px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
   .pda-footer-overlay-shell[data-footer-overlay="true"] .pda-footer-overlay-main > main::after {
@@ -102,3 +102,10 @@
 
 .pda-deck-graphic { position: relative; }
 .pda-deck-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--color-surface-raised); }
+
+/* Use project images like an editorial print, with no redundant frame. */
+.pda-deck-artwork[data-media="image"] .pda-deck-graphic { background: var(--color-bg); }
+.pda-art-direction .pda-deck-technologies { gap: var(--space-1) var(--space-3); }
+.pda-art-direction .pda-deck-technologies .pda-stack-tag { padding: var(--space-1) 0; border: 0; border-radius: 0; background: transparent; color: var(--color-muted); }
+.pda-art-direction .pda-deck-technologies .pda-stack-tag:not(:last-child)::after { content: ' /'; color: var(--color-line); }
+@media (max-width: 767px) { .pda-ribbon-bands { transform: rotate(-1.5deg); } }

@@ -69,19 +69,40 @@ export const sipandu = {
   "reviewNotes": [
     "Confirm personal scope and intended user context.",
     "Do not claim clinical accuracy or medical outcomes; no deployment or test execution verified.",
-    "Review screenshots for child/health/personal data and use fictional demo records only."
+    "Review screenshots for child/health/personal data and use fictional demo records only.",
+    "Owner confirmed primary-contributor and full-stack responsibility on 2026-12-07. Specific team context, permission, claims and media remain subject to review; this is not sole-authorship or formal team-lead confirmation.",
+    "Owner-authorized legacy portfolio screenshots copied at pinned revision 5a2d2e1; visible image content and metadata chunks reviewed. Project-level release approval, unverified displayed metrics, demo-data context and third-party rights remain subject to review. Only selected images included; project remains draft."
   ],
   "status": "draft",
   "repositoryUrl": "https://github.com/Maximust27/SIPANDU",
   "evidenceReviewed": true,
-  "role": null,
+  "role": "Full-stack developer · Primary contributor",
   "teamContext": null,
   "publishedLocales": [],
   "selected": false,
   "featured": false,
-  "assets": [],
+  "assets": [
+    {
+      "src": "/images/projects/sipandu/landing.png",
+      "width": 1902,
+      "height": 945,
+      "alt": {
+        "en": "SIPANDU landing page",
+        "id": "Halaman utama SIPANDU",
+        "de": "SIPANDU-Startseite",
+        "ja": "SIPANDU ランディングページ"
+      },
+      "caption": {
+        "en": "SIPANDU landing page — archived interface screenshot; figures shown are not verified outcomes.",
+        "id": "Halaman utama SIPANDU — screenshot antarmuka terdahulu; angka yang tampil bukan hasil terverifikasi.",
+        "de": "SIPANDU-Startseite — früherer Screenshot; angezeigte Kennzahlen sind keine bestätigten Ergebnisse.",
+        "ja": "SIPANDU ランディングページ（以前の画面。表示数値は検証済みの成果ではありません。）"
+      },
+      "publicationApproved": true
+    }
+  ],
   "publicationApproved": false,
-  "contributionConfirmed": false,
+  "contributionConfirmed": true,
   "translationReviewedLocales": [],
   "demoUrl": null,
   "copy": {

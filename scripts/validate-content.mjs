@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { extname } from "node:path";
+import { extname, resolve } from "node:path";
+import { readFileSync } from "node:fs";
 import catalog from "../.quality/content/projects/catalog.js";
 import projects from "../.quality/content/projects/index.js";
 import profileModule from "../.quality/content/profile.js";
@@ -15,6 +16,13 @@ const assets = catalog.projectCatalog.flatMap(project => project.assets.map(asse
 if (profile.portrait) {
   assert(profile.portrait.publicationApproved, "Portrait approval is required");
   assert(localeCodes.every(locale => profile.portrait.alt[locale]?.trim()), "Portrait alt text is required for all locales");
+  if (profile.portrait.heroMask) {
+    const mask = profile.portrait.heroMask;
+    assert(/^\/images\/profile\/[a-zA-Z0-9_-]+\.svg$/.test(mask), "Invalid hero mask path");
+    const source = readFileSync(resolve(process.cwd(), "public", mask.slice(1)), "utf8");
+    assert(/<svg\b[^>]*viewBox="0 0 480 640"/.test(source), "Invalid portrait mask viewBox");
+    assert.equal(profile.portrait.width * 640, profile.portrait.height * 480, "Portrait mask aspect ratio mismatch");
+  }
   assets.push({ ...profile.portrait, prefix: "/images/profile/" });
 }
 if (assets.length) {

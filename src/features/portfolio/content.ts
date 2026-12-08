@@ -1,12 +1,9 @@
 import { assertLocalMedia } from "@/content/media-validation";
-import { notFound } from "next/navigation";
-import { getPublishedProjects, getSelectedProjects, getReviewProjects, type ProjectRecord } from "@/content/projects";
+import { getSelectedProjects, getReviewProjects, type ProjectRecord } from "@/content/projects";
 import { profile } from "@/content/profile";
 import { routing, type Locale } from "@/i18n/routing";
-import type { LocalizedPath } from "@/i18n/paths";
 
 import type { LocalMedia } from "@/content/media-types";
-export type { LocalMedia } from "@/content/media-types";
 export const isInternalReview = () => process.env.NODE_ENV === "development";
 
 function verifyAssets(projects: readonly ProjectRecord[]) {
@@ -14,28 +11,8 @@ function verifyAssets(projects: readonly ProjectRecord[]) {
   return projects;
 }
 
-export function getPortfolioProjects(locale: Locale) {
-  return verifyAssets(isInternalReview() ? getReviewProjects() : getPublishedProjects(locale));
-}
 export function getHomeProjects(locale: Locale) {
   return verifyAssets(isInternalReview() ? getReviewProjects() : getSelectedProjects(locale));
-}
-export function getPortfolioProject(locale: Locale, slug: string) {
-  const project = getPortfolioProjects(locale).find((entry) => entry.slug === slug);
-  if (!project) notFound();
-  return project;
-}
-export function projectPath(slug: string): LocalizedPath {
-  return `/work/${slug}`;
-}
-export function projectLocalePaths(slug: string): Record<Locale, LocalizedPath> {
-  return Object.fromEntries(routing.locales.map((locale) => {
-    const entries = getPortfolioProjects(locale);
-    return [locale, entries.some((project) => project.slug === slug) ? projectPath(slug) : entries.length ? "/work" : "/"];
-  })) as Record<Locale, LocalizedPath>;
-}
-export function workLocalePaths(): Record<Locale, LocalizedPath> {
-  return Object.fromEntries(routing.locales.map((locale) => [locale, getPortfolioProjects(locale).length ? "/work" : "/"])) as Record<Locale, LocalizedPath>;
 }
 export function getProjectMedia(project: ProjectRecord, locale: Locale): LocalMedia[] {
   return project.assets.map(({ src, width, height, alt, caption }) => ({ src, width, height, alt: alt[locale], caption: caption[locale] }));

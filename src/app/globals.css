@@ -11,7 +11,7 @@
 @import "../styles/contact.css";
 @import "../styles/scroll-experience.css";
 @import "../styles/signature-hero.css";
-@import "../styles/site-pages.css";
+@import "../styles/entry-splash.css";
 
 @theme inline {
   --color-background: var(--color-bg);
@@ -28,7 +28,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { min-height: 100%; scroll-padding-top: var(--nav-offset); }
+html { min-height: 100%; scroll-padding-top: var(--header-height, calc(var(--nav-offset) + 1px)); }
 body { min-height: 100vh; margin: 0; background: var(--color-bg); color: var(--color-text); }
 :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
 ::selection { background: var(--color-accent); color: var(--color-on-accent); }

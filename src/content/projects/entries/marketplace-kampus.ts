@@ -45,19 +45,40 @@ export const marketplaceKampus = {
   "reviewNotes": [
     "Owner selected for Home. Distinguish the two-sided campus marketplace (listing, cart, orders, messaging) from Flowmerce's retail inventory and point-of-sale operations.",
     "Review checkout, messaging and contribution scope in more detail before publication.",
-    "No online payment, real-time capability, public deployment or user outcomes verified."
+    "No online payment, real-time capability, public deployment or user outcomes verified.",
+    "Owner confirmed primary-contributor and full-stack responsibility on 2026-12-07. Specific team context, permission, claims and media remain subject to review; this is not sole-authorship or formal team-lead confirmation.",
+    "Owner-authorized legacy portfolio screenshots copied at pinned revision 5a2d2e1; visible image content and metadata chunks reviewed. Project-level release approval, unverified displayed metrics, demo-data context and third-party rights remain subject to review. Only selected images included; project remains draft."
   ],
   "status": "draft",
   "repositoryUrl": "https://github.com/Maximust27/marketplace-kampus",
   "evidenceReviewed": true,
-  "role": null,
+  "role": "Full-stack developer · Primary contributor",
   "teamContext": null,
   "publishedLocales": [],
   "selected": false,
   "featured": false,
-  "assets": [],
+  "assets": [
+    {
+      "src": "/images/projects/marketplace-kampus/landing.webp",
+      "width": 1200,
+      "height": 647,
+      "alt": {
+        "en": "CampusHub marketplace homepage",
+        "id": "Halaman utama marketplace CampusHub",
+        "de": "CampusHub-Marktplatz-Startseite",
+        "ja": "CampusHub マーケットプレイスのトップページ"
+      },
+      "caption": {
+        "en": "CampusHub marketplace homepage",
+        "id": "Halaman utama marketplace CampusHub",
+        "de": "CampusHub-Marktplatz-Startseite",
+        "ja": "CampusHub マーケットプレイスのトップページ"
+      },
+      "publicationApproved": true
+    }
+  ],
   "publicationApproved": false,
-  "contributionConfirmed": false,
+  "contributionConfirmed": true,
   "translationReviewedLocales": [],
   "demoUrl": null,
   "copy": {

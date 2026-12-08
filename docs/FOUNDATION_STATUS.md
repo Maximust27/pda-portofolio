@@ -140,3 +140,27 @@ First PR #7 CI run: dependency installation and lint passed; TypeScript found a 
 ### Footer stability follow-up
 
 Owner reported intermittent footer stutter. Source inspection found a whole-form Lenis exclusion and the focus-dependent positioning switch. Narrowed the native nested-scroll exemption to an actually overflowing textarea, kept sticky positioning mode with an auto inset during focus, prevented moving overlap elements becoming scroll anchors, and coalesced geometry remeasurement. The 50% threshold and equal spacer/margin remain. Pure geometry unit cases and development browser regressions added. Root cause not reproduced on the owner's device; visual/browser performance verification pending.
+
+### Owner-approved baseline and current verification (2026-12-07)
+
+PR #7 merged into main at 7134c03. The owner confirmed the footer refinement feels good and locked the design/interaction baseline. Main quality job 146474970128 completed successfully: dependency installation, lint/type/unit/content checks, production build and production HTTP smoke tests passed. Chromium installation and both Playwright suites were skipped because the dependency handoff is still outstanding. Actual portrait and project imagery remain unregistered; production project approvals remain pending. This supersedes earlier core-build-pending notes, not browser/asset validation requirements. Next is Phase 04B content and remaining v1 routes.
+
+### Phase 04B — owner inputs and career review
+
+Primary full-stack contribution confirmed for the five selected projects; no release flags changed. Owner-approved generated portrait is ready for an optimized public derivative; actual binary handoff remains pending. Previous CV informs localized Experience review and public LinkedIn link; no original CV or sensitive contact details stored. Experience release locales are empty pending date, responsibility and translation review. No homepage design or motion changes. Project screenshots remain candidates pending individual visual/privacy review.
+
+### Phase 04B — actual media connected
+
+Owner-approved portrait and eight existing project screenshots are registered and checked into the content-finalization branch. All five local review stories have real covers; Flowmerce has four screenshots. Existing design and animation are unchanged except for portrait edge blending and removal of obsolete media-placeholder labels. Draft publication gates remain. Asset build/visual tests must pass before release.
+
+### Phase 04B — editorial flow and direct header controls
+
+Adapted actual source after owner feedback: full-bleed tonal hero, quiet typographic manifesto, real screenshot-led featured stage, lighter scroll deck, diagonal ribbon, portrait-led About, flat contact form and editorial footer. Shared header has direct language and theme controls and mobile navigation row. Existing media and data, Lenis/GSAP runtime, deck poses, footer geometry, publication states and dependencies retained. Core CI and local browser visual review remain required; Playwright remains pending dependency handoff.
+
+## Owner decision — localized single-page portfolio (2026-12-08)
+
+Supersedes the earlier multi-page route and preview plans. One portfolio document per locale: /en, /id, /de, /ja. Header/footer use real fragment links; the brand returns to #home. Work and Experience links exist only when their sections are present. Project case-study details, contribution, engineering, limitations, evidence and gallery are in native expandable sections within Selected Work, with stable #project-{slug} anchors. Experience is part of the document. The sticky header is measured for anchor offset and hero fit; a separate normal-flow #contact marker avoids using a sticky element as the scroll target. Keep existing visual composition, CSS/GSAP/Lenis motion, form, and foreground footer geometry. No new dependencies or generated media. Reduced-motion users retain native instant anchors. Remove retired inner pages, prototype and design-system routes, unused components/assets/styles/translations; keep historical records and reviewed content. Old URLs return 404 (the site has not launched). Production still excludes unapproved projects/locale copies and career content; noindex remains until release approval. The five curated selected projects are the visible work scope; the future/archive source records are retained for later selection. Tests must verify in-document navigation and disclosure behavior as well as the production publication gates. Browser QA and unused npm dependency removal still require the existing dependency handoff; never hand-edit the lockfile.
+
+### UX and release readiness
+
+Owner-corrected internship copy, first-visit PDA. entry, active navigation and SVG favicon implemented. Added launch-gated locale SEO/structured data/sitemap, compatibility CSP and security headers, client contact hardening, separate npm audit CI and Dependabot configuration. New unit, HTTP and browser regression cases. Actual launch domain, publication review, locked dependency handoff, browser validation and contact delivery pending. See docs/RELEASE.md.
