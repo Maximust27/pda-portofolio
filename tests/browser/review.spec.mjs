@@ -26,7 +26,7 @@ test("review expands real case-study details in place", async ({ page }) => {
 });
 
 test("desktop first viewport and scroll deck retain the accepted composition", async ({ page }, info) => {
-  test.skip(info.project.name !== "desktop" || expected.length < 2, "Desktop scroll enhancement requires at least two projects");
+  test.skip(!["desktop", "firefox"].includes(info.project.name) || expected.length < 2, "Desktop scroll enhancement requires at least two projects");
   await page.goto("/en");
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await expect.poll(() => page.locator("#manifesto").evaluate(node => Math.abs(node.getBoundingClientRect().top - window.innerHeight))).toBeLessThanOrEqual(3);
@@ -102,7 +102,7 @@ test("owner portrait and every reviewed project cover replace the actual placeho
   const portrait = page.locator(".pda-hero-portrait-image");
   await expect(portrait).toHaveCount(1);
   await expect(page.locator(".pda-signature-portrait-plane")).toHaveAttribute("data-cutout", "true");
-  expect(await portrait.evaluate(node => getComputedStyle(node).maskImage)).toContain("/images/profile/portrait-mask.svg");
+  expect(await portrait.evaluate(node => getComputedStyle(node).maskImage || getComputedStyle(node).webkitMaskImage)).toContain("/images/profile/portrait-mask.svg");
   expect((await page.request.get("/images/profile/portrait-mask.svg")).status()).toBe(200);
   await expect.poll(() => portrait.evaluate(node => node.complete && node.naturalWidth > 0)).toBe(true);
   await expect(page.locator(".pda-signature-portrait-monogram")).toHaveCount(0);
@@ -147,11 +147,12 @@ test("header uses in-document navigation without a reload", async ({ page }) => 
     const link = id === "home" ? page.locator(".pda-site-header .pda-brand-link") : page.locator(`.pda-header-nav a[href="#${id}"]`);
     await link.click();
     await expect(page).toHaveURL(new RegExp(`/en#${id}$`));
+    expect(await page.evaluate(() => window.__pdaNavigationMarker), `${id}: same document`).toBe("same-document");
     await expect.poll(() => page.evaluate(id => {
       const target = document.getElementById(id);
       const header = document.querySelector(".pda-site-header");
       return Math.abs(target.getBoundingClientRect().top - header.getBoundingClientRect().bottom);
-    }, id), { timeout: 10000 }).toBeLessThanOrEqual(12);
+    }, id), { timeout: 10000, message: `${id}: target within 12 CSS pixels of sticky header` }).toBeLessThanOrEqual(12);
     expect(await page.evaluate(() => window.__pdaNavigationMarker)).toBe("same-document");
   }
 });
@@ -172,12 +173,23 @@ test("reduced motion bypasses the decorative entry", async ({ page }) => {
 });
 test("the current chapter is reflected in anchor navigation", async ({ page }) => {
   await page.goto("/en");
+  await page.evaluate(() => document.fonts.ready.then(() => undefined));
   for (const id of ["work", "about", "experience", "contact"]) {
     const link = page.locator(`.pda-header-nav a[href="#${id}"]`);
     await link.click();
-    await expect(link).toHaveAttribute("aria-current", "location", { timeout: 10000 });
+    await expect(page).toHaveURL(new RegExp(`/en#${id}$`));
+    await expect(link, `${id}: active chapter`).toHaveAttribute("aria-current", "location", { timeout: 10000 });
     await expect(page.locator('.pda-header-nav a[aria-current="location"]')).toHaveCount(1);
   }
+  // Chapter state follows actual scroll, not merely the last clicked hash.
+  await page.evaluate(() => {
+    const target = document.getElementById("work");
+    const header = document.querySelector(".pda-site-header");
+    window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - header.getBoundingClientRect().bottom, behavior: "instant" });
+  });
+  await expect(page.locator('.pda-header-nav a[href="#work"]')).toHaveAttribute("aria-current", "location");
+  await expect(page.locator('.pda-header-nav a[aria-current="location"]')).toHaveCount(1);
+  await expect(page).toHaveURL(/\/en#contact$/);
 });
 
 test("entry pacing leaves time to read the mark and remains dismissible", async ({ page }) => {

@@ -164,3 +164,7 @@ Supersedes the earlier multi-page route and preview plans. One portfolio documen
 ### UX and release readiness
 
 Owner-corrected internship copy, first-visit PDA. entry, active navigation and SVG favicon implemented. Added launch-gated locale SEO/structured data/sitemap, compatibility CSP and security headers, client contact hardening, separate npm audit CI and Dependabot configuration. New unit, HTTP and browser regression cases. Actual launch domain, publication review, locked dependency handoff, browser validation and contact delivery pending. See docs/RELEASE.md.
+
+### Phase 07 — quality hardening
+
+PR branch feat/final-qa adds locked QA tooling, removes four unused runtime dependencies, requires cross-browser and accessibility checks, tests the contact form without sending mail, coalesces featured-scene layout reads and records prelaunch performance. The actual CI results determine readiness; see PHASE_07.md. Publication flags, launch host and design remain unchanged.

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { createRequire } from "node:module";
+import sharp from "sharp";
 import { extname, resolve } from "node:path";
 import { readFileSync } from "node:fs";
 import catalog from "../.quality/content/projects/catalog.js";
@@ -8,7 +8,6 @@ import profileModule from "../.quality/content/profile.js";
 import media from "../.quality/content/media-validation.js";
 import { localeCodes, validateDictionaries } from "./quality-helpers.mjs";
 
-const require = createRequire(import.meta.url);
 const { profile } = profileModule;
 projects.validateProjects(catalog.projectCatalog);
 const messageCount = validateDictionaries();
@@ -26,19 +25,10 @@ if (profile.portrait) {
   assets.push({ ...profile.portrait, prefix: "/images/profile/" });
 }
 if (assets.length) {
-  // Next already locks sharp for image optimization. Reuse that installed
-  // decoder for now; declare a direct dev dependency at the npm handoff.
-  let sharp;
-  try {
-    try { sharp = require("sharp"); }
-    catch { sharp = createRequire(require.resolve("next/package.json"))("sharp"); }
-  } catch {
-    throw new Error("Approved-media validation needs sharp. Install it with npm and commit the generated lockfile.");
-  }
   const formats = { ".webp": "webp", ".png": "png", ".jpg": "jpeg", ".jpeg": "jpeg", ".avif": "heif" };
   for (const asset of assets) {
     const file = media.assertLocalMedia(asset.src, asset.width, asset.height, asset.prefix);
-    const metadata = await sharp(file, { failOn: "error" }).metadata();
+    const metadata = await sharp(file, { failOn: "error", limitInputPixels: 25_000_000 }).metadata();
     assert.equal(metadata.width, asset.width, `${asset.src}: actual width differs`);
     assert.equal(metadata.height, asset.height, `${asset.src}: actual height differs`);
     assert.equal(metadata.format, formats[extname(asset.src)], `${asset.src}: unexpected image format`);

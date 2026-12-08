@@ -15,6 +15,7 @@ const eslintConfig = defineConfig([
     ".quality/**",
     "playwright-report/**",
     "test-results/**",
+    "qa-reports/**",
   ]),
 ]);
 

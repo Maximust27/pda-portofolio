@@ -16,7 +16,7 @@ concurrency:
 jobs:
   quality:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     env:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
@@ -35,25 +35,42 @@ jobs:
         run: npm run build
       - name: Production route smoke tests
         run: npm run test:smoke
-      - name: Check browser dependency handoff
-        id: browser
-        shell: bash
-        run: |
-          if node -e "if (!require('./package.json').devDependencies?.['@playwright/test']) process.exit(1); require.resolve('@playwright/test')"; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Playwright is not yet locked; browser tests NOT executed. Follow docs/MAINTENANCE.md."
-          fi
-      - name: Install Chromium
-        if: steps.browser.outputs.ready == 'true'
-        run: npm exec -- playwright install --with-deps chromium
+      - name: Install desktop and mobile browser engines
+        run: npm exec -- playwright install --with-deps chromium firefox webkit
       - name: Production browser regression
-        if: steps.browser.outputs.ready == 'true'
         run: npm run test:e2e
       - name: Development review regression
-        if: steps.browser.outputs.ready == 'true'
+        if: success() || failure()
         run: npm run test:e2e:review
+      - name: Production Lighthouse baseline
+        if: success() || failure()
+        shell: bash
+        run: |
+          mkdir -p qa-reports
+          npm run build
+          npm run start -- --hostname 127.0.0.1 --port 4313 > qa-reports/next.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in $(seq 1 90); do
+            if curl -fsS http://127.0.0.1:4313/en >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:4313/en >/dev/null
+          export CHROME_PATH="$(node -e "console.log(require('playwright').chromium.executablePath())")"
+          npm exec -- lighthouse http://127.0.0.1:4313/en --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path=qa-reports/lighthouse-mobile.json
+          npm exec -- lighthouse http://127.0.0.1:4313/en --quiet --chrome-flags="--headless --no-sandbox" --preset=desktop --output=json --output-path=qa-reports/lighthouse-desktop.json
+          node scripts/report-performance.mjs
+      - name: Preserve QA evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: portfolio-qa
+          path: |
+            test-results/
+            playwright-report/
+            qa-reports/
+          if-no-files-found: warn
+          retention-days: 7
 
   security:
     runs-on: ubuntu-latest

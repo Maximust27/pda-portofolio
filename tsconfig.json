@@ -40,6 +40,7 @@
     "node_modules",
     ".quality",
     "playwright-report",
-    "test-results"
+    "test-results",
+    "qa-reports"
   ]
 }

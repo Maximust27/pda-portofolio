@@ -19,7 +19,9 @@ export function SectionNavigation({ items, label }: { items: readonly Navigation
 
     function measure() {
       frame = 0;
-      const line = Math.max((header?.getBoundingClientRect().bottom ?? 0) + 24, window.innerHeight * .28);
+      // Use the same sticky-header reference as native fragment navigation.
+      // A viewport-relative threshold can mark a later chapter prematurely.
+      const line = (header?.getBoundingClientRect().bottom ?? 0) + 24;
       let next: string | null = null;
       for (const target of targets) {
         if (target.node && target.node.getBoundingClientRect().top <= line) next = target.href;

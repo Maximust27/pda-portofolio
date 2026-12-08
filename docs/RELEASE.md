@@ -23,3 +23,7 @@ CI adds dependency audits with high/critical failure threshold (including develo
 - [ ] Confirm production page, valid sitemap and robots, schema, social previews, favicon, HTTPS/CSP, all anchors, accessibility and measured performance. Submit sitemap to Search Console. Do not promise rankings or AI citations.
 
 No deployment or external account action has been performed. The final host has not been chosen. Actual contact messages have not been sent.
+
+### Phase 07 update
+
+The locked dependency handoff is complete. Use the required browser/axe and Lighthouse gates and remaining manual release checks in [PHASE_07.md](PHASE_07.md). Do not remove noindex or approve publication just to obtain a better score. Real FormSubmit delivery and deployment remain pending.

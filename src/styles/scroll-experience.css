@@ -69,7 +69,7 @@
 .pda-footer-overlay-main { position: relative; z-index: 1; background: var(--color-bg); }
 .pda-footer-overlay-panel { position: relative; z-index: 2; }
 .pda-site-footer[data-variant="reveal"] { padding-block-start: var(--space-12); overflow: clip; background: var(--color-surface-raised); }
-.pda-footer-giant-mark { font-size: clamp(5rem, 18vw, 16rem); line-height: .82; color: var(--color-text); opacity: .23; text-align: start; }
+.pda-footer-giant-mark { font-size: clamp(5rem, 18vw, 16rem); line-height: .82; color: var(--color-text); opacity: .5; text-align: start; }
 
 @media (min-width: 360px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
   .pda-footer-overlay-shell[data-footer-overlay="true"] .pda-footer-overlay-main > main::after {
@@ -109,3 +109,11 @@
 .pda-art-direction .pda-deck-technologies .pda-stack-tag { padding: var(--space-1) 0; border: 0; border-radius: 0; background: transparent; color: var(--color-muted); }
 .pda-art-direction .pda-deck-technologies .pda-stack-tag:not(:last-child)::after { content: ' /'; color: var(--color-line); }
 @media (max-width: 767px) { .pda-ribbon-bands { transform: rotate(-1.5deg); } }
+
+/* On narrow enhanced layouts the artwork is sticky above the story. Keep
+   keyboard focus and fragment links below it, not obscured by the image. */
+@media (min-width: 360px) and (max-width: 767px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  .pda-scroll-deck[data-stack-enhanced="true"] :is(.pda-deck-step, .pda-case-summary, .pda-case-content a) {
+    scroll-margin-block-start: calc(var(--deck-height) + var(--space-20));
+  }
+}

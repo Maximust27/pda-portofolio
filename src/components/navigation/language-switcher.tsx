@@ -6,7 +6,7 @@ import { localizedPath } from "@/i18n/paths";
 
 export function LanguageSwitcher({ locale, label }: { locale: Locale; label: string }) {
   return (
-    <LanguageDisclosure label={`${label} — ${localeNames[locale]}`} value={<><Globe aria-hidden="true" /><span>{locale.toUpperCase()}</span></>}>
+    <LanguageDisclosure label={`${locale.toUpperCase()} — ${label} — ${localeNames[locale]}`} value={<><Globe aria-hidden="true" /><span>{locale.toUpperCase()}</span></>}>
       <nav aria-label={label}>
         <ul className="pda-language-list">
           {routing.locales.map(target => <li key={target}>
