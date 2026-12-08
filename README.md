@@ -40,3 +40,7 @@ Read [Release and security](docs/RELEASE.md) before public deployment. Set the r
 ### Contact configuration
 
 The contact form uses Formspree with the owner-approved public form ID. Optionally set `NEXT_PUBLIC_FORMSPREE_ID` to a different public form ID at build time (not a full URL or a private key). The native form and AJAX use the same endpoint. CI mocks all provider requests; real delivery and plan eligibility must be checked before launch. See [Phase 08](docs/PHASE_08.md).
+
+### Production search setup (Phase 09)
+
+Set `PDA_SITE_URL=https://pda-portofolio.vercel.app` in the Vercel project for Production and Preview, and enable exposure of Vercel system variables. Indexing requires `VERCEL_ENV=production`, a valid canonical HTTPS origin and the source-controlled launch approval; preview and local builds retain noindex. Optional Production-only `GOOGLE_SITE_VERIFICATION` and `BING_SITE_VERIFICATION` accept the public HTML meta-tag content values. See [Phase 09](docs/PHASE_09.md) for deployment, verification, sitemap submission and rollback. Do not add tracking scripts merely for SEO.

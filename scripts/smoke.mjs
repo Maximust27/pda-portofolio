@@ -9,6 +9,10 @@ import profileModule from "../.quality/content/profile.js";
 import projects from "../.quality/content/projects/index.js";
 import career from "../.quality/content/career.js";
 import paths from "../.quality/i18n/paths.js";
+import site from "../.quality/lib/site.js";
+
+const origin = site.canonicalOrigin(process.env.PDA_SITE_URL);
+const indexable = site.canIndex({ approved: site.launchApproved, origin, environment: "production", deployment: process.env.VERCEL_ENV });
 import { localeCodes } from "./quality-helpers.mjs";
 
 const require = createRequire(import.meta.url);
@@ -60,12 +64,35 @@ try {
     assert.match(response.headers.get("content-security-policy") ?? "", /connect-src 'self' https:\/\/formspree\.io/);
     assert(!response.headers.get("content-security-policy")?.includes("formsubmit.co"));
     assert(!response.headers.get("content-security-policy")?.includes("unsafe-eval"));
-    assert.match(response.headers.get("x-robots-tag") ?? "", /noindex/);
+    if (indexable) assert.equal(response.headers.get("x-robots-tag"), null);
+    else assert.match(response.headers.get("x-robots-tag") ?? "", /noindex/);
     const html = await response.text();
     assert.match(html, /<meta[^>]*property="og:title"/i);
     assert.match(html, /application\/ld\+json/);
     assert(new RegExp(`<html[^>]*lang="${locale}"`).test(html), `Incorrect document language: ${locale}`);
-    assert(/<meta[^>]*name="robots"[^>]*noindex/i.test(html), `Missing prelaunch noindex: ${locale}`);
+    const metaTags = [...html.matchAll(/<meta\b[^>]*>/gi)].map(match => match[0]);
+    const linkTags = [...html.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]);
+    const attribute = (tag, name) => tag?.match(new RegExp(`(?:^|\\s)${name}="([^"]*)"`, "i"))?.[1];
+    const meta = (name, key = "name") => attribute(metaTags.find(tag => attribute(tag, key) === name), "content");
+    const link = (rel, lang) => attribute(linkTags.find(tag => attribute(tag, "rel") === rel && (!lang || attribute(tag, "hreflang") === lang)), "href");
+    assert.match(meta("robots") ?? "", indexable ? /^index,\s*follow$/ : /noindex/);
+    const schema = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+      .map(match => JSON.parse(match[1])).find(value => value["@type"] === "ProfilePage");
+    assert.equal(schema?.inLanguage, locale);
+    assert.equal(schema?.mainEntity?.["@type"], "Person");
+    assert.equal(schema?.mainEntity?.name, profileModule.profile.name);
+    assert(meta("description"), "Missing localized description");
+    if (origin) {
+      assert.equal(link("canonical"), origin + "/" + locale);
+      for (const [language, url] of Object.entries(site.languageAlternates(origin))) assert.equal(link("alternate", language), url);
+      assert.equal(meta("og:url", "property"), origin + "/" + locale);
+      assert.equal(meta("og:image", "property"), origin + profileModule.profile.portrait.src);
+      assert.equal(meta("twitter:card"), "summary");
+      assert.equal(schema.url, origin + "/" + locale);
+      assert.equal(schema.mainEntity["@id"], origin + "/en#signature-name");
+    }
+    assert.equal(meta("google-site-verification"), indexable ? site.verificationToken(process.env.GOOGLE_SITE_VERIFICATION) : undefined);
+    assert.equal(meta("msvalidate.01"), indexable ? site.verificationToken(process.env.BING_SITE_VERIFICATION) : undefined);
     assert(!html.includes("pda-art-notice"), "Review-only notice exposed");
     const ids = [...html.matchAll(/<[a-z][^>]*\sid="([^"]+)"/gi)].map(match => match[1]);
     const hrefs = [...html.matchAll(/<a\b[^>]*\shref="#([^"]+)"/gi)].map(match => match[1]);
@@ -85,9 +112,25 @@ try {
   }
   await visit("/zz", 404);
   const robots = await visit("/robots.txt", 200);
-  assert(!(await robots.text()).includes("Sitemap:"));
+  const robotsText = await robots.text();
+  // Robots field names and user-agent tokens are case-insensitive.
+  // Keep the actual allow/disallow paths exact and in the expected groups.
+  assert.match(robotsText, /^User-agent:[ \t]*\*[ \t]*\r?\nAllow:[ \t]*\/[ \t]*\r?$/im);
+  assert.match(robotsText, /^User-agent:[ \t]*GPTBot[ \t]*\r?\nDisallow:[ \t]*\/[ \t]*\r?$/im);
   const sitemap = await visit("/sitemap.xml", 200);
-  assert(!(await sitemap.text()).includes("<loc>"));
+  const sitemapText = await sitemap.text();
+  if (indexable) {
+    assert(robotsText.includes(`Sitemap: ${origin}/sitemap.xml`));
+    const urls = [...sitemapText.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+    assert.deepEqual(urls, localeCodes.map(locale => origin + "/" + locale));
+    for (const [lang, url] of Object.entries(site.languageAlternates(origin))) {
+      const links = [...sitemapText.matchAll(/<xhtml:link\b[^>]*>/g)].map(match => match[0]);
+      assert.equal(links.filter(tag => tag.includes(`hreflang="${lang}"`) && tag.includes(`href="${url}"`)).length, localeCodes.length);
+    }
+  } else {
+    assert(!robotsText.includes("Sitemap:"));
+    assert(!sitemapText.includes("<loc>"));
+  }
   const icon = await visit("/icon.svg", 200);
   assert.match(icon.headers.get("content-type") ?? "", /^image\/svg\+xml/);
   // Check registered static files, independent of draft-page visibility.
