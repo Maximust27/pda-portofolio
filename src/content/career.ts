@@ -14,7 +14,8 @@ type CareerEntry = {
 // Owner-provided ATS CV is a historical snapshot, not a verified current CV.
 // Keep only public-safe professional facts. No phone, exact address, grades,
 // raw CV, unverified outcome percentages or formal awards inferred from events.
-export const careerReviewedLocales: readonly Locale[] = [];
+// Owner explicitly approved the existing public career copy in all four locales.
+export const careerReviewedLocales: readonly Locale[] = ["en", "id", "de", "ja"];
 export const careerEntries: readonly CareerEntry[] = [
   {
     "id": "ppatk",

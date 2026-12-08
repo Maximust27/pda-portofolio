@@ -31,3 +31,7 @@ The locked dependency handoff is complete. Use the required browser/axe and Ligh
 ### Phase 08 — owner approval and contact provider migration
 
 The owner approved the five selected projects, career/internship, portrait/screenshots and all four locale copies; NDA content remains confidential. The owner supplied Formspree ID `xwlbpqed` after the FormSubmit origin returned HTTP 521. Current implementation replaces the old provider; see [Phase 08](PHASE_08.md). Owner approval of content is recorded separately from the still-pending indexing, final host, provider plan eligibility and live delivery checks.
+
+### Full-content candidate
+
+The owner approved the five selected work projects and four locales plus Experience and media; this is now reflected in the publication records. Flowmerce remains the sole featured project. The separate PDA case study remains draft. The owner observed an incomplete Vercel page because production previously omitted unpublished content; run the explicit full-content production regression and Lighthouse before promotion. Indexing remains off pending final host and live verification. No confidential details added.
