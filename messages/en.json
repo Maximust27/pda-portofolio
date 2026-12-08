@@ -67,11 +67,11 @@
     "send": "Send message",
     "sending": "Sending…",
     "accepted": "Your submission was accepted by the form service. Thank you.",
-    "failed": "We couldn't confirm submission. Your message is still here. Try again, use the verification page, or email directly.",
+    "failed": "We couldn't confirm submission. Your message is still here. You can retry, use the provider's form page, or email directly. Retrying may send a duplicate.",
     "invalid": "Please enter a name, a valid email address, and a message.",
-    "privacy": "Your name, email and message are sent to FormSubmit to forward to my inbox. The service may retain submissions for 30 days. Do not include sensitive information.",
-    "providerDetails": "About FormSubmit",
-    "verification": "Send using verification page",
+    "privacy": "Your name, email and message are processed and may be stored by Formspree to deliver your inquiry to my inbox. Do not include sensitive information.",
+    "providerDetails": "Formspree privacy policy",
+    "verification": "Send through Formspree",
     "directEmail": "Email directly"
   },
   "signatureHero": {

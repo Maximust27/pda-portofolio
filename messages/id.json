@@ -67,11 +67,11 @@
     "send": "Kirim pesan",
     "sending": "Mengirim…",
     "accepted": "Pengiriman diterima oleh layanan form. Terima kasih.",
-    "failed": "Pengiriman belum dapat dikonfirmasi. Pesanmu masih tersimpan di form. Coba lagi, gunakan halaman verifikasi, atau kirim email langsung.",
+    "failed": "Pengiriman belum dapat dikonfirmasi. Pesanmu masih ada di form. Kamu dapat mencoba lagi, menggunakan halaman penyedia, atau mengirim email langsung. Percobaan ulang dapat mengirim pesan ganda.",
     "invalid": "Masukkan nama, alamat email yang valid, dan pesan.",
-    "privacy": "Nama, email, dan pesan dikirim ke FormSubmit untuk diteruskan ke inbox saya. Layanan ini dapat menyimpan kiriman selama 30 hari. Jangan sertakan informasi sensitif.",
-    "providerDetails": "Tentang FormSubmit",
-    "verification": "Kirim melalui halaman verifikasi",
+    "privacy": "Nama, email, dan pesan diproses dan dapat disimpan oleh Formspree untuk meneruskan pesan ke inbox saya. Jangan sertakan informasi sensitif.",
+    "providerDetails": "Kebijakan privasi Formspree",
+    "verification": "Kirim melalui Formspree",
     "directEmail": "Email langsung"
   },
   "signatureHero": {

@@ -36,3 +36,7 @@ See [Blueprint](docs/PDA_MASTER_BLUEPRINT.md), [Art direction](docs/ART_DIRECTIO
 ## Release readiness
 
 Read [Release and security](docs/RELEASE.md) before public deployment. Set the real HTTPS origin with PDA_SITE_URL at build time and approve indexing only after content and QA. CI includes a separate npm dependency audit. The confidential internship project is intentionally unnamed. Current pages remain noindex until release approval.
+
+### Contact configuration
+
+The contact form uses Formspree with the owner-approved public form ID. Optionally set `NEXT_PUBLIC_FORMSPREE_ID` to a different public form ID at build time (not a full URL or a private key). The native form and AJAX use the same endpoint. CI mocks all provider requests; real delivery and plan eligibility must be checked before launch. See [Phase 08](docs/PHASE_08.md).

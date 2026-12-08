@@ -3,7 +3,7 @@
 import { Send, ArrowUpRight, LoaderCircle, Check } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/primitives";
-import { CONTACT_ACTION, CONTACT_AJAX_ACTION, CONTACT_EMAIL, CONTACT_SUBJECT, CONTACT_LIMITS, validContact } from "@/lib/contact";
+import { CONTACT_ACTION, CONTACT_EMAIL, CONTACT_SUBJECT, CONTACT_LIMITS, validContact, validContactResponse } from "@/lib/contact";
 
 export type ContactLabels = {
   title: string;
@@ -26,11 +26,6 @@ export type ContactLabels = {
 
 type Status = "idle" | "sending" | "accepted" | "failed" | "invalid";
 
-function wasAccepted(value: unknown): boolean {
-  if (!value || typeof value !== "object" || !("success" in value)) return false;
-  return value.success === true || value.success === "true";
-}
-
 export function ContactForm({ labels }: { labels: ContactLabels }) {
   const id = useId();
   const request = useRef<AbortController | null>(null);
@@ -50,42 +45,50 @@ export function ContactForm({ labels }: { labels: ContactLabels }) {
     // Native form remains functional without JS. After a failed AJAX response,
     // the visitor may explicitly choose the provider's own verification page.
     const submitter = (event.nativeEvent as SubmitEvent).submitter;
-    if (submitter instanceof HTMLElement && submitter.dataset.nativeSubmit === "true" && !request.current) return;
-    event.preventDefault();
-    if (request.current) return;
+    if (request.current) {
+      event.preventDefault();
+      return;
+    }
+    const native = submitter instanceof HTMLElement && submitter.dataset.nativeSubmit === "true";
 
     const form = event.currentTarget;
     const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
-    const honeypot = String(data.get("_honey") ?? "");
+    const honeypot = String(data.get("_gotcha") ?? "");
     if (!validContact({ name, email, message, honeypot }) || !form.checkValidity()) {
+      event.preventDefault();
       setStatus("invalid");
       form.reportValidity();
       return;
     }
+    if (native) return;
+    event.preventDefault();
 
+    // Use FormData with an explicit JSON response request, as documented
+    // by Formspree. The browser supplies the multipart boundary.
+    const payload = new FormData();
+    payload.set("name", name);
+    payload.set("email", email);
+    payload.set("message", message);
+    payload.set("_subject", CONTACT_SUBJECT);
+    payload.set("_gotcha", honeypot);
     const controller = new AbortController();
     request.current = controller;
     const timeout = window.setTimeout(() => controller.abort(), 20000);
     setStatus("sending");
     try {
-      const response = await fetch(CONTACT_AJAX_ACTION, {
+      const response = await fetch(CONTACT_ACTION, {
         method: "POST",
         credentials: "omit",
         redirect: "error",
         referrerPolicy: "strict-origin-when-cross-origin",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name, email, message,
-          _subject: CONTACT_SUBJECT,
-          _template: "box",
-          _honey: honeypot,
-        }),
+        headers: { Accept: "application/json" },
+        body: payload,
         signal: controller.signal,
       });
-      if (!response.ok || !wasAccepted(await response.json())) throw new Error("Submission not confirmed");
+      if (!response.ok || !validContactResponse(await response.json())) throw new Error("Submission not confirmed");
       if (mounted.current) {
         form.reset();
         setStatus("accepted");
@@ -103,9 +106,8 @@ export function ContactForm({ labels }: { labels: ContactLabels }) {
       aria-labelledby={`${id}-title`} aria-describedby={`${id}-privacy`} aria-busy={busy}>
       <h3 id={`${id}-title`} className="type-h3">{labels.title}</h3>
       <input type="hidden" name="_subject" value={CONTACT_SUBJECT} />
-      <input type="hidden" name="_template" value="box" />
-      {/* Keep provider CAPTCHA enabled; do not send _captcha=false. */}
-      <div hidden aria-hidden="true"><input type="text" name="_honey" tabIndex={-1} autoComplete="off" /></div>
+      {/* Use the provider-supported honeypot; never disable spam filtering. */}
+      <div hidden aria-hidden="true"><input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" /></div>
       <fieldset className="pda-contact-fields" disabled={busy}>
         <div className="pda-contact-field">
           <label className="type-label" htmlFor={`${id}-name`}>{labels.name}</label>
@@ -120,7 +122,7 @@ export function ContactForm({ labels }: { labels: ContactLabels }) {
           <textarea id={`${id}-message`} className="pda-field pda-textarea squircle pda-transition" data-shape="control" name="message" data-native-scroll-when-overflowing required rows={5} maxLength={CONTACT_LIMITS.message} placeholder={labels.messagePlaceholder} />
         </div>
       </fieldset>
-      <p id={`${id}-privacy`} className="type-caption text-secondary-text">{labels.privacy} <a className="pda-link" href="https://formsubmit.co/documentation" target="_blank" rel="noreferrer">{labels.providerDetails} ↗</a></p>
+      <p id={`${id}-privacy`} className="type-caption text-secondary-text">{labels.privacy} <a className="pda-link" href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noreferrer">{labels.providerDetails} ↗</a></p>
       <Button type="submit" className="pda-contact-submit" disabled={busy}>
         {busy ? labels.sending : labels.send}
         {busy ? <LoaderCircle className="pda-contact-spinner" aria-hidden="true" /> : <Send aria-hidden="true" />}
