@@ -159,7 +159,7 @@ test("header uses in-document navigation without a reload", async ({ page }) => 
 test("entry splash is decorative, bounded and not repeated after reload", async ({ page }) => {
   await page.goto("/en");
   expect(await page.evaluate(() => sessionStorage.getItem("pda-entry-seen"))).toBe("1");
-  await expect(page.locator(".pda-entry-splash")).toBeHidden({ timeout: 3000 });
+  await expect(page.locator(".pda-entry-splash")).toBeHidden({ timeout: 4000 });
   await page.reload();
   await expect(page.locator("html")).not.toHaveAttribute("data-pda-entry", "play");
   await expect(page.locator(".pda-entry-splash")).toBeHidden();
@@ -178,4 +178,21 @@ test("the current chapter is reflected in anchor navigation", async ({ page }) =
     await expect(link).toHaveAttribute("aria-current", "location", { timeout: 10000 });
     await expect(page.locator('.pda-header-nav a[aria-current="location"]')).toHaveCount(1);
   }
+});
+
+test("entry pacing leaves time to read the mark and remains dismissible", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/en");
+  const timing = await page.evaluate(() => {
+    // Replay the CSS animation to measure it independently of navigation time.
+    document.documentElement.setAttribute("data-pda-entry", "play");
+    const splash = document.querySelector(".pda-entry-splash");
+    const duration = getComputedStyle(splash).animationDuration;
+    const effect = splash.getAnimations().find(animation => animation.animationName === "pda-entry-out")?.effect;
+    return { duration, hold: effect?.getKeyframes()[1]?.computedOffset };
+  });
+  expect(timing.duration).toBe("1.9s");
+  expect(timing.hold).toBeCloseTo(.6);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".pda-entry-splash")).toBeHidden();
 });
