@@ -3,12 +3,12 @@
 import Image from "next/image";
 import type { LocalMedia } from "@/content/media-types";
 import { getDeckPose } from "./deck-pose";
-import { ArrowUpRight } from "lucide-react";
-import { useLayoutEffect, useRef } from "react";
+import { projectId } from "@/i18n/paths";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-export type ProjectStory = { slug: string; title: string; summary: string; problem: string; solution: string; stack: readonly string[]; href: string; action: string; image?: LocalMedia };
+export type ProjectStory = { slug: string; title: string; summary: string; problem: string; solution: string; stack: readonly string[]; details: ReactNode; image?: LocalMedia };
 type StoryLabels = { problem: string; solution: string; stack: string };
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const number = (index: number) => String(index + 1).padStart(2, "0");
@@ -145,7 +145,7 @@ export function ScrollProjectStack({ entries, labels, previewLabel }: { entries:
       </div>
       <ol className="pda-deck-stories">
         {entries.map((entry, index) => (
-          <li key={entry.slug} data-deck-step className="pda-deck-step">
+          <li key={entry.slug} id={projectId(entry.slug)} data-deck-step className="pda-deck-step">
             <div className="pda-deck-inline-media" aria-hidden="true"><DeckArtwork entry={entry} index={index} /></div>
             <div className="pda-deck-story-content pda-stack" data-gap="normal">
               <p className="type-code text-secondary-text">{number(index)} / {String(entries.length).padStart(2, "0")}</p>
@@ -169,7 +169,7 @@ export function ScrollProjectStack({ entries, labels, previewLabel }: { entries:
                   </dd>
                 </div>
               </dl>
-              <a className="pda-deck-link pda-link type-control" href={entry.href}>{entry.action}<ArrowUpRight aria-hidden="true" /></a>
+              {entry.details}
             </div>
           </li>
         ))}

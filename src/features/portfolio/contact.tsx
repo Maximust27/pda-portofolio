@@ -6,7 +6,7 @@ import { ActionLink } from "@/components/ui/primitives";
 import { profile } from "@/content/profile";
 import type { Locale } from "@/i18n/routing";
 
-export async function ContactSection({ locale, page = false }: { locale: Locale; page?: boolean }) {
+export async function ContactSection({ locale }: { locale: Locale }) {
   const [c, n, t] = await Promise.all([
     getTranslations({ locale, namespace: "contactForm" }),
     getTranslations({ locale, namespace: "navigation" }),
@@ -30,22 +30,24 @@ export async function ContactSection({ locale, page = false }: { locale: Locale;
     verification: c("verification"),
     directEmail: c("directEmail")
   };
-  const Heading = page ? "h1" : "h2";
   return (
-    <Section id="contact" className="pda-art-contact" aria-labelledby="art-contact-title" data-footer-stage>
+    <>
+    <div id="contact" className="pda-anchor-marker" />
+    <Section className="pda-art-contact" aria-labelledby="art-contact-title" data-footer-stage>
       <Container>
         <EditorialGrid className="pda-art-contact-grid">
           <GridItem wide={6}>
             <Stack gap="loose">
-              <p className="type-code text-secondary-text">{page ? n("contact") : t("contact")}</p>
-              <Heading id="art-contact-title" className={page ? "type-display-hero" : "type-display-section"}>{t("contactTitle")}</Heading>
+              <p className="type-code text-secondary-text">{t("contact")}</p>
+              <h2 id="art-contact-title" className="type-display-section">{t("contactTitle")}</h2>
               <p className="type-lead pda-prose text-secondary-text">{c("intro")}</p>
-              <Cluster><ActionLink variant="secondary" href={profile.github}>{n("github")}<ArrowUpRight aria-hidden="true" /></ActionLink>{page && <ActionLink variant="secondary" href={profile.linkedin}>LinkedIn<ArrowUpRight aria-hidden="true" /></ActionLink>}</Cluster>
+              <Cluster><ActionLink variant="secondary" href={profile.github}>{n("github")}<ArrowUpRight aria-hidden="true" /></ActionLink><ActionLink variant="secondary" href={profile.linkedin}>LinkedIn<ArrowUpRight aria-hidden="true" /></ActionLink></Cluster>
             </Stack>
           </GridItem>
           <GridItem wide={6}><ContactForm labels={labels} /></GridItem>
         </EditorialGrid>
       </Container>
     </Section>
+    </>
   );
 }

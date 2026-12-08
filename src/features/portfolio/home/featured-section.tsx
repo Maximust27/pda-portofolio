@@ -5,8 +5,8 @@ import { ArrowUpRight } from "lucide-react";
 import { Container, Section, Stack, Cluster, EditorialGrid, GridItem } from "@/components/layout/primitives";
 import { ActionLink } from "@/components/ui/primitives";
 import type { ProjectRecord } from "@/content/projects";
-import { localizedPath } from "@/i18n/paths";
-import { getProjectMedia, projectPath } from "../content";
+import { projectAnchor } from "@/i18n/paths";
+import { getProjectMedia } from "../content";
 import { SpatialScene } from "../motion/spatial-scene";
 
 export async function FeaturedSection({ locale, featured, review }: { locale: Locale; featured: ProjectRecord; review: boolean }) {
@@ -15,13 +15,13 @@ export async function FeaturedSection({ locale, featured, review }: { locale: Lo
     getTranslations({ locale, namespace: "prototype" }),
     getTranslations({ locale, namespace: "pages" }),
   ]);
-  const caseHref = localizedPath(locale, projectPath(featured.slug));
+  const caseHref = projectAnchor(featured.slug);
   const [cover, ...gallery] = getProjectMedia(featured, locale);
   return (
     <Section className="pda-art-feature" aria-labelledby="art-feature-title">
       <Container className="pda-art-feature-index">
         <p className="type-code text-secondary-text">{t("feature")} / 01</p>
-        <a href={caseHref} className="pda-link type-control">{pages("caseStudy")} <ArrowUpRight aria-hidden="true" /></a>
+        <a href={caseHref} className="pda-link type-control">{pages("viewProject")} <ArrowUpRight aria-hidden="true" /></a>
       </Container>
       {cover ? (
         <SpatialScene className="pda-art-feature-track" track>
@@ -52,7 +52,7 @@ export async function FeaturedSection({ locale, featured, review }: { locale: Lo
       <Container>
         <EditorialGrid className="pda-art-feature-info">
           <GridItem wide={7}><p className="type-lead pda-prose">{featured.copy[locale].solution}</p></GridItem>
-          <GridItem wide={5}><Stack><p className="type-body text-secondary-text">{featured.copy[locale].engineering}</p><Cluster><ActionLink href={caseHref} variant="secondary">{pages("caseStudy")}<ArrowUpRight aria-hidden="true" /></ActionLink><a className="pda-link type-control" href={featured.repositoryUrl}>{p("source")}</a></Cluster></Stack></GridItem>
+          <GridItem wide={5}><Stack><p className="type-body text-secondary-text">{featured.copy[locale].engineering}</p><Cluster><ActionLink href={caseHref} variant="secondary">{pages("viewProject")}<ArrowUpRight aria-hidden="true" /></ActionLink><a className="pda-link type-control" href={featured.repositoryUrl}>{p("source")}</a></Cluster></Stack></GridItem>
         </EditorialGrid>
       </Container>
     </Section>
