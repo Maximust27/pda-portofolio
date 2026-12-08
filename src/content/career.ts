@@ -21,18 +21,18 @@ export const careerEntries: readonly CareerEntry[] = [
     "group": "work",
     "organization": "Pusat Pelaporan dan Analisis Transaksi Keuangan (PPATK)",
     "role": {
-      "en": "Web Developer Intern",
-      "id": "Web Developer — Magang",
-      "de": "Praktikum in der Webentwicklung",
-      "ja": "ウェブ開発インターン"
+      "en": "Full-Stack Developer Intern",
+      "id": "Full-Stack Developer — Magang",
+      "de": "Praktikum als Full-Stack-Entwickler",
+      "ja": "フルスタック開発インターン"
     },
     "from": "2026-08",
     "to": "2026-12",
     "description": {
-      "en": "Contributed to development of a learning management system (LMS) and coordination of project implementation.",
-      "id": "Berkontribusi dalam pengembangan Learning Management System (LMS) dan koordinasi pelaksanaan proyek.",
-      "de": "Mitwirkung an der Entwicklung eines Learning Management Systems (LMS) und der Koordination der Projektumsetzung.",
-      "ja": "学習管理システム（LMS）の開発およびプロジェクト実施の調整に携わった。"
+      "en": "Developed two projects as a full-stack developer: M-Natsir and one project covered by a non-disclosure agreement (NDA). Details of the confidential project are not disclosed.",
+      "id": "Mengembangkan dua proyek sebagai full-stack developer: M-Natsir dan satu proyek yang terikat non-disclosure agreement (NDA). Detail proyek rahasia tidak dipublikasikan.",
+      "de": "Entwicklung von zwei Projekten als Full-Stack-Entwickler: M-Natsir und ein Projekt unter einer Geheimhaltungsvereinbarung (NDA). Details des vertraulichen Projekts werden nicht veröffentlicht.",
+      "ja": "フルスタック開発者として2件のプロジェクトを開発。M-Natsirと秘密保持契約（NDA）の対象となる1件のプロジェクト。機密プロジェクトの詳細は公開していません。"
     }
   },
   {

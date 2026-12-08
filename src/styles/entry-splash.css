@@ -1,0 +1,17 @@
+/* Editorial entry: a brand reveal, not a loading screen. No layout or scroll lock. */
+.pda-entry-splash { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-pda-entry="play"] .pda-entry-splash {
+    display: grid; place-items: center; position: fixed; inset: 0;
+    z-index: var(--z-dialog); pointer-events: none; background: var(--color-bg);
+    color: var(--color-text); animation: pda-entry-out 1080ms var(--ease-in-out) both;
+  }
+  .pda-entry-inner { display: grid; justify-items: center; gap: var(--space-4); overflow: hidden; padding: var(--space-2); }
+  .pda-entry-wordmark { display: block; font-size: clamp(3.5rem, 9vw, 7rem); line-height: .9; animation: pda-entry-word 520ms var(--ease-out) both; }
+  .pda-entry-rule { display: block; overflow: hidden; inline-size: 9rem; block-size: 1px; background: var(--color-line); }
+  .pda-entry-rule > span { display: block; block-size: 100%; background: var(--color-accent); transform-origin: left; animation: pda-entry-line 580ms var(--ease-out) both; }
+  html[data-pda-entry="play"]:has(:focus-visible) .pda-entry-splash { display: none; }
+}
+@keyframes pda-entry-word { from { transform: translateY(110%); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes pda-entry-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pda-entry-out { 0%, 46% { transform: translateY(0); visibility: visible; } 100% { transform: translateY(-100%); visibility: hidden; } }

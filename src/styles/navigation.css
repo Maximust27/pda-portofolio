@@ -74,3 +74,15 @@
   .pda-language-trigger:hover { border-color: var(--color-accent); }
 }
 @media (prefers-reduced-motion: reduce) { .pda-language-chevron { transition: none; } }
+
+/* The active chapter is a quiet editorial rule, not another button/card. */
+.pda-header-nav .pda-nav-link { position: relative; }
+.pda-header-nav .pda-nav-link::after {
+  content: ""; position: absolute; inset-inline: 0; inset-block-end: var(--space-1);
+  block-size: 1px; background: var(--color-accent); transform: scaleX(0);
+  transform-origin: left; transition: transform var(--duration-normal) var(--ease-out);
+}
+.pda-header-nav .pda-nav-link[aria-current="location"] { color: var(--color-text); }
+.pda-header-nav .pda-nav-link[aria-current="location"]::after,
+.pda-header-nav .pda-nav-link:focus-visible::after { transform: scaleX(1); }
+@media (hover: hover) and (pointer: fine) { .pda-header-nav .pda-nav-link:hover::after { transform: scaleX(1); } }

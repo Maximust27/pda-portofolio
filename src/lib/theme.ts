@@ -14,5 +14,13 @@ export const THEME_BOOTSTRAP = `(() => {
     const stored = localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});
     if (stored === "light" || stored === "dark") preference = stored;
   } catch {}
-  document.documentElement.setAttribute("data-theme", preference);
+  const root = document.documentElement;
+  root.setAttribute("data-theme", preference);
+  // Decorative entry, once per tab. Never delay actual page content or deep links.
+  try {
+    if (!location.hash && window.scrollY < 2 && !matchMedia("(prefers-reduced-motion: reduce)").matches && !sessionStorage.getItem("pda-entry-seen")) {
+      sessionStorage.setItem("pda-entry-seen", "1");
+      root.setAttribute("data-pda-entry", "play");
+    }
+  } catch {}
 })();`;

@@ -18,3 +18,7 @@
 .pda-career-list { margin: 0; padding: 0; list-style: none; }
 .pda-career-list li + li { margin-block-start: var(--space-6); padding-block-start: var(--space-6); border-block-start: 1px solid var(--color-line); }
 .pda-header-nav a:focus-visible, .pda-case-summary:focus-visible { outline-offset: -2px; }
+
+/* Subtle editorial link feedback; preserve the existing scroll choreography. */
+.pda-art-direction .pda-case-summary:hover { color: var(--color-text); }
+.pda-art-direction .pda-inline-action { max-inline-size: 100%; }

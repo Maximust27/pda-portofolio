@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Noto_Sans_JP } from "next/font/google";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { EntrySplash } from "@/components/navigation/entry-splash";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
@@ -54,7 +55,7 @@ export default async function LocaleLayout({ children, params }: LocaleParams & 
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${japanese.variable} antialiased`}
     >
-      <body><ThemeProvider>{children}</ThemeProvider></body>
+      <body><ThemeProvider><EntrySplash />{children}</ThemeProvider></body>
     </html>
   );
 }
