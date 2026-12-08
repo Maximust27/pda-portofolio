@@ -19,7 +19,7 @@ npm run build
 npm run test:smoke
 ```
 
-Playwright browser suites require the locked development dependency and Chromium described in [Maintenance](docs/MAINTENANCE.md). Do not treat a skipped browser suite as a passing visual check.
+Browser suites are now required in CI. After `npm ci`, run `npx playwright install chromium firefox webkit`, `npm run test:e2e`, and `npm run test:e2e:review`. See [Phase 07](docs/PHASE_07.md) for accessibility, form mocks, Lighthouse and remaining release gates.
 
 ## Maintenance
 

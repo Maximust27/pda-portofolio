@@ -31,32 +31,25 @@ npm run test:smoke
 
 The check script runs ESLint, next typegen, TypeScript, native unit tests and validation. Build runs the validation again; the test compiler output is ignored. The smoke script uses the actual compiled site and exits its server; the checks derive release project routes from the catalog. GitHub Actions should run this on pull requests and pushes to main. These checks are not visual QA or security certification.
 
-## Dependency handoff (not yet performed)
+## Locked QA dependencies
 
-Registry access is unavailable in the editing environment. Do not manually modify package-lock.json. The first real CI install succeeded but reported ESLint 10 peer incompatibilities with locked eslint-plugin-import, eslint-plugin-react and eslint-plugin-jsx-a11y (their declared peer ranges end at ESLint 9). Align ESLint to the compatible 9.x release while generating the dependency lock. next-themes is superseded by the existing theme provider; Motion is reserved for future evaluation and should only be kept if needed. Confirm imports before removing any dependency. The Playwright peer of Next is optional and not currently installed. On the owner machine, run:
-
-```sh
-npm uninstall next-themes
-npm install -D eslint@^9 @playwright/test sharp
-npx playwright install chromium
-git add package.json package-lock.json
-git commit -m "chore: lock browser testing and media validation dependencies"
-git push
-```
-
-Sharp currently comes from Next's existing lockfile and is used for prebuild media checks when assets are registered; adding it explicitly removes the reliance on a transitive installation. The CI browser step detects the declared Playwright dependency and runs both suites once npm ci installs it. Before the dependency is locked, CI emits an explicit notice and runs the core gate only. Never interpret this notice as successful browser validation.
+Phase 07 completes the dependency handoff with the npm-generated lockfile. On a fresh checkout, stop the development server, then:
 
 ```sh
+npm ci
+npx playwright install chromium firefox webkit
+npm run check
 npm run build
+npm run test:smoke
 npm run test:e2e
 npm run test:e2e:review
 ```
 
-Production and review browser runs start separate temporary servers, not the owner's running localhost. Review intentionally exercises the five local draft stories. Browser suites use Chromium desktop/mobile; additional Firefox/WebKit, keyboard, contrast, motion profiling and actual phone tests are release checks, not yet completed. Test failures should be investigated rather than relaxed to make the workflow green.
+Linux CI installs browser system dependencies using `playwright install --with-deps`. Browser suites start separate localhost servers. Runtime and development dependencies are audited in CI. All new testing/decoding tools are development dependencies; no new application animation library. CI saves reports and Lighthouse lab baselines. See PHASE_07.md for limitations and manual release gates.
 
 ## Media
 
-The catalog validator checks approved paths and declared dimensions; the prebuild check compares those dimensions against Sharp's decoded metadata, verifies image format, rejects EXIF/IPTC/XMP and multi-page inputs. It cannot determine copyright, consent, content privacy or visual quality; manually review those. Current registry has no real approved assets. Next's actual production build and browser tests must be run after photos are added.
+The catalog validator checks approved paths and declared dimensions; the prebuild check compares those dimensions against Sharp's decoded metadata, verifies image format, rejects EXIF/IPTC/XMP and multi-page inputs. It cannot determine copyright, consent, content privacy or visual quality; manually review those. The current registry includes the approved portrait and eight project screenshots. Next's actual production build and browser tests must be run after photos are added.
 
 ## Footer scroll regression
 
@@ -68,7 +61,7 @@ The optional `profile.portrait.heroMask` points to a local authored SVG silhouet
 
 ## Owner decision — localized single-page portfolio (2026-12-08)
 
-Supersedes the earlier multi-page route and preview plans. One portfolio document per locale: /en, /id, /de, /ja. Header/footer use real fragment links; the brand returns to #home. Work and Experience links exist only when their sections are present. Project case-study details, contribution, engineering, limitations, evidence and gallery are in native expandable sections within Selected Work, with stable #project-{slug} anchors. Experience is part of the document. The sticky header is measured for anchor offset and hero fit; a separate normal-flow #contact marker avoids using a sticky element as the scroll target. Keep existing visual composition, CSS/GSAP/Lenis motion, form, and foreground footer geometry. No new dependencies or generated media. Reduced-motion users retain native instant anchors. Remove retired inner pages, prototype and design-system routes, unused components/assets/styles/translations; keep historical records and reviewed content. Old URLs return 404 (the site has not launched). Production still excludes unapproved projects/locale copies and career content; noindex remains until release approval. The five curated selected projects are the visible work scope; the future/archive source records are retained for later selection. Tests must verify in-document navigation and disclosure behavior as well as the production publication gates. Browser QA and unused npm dependency removal still require the existing dependency handoff; never hand-edit the lockfile.
+Supersedes the earlier multi-page route and preview plans. One portfolio document per locale: /en, /id, /de, /ja. Header/footer use real fragment links; the brand returns to #home. Work and Experience links exist only when their sections are present. Project case-study details, contribution, engineering, limitations, evidence and gallery are in native expandable sections within Selected Work, with stable #project-{slug} anchors. Experience is part of the document. The sticky header is measured for anchor offset and hero fit; a separate normal-flow #contact marker avoids using a sticky element as the scroll target. Keep existing visual composition, CSS/GSAP/Lenis motion, form, and foreground footer geometry. No new dependencies or generated media. Reduced-motion users retain native instant anchors. Remove retired inner pages, prototype and design-system routes, unused components/assets/styles/translations; keep historical records and reviewed content. Old URLs return 404 (the site has not launched). Production still excludes unapproved projects/locale copies and career content; noindex remains until release approval. The five curated selected projects are the visible work scope; the future/archive source records are retained for later selection. Tests must verify in-document navigation and disclosure behavior as well as the production publication gates. Phase 07 completes the dependency handoff; the browser suites are required in CI. Never hand-edit the lockfile.
 
 ## Release and security configuration
 
