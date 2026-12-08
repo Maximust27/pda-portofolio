@@ -75,12 +75,3 @@ export function getReviewProjects() {
 export function getSelectedProjects(locale: Locale) {
   return getPublishedProjects(locale).filter((project) => project.selected);
 }
-export function getFeaturedProject(locale: Locale) {
-  return getSelectedProjects(locale).find((project) => project.featured);
-}
-export function getPublishedProject(locale: Locale, slug: string) {
-  return getPublishedProjects(locale).find((project) => project.slug === slug);
-}
-export function getPublishedProjectParams() {
-  return localeCodes.flatMap((locale) => getPublishedProjects(locale).map(({ slug }) => ({ locale, slug })));
-}
