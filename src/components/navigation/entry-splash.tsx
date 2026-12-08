@@ -19,7 +19,6 @@ export function EntrySplash() {
       window.removeEventListener("wheel", dismiss);
       window.removeEventListener("touchstart", dismiss);
       window.removeEventListener("pagehide", dismiss);
-      dismiss();
     };
   }, []);
   return (

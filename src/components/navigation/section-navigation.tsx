@@ -15,7 +15,7 @@ export function SectionNavigation({ items, label }: { items: readonly Navigation
     const header = element.closest("header");
     const targets = items.map(item => ({ href: item.href, node: document.getElementById(item.href.slice(1)) }));
     let frame = 0;
-    let previous: string | null = null;
+    let previous: string | null | undefined;
 
     function measure() {
       frame = 0;
