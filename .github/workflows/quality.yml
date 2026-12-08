@@ -82,7 +82,7 @@ jobs:
           npm run test:smoke
       - name: Preserve QA evidence
         if: always()
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: portfolio-qa
           path: |
