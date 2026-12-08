@@ -19,6 +19,12 @@ jobs:
     timeout-minutes: 40
     env:
       NEXT_TELEMETRY_DISABLED: "1"
+      # Simulate the confirmed production origin and Vercel environment for
+      # static build, raw HTTP metadata, browser and Lighthouse checks.
+      PDA_SITE_URL: "https://pda-portofolio.vercel.app"
+      VERCEL_ENV: "production"
+      GOOGLE_SITE_VERIFICATION: "ci-test-google"
+      BING_SITE_VERIFICATION: "ci-test-bing"
     steps:
       - uses: actions/checkout@v6
         with:
@@ -60,6 +66,13 @@ jobs:
           npm exec -- lighthouse http://127.0.0.1:4313/en --quiet --chrome-flags="--headless --no-sandbox" --output=json --output-path=qa-reports/lighthouse-mobile.json
           npm exec -- lighthouse http://127.0.0.1:4313/en --quiet --chrome-flags="--headless --no-sandbox" --preset=desktop --output=json --output-path=qa-reports/lighthouse-desktop.json
           node scripts/report-performance.mjs
+      - name: Preview indexing isolation
+        if: success() || failure()
+        env:
+          VERCEL_ENV: "preview"
+        run: |
+          npm run build
+          npm run test:smoke
       - name: Preserve QA evidence
         if: always()
         uses: actions/upload-artifact@v6

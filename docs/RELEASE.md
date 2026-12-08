@@ -35,3 +35,7 @@ The owner approved the five selected projects, career/internship, portrait/scree
 ### Full-content candidate
 
 The owner approved the five selected work projects and four locales plus Experience and media; this is now reflected in the publication records. Flowmerce remains the sole featured project. The separate PDA case study remains draft. The owner observed an incomplete Vercel page because production previously omitted unpublished content; run the explicit full-content production regression and Lighthouse before promotion. Indexing remains off pending final host and live verification. No confidential details added.
+
+### Phase 09 — search release candidate
+
+Owner supplied https://pda-portofolio.vercel.app/en and asked to proceed with discovery activation. Production canonical origin is https://pda-portofolio.vercel.app; set it through PDA_SITE_URL, not an individual locale URL. See [Phase 09](PHASE_09.md). Only an explicitly identified Vercel production build can index. CI simulates production and preview separately; verify real host before final promotion and submission. No automatic external account actions or paid services.

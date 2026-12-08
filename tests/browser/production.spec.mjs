@@ -1,4 +1,8 @@
 import { test, expect } from "@playwright/test";
+import site from "../../.quality/lib/site.js";
+
+const origin = site.canonicalOrigin(process.env.PDA_SITE_URL);
+const indexable = site.canIndex({ approved: site.launchApproved, origin, environment: "production", deployment: process.env.VERCEL_ENV });
 
 test("one public document per locale, valid anchors and no overflow", async ({ page }) => {
   for (const locale of ["en", "id", "de", "ja"]) {
@@ -21,7 +25,10 @@ test("one public document per locale, valid anchors and no overflow", async ({ p
     }
     await expect(page.locator("#project-pda-portfolio")).toHaveCount(0);
     await expect(page.locator(".pda-art-notice")).toHaveCount(0);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", indexable ? /^index,\s*follow$/ : /noindex/);
+    const headers = response.headers();
+    if (indexable) expect(headers["x-robots-tag"]).toBeUndefined();
+    else expect(headers["x-robots-tag"]).toContain("noindex");
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
     const broken = await page.locator('a[href^="#"]').evaluateAll(links => links.map(link => link.getAttribute("href").slice(1)).filter(id => !document.getElementById(id)));
     expect(broken).toEqual([]);
@@ -97,4 +104,28 @@ test("production splash runs once and reduced motion preserves full content", as
   await expect(page.locator(".pda-scroll-deck")).not.toHaveAttribute("data-stack-enhanced", "true");
   await expect(page.locator("[data-deck-step]")).toHaveCount(5);
   await expect(page.locator("#experience")).toBeVisible();
+});
+
+test("production metadata, international alternates and profile schema agree", async ({ page }) => {
+  for (const locale of ["en", "id", "de", "ja"]) {
+    await page.goto(`/${locale}`);
+    await expect(page).toHaveTitle(/Pradipa D Ahnaf/);
+    await expect(page.locator('meta[name="description"]')).not.toHaveAttribute("content", "");
+    const schema = await page.locator('script[type="application/ld+json"]').evaluateAll(nodes =>
+      nodes.map(node => JSON.parse(node.textContent)).find(value => value["@type"] === "ProfilePage"));
+    expect(schema.mainEntity["@type"]).toBe("Person");
+    expect(schema.mainEntity.name).toBe("Pradipa D Ahnaf");
+    expect(schema.inLanguage).toBe(locale);
+    if (origin) {
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", origin + "/" + locale);
+      for (const [language, url] of Object.entries(site.languageAlternates(origin))) {
+        await expect(page.locator(`link[rel="alternate"][hreflang="${language}"]`)).toHaveAttribute("href", url);
+      }
+      await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", origin + "/" + locale);
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", origin + "/images/profile/portrait.webp");
+      await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary");
+      expect(schema.url).toBe(origin + "/" + locale);
+      expect(schema.mainEntity["@id"]).toBe(origin + "/en#signature-name");
+    }
+  }
 });
