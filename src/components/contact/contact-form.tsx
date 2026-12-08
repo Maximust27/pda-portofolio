@@ -3,7 +3,7 @@
 import { Send, ArrowUpRight, LoaderCircle, Check } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/primitives";
-import { CONTACT_ACTION, CONTACT_AJAX_ACTION, CONTACT_EMAIL, CONTACT_SUBJECT } from "@/lib/contact";
+import { CONTACT_ACTION, CONTACT_AJAX_ACTION, CONTACT_EMAIL, CONTACT_SUBJECT, CONTACT_LIMITS, validContact } from "@/lib/contact";
 
 export type ContactLabels = {
   title: string;
@@ -59,7 +59,8 @@ export function ContactForm({ labels }: { labels: ContactLabels }) {
     const name = String(data.get("name") ?? "").trim();
     const email = String(data.get("email") ?? "").trim();
     const message = String(data.get("message") ?? "").trim();
-    if (!name || !email || !message || !form.checkValidity()) {
+    const honeypot = String(data.get("_honey") ?? "");
+    if (!validContact({ name, email, message, honeypot }) || !form.checkValidity()) {
       setStatus("invalid");
       form.reportValidity();
       return;
@@ -72,12 +73,15 @@ export function ContactForm({ labels }: { labels: ContactLabels }) {
     try {
       const response = await fetch(CONTACT_AJAX_ACTION, {
         method: "POST",
+        credentials: "omit",
+        redirect: "error",
+        referrerPolicy: "strict-origin-when-cross-origin",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           name, email, message,
           _subject: CONTACT_SUBJECT,
           _template: "box",
-          _honey: String(data.get("_honey") ?? ""),
+          _honey: honeypot,
         }),
         signal: controller.signal,
       });
@@ -105,15 +109,15 @@ export function ContactForm({ labels }: { labels: ContactLabels }) {
       <fieldset className="pda-contact-fields" disabled={busy}>
         <div className="pda-contact-field">
           <label className="type-label" htmlFor={`${id}-name`}>{labels.name}</label>
-          <input id={`${id}-name`} className="pda-field squircle pda-transition" data-shape="control" name="name" type="text" autoComplete="name" required maxLength={120} placeholder={labels.namePlaceholder} />
+          <input id={`${id}-name`} className="pda-field squircle pda-transition" data-shape="control" name="name" type="text" autoComplete="name" required maxLength={CONTACT_LIMITS.name} placeholder={labels.namePlaceholder} />
         </div>
         <div className="pda-contact-field">
           <label className="type-label" htmlFor={`${id}-email`}>{labels.email}</label>
-          <input id={`${id}-email`} className="pda-field squircle pda-transition" data-shape="control" name="email" type="email" autoComplete="email" required maxLength={254} placeholder={labels.emailPlaceholder} />
+          <input id={`${id}-email`} className="pda-field squircle pda-transition" data-shape="control" name="email" type="email" autoComplete="email" required maxLength={CONTACT_LIMITS.email} placeholder={labels.emailPlaceholder} />
         </div>
         <div className="pda-contact-field">
           <label className="type-label" htmlFor={`${id}-message`}>{labels.message}</label>
-          <textarea id={`${id}-message`} className="pda-field pda-textarea squircle pda-transition" data-shape="control" name="message" data-native-scroll-when-overflowing required rows={5} maxLength={4000} placeholder={labels.messagePlaceholder} />
+          <textarea id={`${id}-message`} className="pda-field pda-textarea squircle pda-transition" data-shape="control" name="message" data-native-scroll-when-overflowing required rows={5} maxLength={CONTACT_LIMITS.message} placeholder={labels.messagePlaceholder} />
         </div>
       </fieldset>
       <p id={`${id}-privacy`} className="type-caption text-secondary-text">{labels.privacy} <a className="pda-link" href="https://formsubmit.co/documentation" target="_blank" rel="noreferrer">{labels.providerDetails} ↗</a></p>
