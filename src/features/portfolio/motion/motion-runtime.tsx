@@ -23,7 +23,8 @@ export function MotionRuntime() {
         smoothWheel: true,
         syncTouch: false,
         lerp: 0.1,
-        anchors: true,
+        // Keep fragment navigation native: browser owns hash, focus and history.
+        anchors: false,
         stopInertiaOnNavigate: true,
         // Keep page wheel ownership consistent across the contact form. Only
         // bypass smoothing for a textarea that actually has nested overflow.
@@ -33,10 +34,29 @@ export function MotionRuntime() {
       });
       const update = () => ScrollTrigger.update();
       const tick = (seconds: number) => lenis.raf(seconds * 1000);
+      // Release wheel inertia before the browser follows a same-document link.
+      // Do not preventDefault or replace native focus/history behavior.
+      function releaseInertia() {
+        if (lenis.isScrolling === "smooth") {
+          lenis.stop();
+          lenis.start();
+        }
+      }
+      function onAnchor(event: MouseEvent) {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
+        if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+        const url = new URL(link.href);
+        if (url.origin === location.origin && url.pathname === location.pathname && url.search === location.search && url.hash) releaseInertia();
+      }
+      document.addEventListener("click", onAnchor, true);
+      window.addEventListener("popstate", releaseInertia);
       lenis.on("scroll", update);
       gsap.ticker.add(tick);
       gsap.ticker.lagSmoothing(0);
       dispose = () => {
+        document.removeEventListener("click", onAnchor, true);
+        window.removeEventListener("popstate", releaseInertia);
         gsap.ticker.remove(tick);
         lenis.off("scroll", update);
         lenis.destroy();

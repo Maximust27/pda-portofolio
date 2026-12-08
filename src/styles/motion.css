@@ -1,8 +1,6 @@
-/* Shared motion policy. Native anchor smoothing is the baseline; Lenis is optional. */
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-  html.lenis { scroll-behavior: auto; }
-}
+/* Native fragment navigation must not race ScrollTrigger refresh or Lenis.
+   Wheel smoothing remains owned by the route-scoped Lenis runtime. */
+html { scroll-behavior: auto; }
 .pda-transition { transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out); }
 @media (prefers-reduced-motion: reduce) {
   :root { --duration-fast: 0ms; --duration-normal: 0ms; --duration-slow: 0ms; --duration-reveal: 0ms; }

@@ -10,8 +10,11 @@ for (const theme of ["light", "dark"]) {
       await page.evaluate(() => document.fonts.ready.then(() => undefined));
       const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
       await info.attach(`axe-${locale}-${theme}`, { body: JSON.stringify(results, null, 2), contentType: "application/json" });
-      expect(results.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.map(n => n.target) })), `${locale}/${theme}`).toEqual([]);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+      // Soft assertions ensure all four locales are actually audited even if
+      // one locale fails. The test still fails if any assertion fails.
+      await expect.soft(page.locator(".pda-language-trigger")).toHaveAccessibleName(new RegExp(`^${locale.toUpperCase()}\\b`));
+      expect.soft(results.violations.map(v => ({ id: v.id, impact: v.impact, nodes: v.nodes.map(n => n.target) })), `${locale}/${theme}`).toEqual([]);
+      expect.soft(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), `${locale}/${theme}: horizontal overflow`).toBe(true);
     }
   });
 }
