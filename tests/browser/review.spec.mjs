@@ -26,7 +26,7 @@ test("review expands real case-study details in place", async ({ page }) => {
 });
 
 test("desktop first viewport and scroll deck retain the accepted composition", async ({ page }, info) => {
-  test.skip(info.project.name !== "desktop" || expected.length < 2, "Desktop scroll enhancement requires at least two projects");
+  test.skip(!["desktop", "firefox"].includes(info.project.name) || expected.length < 2, "Desktop scroll enhancement requires at least two projects");
   await page.goto("/en");
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await expect.poll(() => page.locator("#manifesto").evaluate(node => Math.abs(node.getBoundingClientRect().top - window.innerHeight))).toBeLessThanOrEqual(3);
@@ -102,7 +102,7 @@ test("owner portrait and every reviewed project cover replace the actual placeho
   const portrait = page.locator(".pda-hero-portrait-image");
   await expect(portrait).toHaveCount(1);
   await expect(page.locator(".pda-signature-portrait-plane")).toHaveAttribute("data-cutout", "true");
-  expect(await portrait.evaluate(node => getComputedStyle(node).maskImage)).toContain("/images/profile/portrait-mask.svg");
+  expect(await portrait.evaluate(node => getComputedStyle(node).maskImage || getComputedStyle(node).webkitMaskImage)).toContain("/images/profile/portrait-mask.svg");
   expect((await page.request.get("/images/profile/portrait-mask.svg")).status()).toBe(200);
   await expect.poll(() => portrait.evaluate(node => node.complete && node.naturalWidth > 0)).toBe(true);
   await expect(page.locator(".pda-signature-portrait-monogram")).toHaveCount(0);

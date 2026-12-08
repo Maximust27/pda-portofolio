@@ -109,3 +109,11 @@
 .pda-art-direction .pda-deck-technologies .pda-stack-tag { padding: var(--space-1) 0; border: 0; border-radius: 0; background: transparent; color: var(--color-muted); }
 .pda-art-direction .pda-deck-technologies .pda-stack-tag:not(:last-child)::after { content: ' /'; color: var(--color-line); }
 @media (max-width: 767px) { .pda-ribbon-bands { transform: rotate(-1.5deg); } }
+
+/* On narrow enhanced layouts the artwork is sticky above the story. Keep
+   keyboard focus and fragment links below it, not obscured by the image. */
+@media (min-width: 360px) and (max-width: 767px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  .pda-scroll-deck[data-stack-enhanced="true"] :is(.pda-deck-step, .pda-case-summary, .pda-case-content a) {
+    scroll-margin-block-start: calc(var(--deck-height) + var(--space-20));
+  }
+}

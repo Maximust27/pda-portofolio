@@ -27,6 +27,7 @@ test("production headers restrict browser origins and forbid unsafe eval", () =>
 test("contact rejects overflow, malformed email, control characters and honeypot", () => {
   const valid = { name: "Visitor", email: "visitor@example.com", message: "Hello", honeypot: "" };
   assert(contact.validContact(valid));
-  for (const update of [{ name: "x".repeat(121) }, { email: "invalid" }, { message: "x".repeat(4001) }, { name: "a\nb" }, { honeypot: "bot" }, { message: "   " }]) assert(!contact.validContact({ ...valid, ...update }));
+  assert(contact.validContact({ ...valid, message: "Line one\nLine two" }));
+  for (const update of [{ name: "x".repeat(121) }, { email: "invalid" }, { message: "x".repeat(4001) }, { name: "a\nb" }, { honeypot: "bot" }, { message: "   " }, { message: "bad\u0000text" }]) assert(!contact.validContact({ ...valid, ...update }));
   assert.equal(new URL(contact.CONTACT_AJAX_ACTION).origin, "https://formsubmit.co");
 });

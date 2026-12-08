@@ -32,6 +32,8 @@ export function SpatialScene({ className, children, track = false }: {
     let scroll = 0;
     let progress = 0;
     let initialized = false;
+    let measurePending = true;
+    const stage = track ? element.querySelector<HTMLElement>("[data-scene-stage]") : null;
 
     function reset() {
       if (element) delete element.dataset.sceneReady;
@@ -47,8 +49,7 @@ export function SpatialScene({ className, children, track = false }: {
       const rect = element.getBoundingClientRect();
       const viewport = Math.max(window.innerHeight, 1);
       targetScroll = clamp((viewport / 2 - rect.top - rect.height / 2) / viewport);
-      const stage = track && wide.matches ? element.querySelector<HTMLElement>("[data-scene-stage]") : null;
-      if (stage) {
+      if (stage && wide.matches) {
         const top = Number.parseFloat(getComputedStyle(stage).top) || 0;
         targetProgress = clamp((top - rect.top) / Math.max(rect.height - stage.offsetHeight, 1), 0, 1);
       } else {
@@ -59,6 +60,10 @@ export function SpatialScene({ className, children, track = false }: {
     function update(time: number) {
       frame = 0;
       if (!element || !visible || reduced.matches) return;
+      if (measurePending) {
+        measurePending = false;
+        measure();
+      }
       const targetX = fine.matches ? pointerX : 0;
       const targetY = fine.matches ? pointerY : 0;
       const delta = previousTime ? Math.min(64, time - previousTime) : 16;
@@ -89,13 +94,13 @@ export function SpatialScene({ className, children, track = false }: {
 
     function onScroll() {
       if (!element || !visible || reduced.matches) return;
-      element.dataset.sceneReady = "true";
-      measure();
+      if (element.dataset.sceneReady !== "true") element.dataset.sceneReady = "true";
+      measurePending = true;
       schedule();
     }
 
     function pointer(event: PointerEvent) {
-      if (!element || !fine.matches || reduced.matches || event.pointerType === "touch") return;
+      if (!element || !visible || !fine.matches || reduced.matches || event.pointerType === "touch") return;
       const rect = element.getBoundingClientRect();
       pointerX = clamp((event.clientX - rect.left) / Math.max(rect.width, 1) * 2 - 1);
       pointerY = clamp((event.clientY - rect.top) / Math.max(rect.height, 1) * 2 - 1);

@@ -17,6 +17,6 @@ export const CONTACT_LIMITS = { name: 120, email: 254, message: 4000 } as const;
 export function validContact({ name, email, message, honeypot }: { name: string; email: string; message: string; honeypot: string }) {
   return !honeypot.trim() && Boolean(name.trim() && message.trim()) &&
     name.length <= CONTACT_LIMITS.name && email.length <= CONTACT_LIMITS.email && message.length <= CONTACT_LIMITS.message &&
-    !hasControl(name) && !hasControl(email) &&
+    !hasControl(name) && !hasControl(email) && !hasControl(message.replace(/[\r\n\t]/g, "")) &&
     /^[^\s@]+@[^\s@]+$/.test(email);
 }

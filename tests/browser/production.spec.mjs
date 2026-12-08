@@ -17,6 +17,7 @@ test("one public document per locale, valid anchors and no overflow", async ({ p
 
 test("theme survives refresh and language switch changes only locale", async ({ page }) => {
   await page.goto("/en");
+  await expect(page.locator(".pda-entry-splash")).toBeHidden();
   await expect(page.locator(".pda-nav-trigger")).toHaveCount(0);
   await expect(page.locator(".pda-language-trigger")).toBeVisible();
   await page.locator(".pda-header-controls .pda-dropdown-trigger").click();
