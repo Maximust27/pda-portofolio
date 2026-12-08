@@ -12,10 +12,11 @@ export const CONTACT_ACTION = `https://formsubmit.co/${recipient}`;
 export const CONTACT_AJAX_ACTION = `https://formsubmit.co/ajax/${recipient}`;
 export const CONTACT_SUBJECT = "New message from PDA. Portfolio";
 
+const hasControl = (value: string) => [...value].some(character => { const code = character.charCodeAt(0); return code < 32 || code === 127; });
 export const CONTACT_LIMITS = { name: 120, email: 254, message: 4000 } as const;
 export function validContact({ name, email, message, honeypot }: { name: string; email: string; message: string; honeypot: string }) {
   return !honeypot.trim() && Boolean(name.trim() && message.trim()) &&
     name.length <= CONTACT_LIMITS.name && email.length <= CONTACT_LIMITS.email && message.length <= CONTACT_LIMITS.message &&
-    !/[\u0000-\u001f\u007f]/.test(name) && !/[\u0000-\u001f\u007f]/.test(email) &&
+    !hasControl(name) && !hasControl(email) &&
     /^[^\s@]+@[^\s@]+$/.test(email);
 }

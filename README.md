@@ -32,3 +32,7 @@ Playwright browser suites require the locked development dependency and Chromium
 - Approved media: public/images/
 
 See [Blueprint](docs/PDA_MASTER_BLUEPRINT.md), [Art direction](docs/ART_DIRECTION.md), and [Maintenance](docs/MAINTENANCE.md). Historical phase documents describe superseded multi-page iterations; the latest owner decision controls current scope. The site is not released yet.
+
+## Release readiness
+
+Read [Release and security](docs/RELEASE.md) before public deployment. Set the real HTTPS origin with PDA_SITE_URL at build time and approve indexing only after content and QA. CI includes a separate npm dependency audit. The confidential internship project is intentionally unnamed. Current pages remain noindex until release approval.

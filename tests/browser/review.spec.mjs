@@ -155,3 +155,27 @@ test("header uses in-document navigation without a reload", async ({ page }) => 
     expect(await page.evaluate(() => window.__pdaNavigationMarker)).toBe("same-document");
   }
 });
+
+test("entry splash is decorative, bounded and not repeated after reload", async ({ page }) => {
+  await page.goto("/en");
+  expect(await page.evaluate(() => sessionStorage.getItem("pda-entry-seen"))).toBe("1");
+  await expect(page.locator(".pda-entry-splash")).toBeHidden({ timeout: 3000 });
+  await page.reload();
+  await expect(page.locator("html")).not.toHaveAttribute("data-pda-entry", "play");
+  await expect(page.locator(".pda-entry-splash")).toBeHidden();
+});
+test("reduced motion bypasses the decorative entry", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/en#about");
+  await expect(page.locator(".pda-entry-splash")).toBeHidden();
+  await expect(page.locator("html")).not.toHaveAttribute("data-pda-entry", "play");
+});
+test("the current chapter is reflected in anchor navigation", async ({ page }) => {
+  await page.goto("/en");
+  for (const id of ["work", "about", "experience", "contact"]) {
+    const link = page.locator(`.pda-header-nav a[href="#${id}"]`);
+    await link.click();
+    await expect(link).toHaveAttribute("aria-current", "location", { timeout: 10000 });
+    await expect(page.locator('.pda-header-nav a[aria-current="location"]')).toHaveCount(1);
+  }
+});

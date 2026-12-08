@@ -52,7 +52,16 @@ try {
     const selected = projects.getSelectedProjects(locale);
     const hasCareer = career.careerReviewedLocales.includes(locale);
     const response = await visit(`/${locale}`, 200);
+    assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+    assert.equal(response.headers.get("x-frame-options"), "DENY");
+    assert.equal(response.headers.get("x-powered-by"), null);
+    assert.match(response.headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/);
+    assert.match(response.headers.get("content-security-policy") ?? "", /form-action 'self' https:\/\/formsubmit\.co/);
+    assert(!response.headers.get("content-security-policy")?.includes("unsafe-eval"));
+    assert.match(response.headers.get("x-robots-tag") ?? "", /noindex/);
     const html = await response.text();
+    assert.match(html, /<meta[^>]*property="og:title"/i);
+    assert.match(html, /application\/ld\+json/);
     assert(new RegExp(`<html[^>]*lang="${locale}"`).test(html), `Incorrect document language: ${locale}`);
     assert(/<meta[^>]*name="robots"[^>]*noindex/i.test(html), `Missing prelaunch noindex: ${locale}`);
     assert(!html.includes("pda-art-notice"), "Review-only notice exposed");
@@ -73,6 +82,12 @@ try {
     }
   }
   await visit("/zz", 404);
+  const robots = await visit("/robots.txt", 200);
+  assert(!(await robots.text()).includes("Sitemap:"));
+  const sitemap = await visit("/sitemap.xml", 200);
+  assert(!(await sitemap.text()).includes("<loc>"));
+  const icon = await visit("/icon.svg", 200);
+  assert.match(icon.headers.get("content-type") ?? "", /^image\/svg\+xml/);
   // Check registered static files, independent of draft-page visibility.
   const assets = [...catalog.projectCatalog.flatMap(project => project.assets), ...(profileModule.profile.portrait ? [profileModule.profile.portrait] : [])];
   for (const asset of assets) {

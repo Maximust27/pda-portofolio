@@ -36,3 +36,15 @@ test("retired and unknown routes are not pages", async ({ request }) => {
     expect((await request.get(path)).status()).toBe(404);
   }
 });
+
+test("production CSP allows the actual client application to hydrate", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__pdaCspViolations = [];
+    document.addEventListener("securitypolicyviolation", event => window.__pdaCspViolations.push(event.violatedDirective));
+  });
+  await page.goto("/en");
+  await page.locator(".pda-header-controls .pda-dropdown-trigger").click();
+  await page.getByRole("menuitemradio", { name: "Dark", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(await page.evaluate(() => window.__pdaCspViolations)).toEqual([]);
+});
