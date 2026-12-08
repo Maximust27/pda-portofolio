@@ -23,3 +23,9 @@ References: [AJAX example](https://formspree.io/guides/netlify/), [honeypot](htt
 - Set verified PDA_SITE_URL and deliberately enable launchApproved only after final release validation. Preview stays noindex. Verify sitemap, robots, canonical, hreflang, metadata, Search Console/Bing, and record rollback instructions.
 
 This branch does not change publication or launch flags, deploy, submit a real form, or configure external accounts. CI and actual delivery are pending.
+
+## Full-content production candidate
+
+Owner deployed the initial prelaunch build to Vercel and reported missing animation/sections. The recording shows only About and Contact in navigation, no project film or Featured/Selected Work or Experience. Source confirmed the five home projects remained drafts and the career locale allowlist was empty, while development intentionally showed review data. This change activates exactly the five owner-approved projects in all four locales (Flowmerce remains featured), and the existing approved career copy. PDA portfolio future case study remains draft; NDA details remain withheld. No motion styles or scripts changed. The original initial contact migration left these flags unchanged; this is the separate full-content production gate.
+
+Production browser tests now explicitly assert the five cards, film, featured media, four navigation chapters, Experience, no draft review notice and desktop reversible enhancement; entry splash and reduced-motion fallback are covered. Run full CI and live preview before merging. Indexing stays disabled (`launchApproved = false`); no release flag or canonical host changes. User reported real local Formspree delivery after migrating. Verify actual final deployment commit and repeat live testing after full-content deployment. Do not infer all animations work solely from the recording or test mocks.

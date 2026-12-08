@@ -8,6 +8,7 @@ import selectors from "../../.quality/content/projects/index.js";
 import media from "../../.quality/content/media-validation.js";
 import { localeCodes, validateDictionaries } from "../../scripts/quality-helpers.mjs";
 import paths from "../../.quality/i18n/paths.js";
+import career from "../../.quality/content/career.js";
 
 const { projectCatalog } = catalogModule;
 const { validateProjects, selectPublishedProjects, getPublishedProjects, getSelectedProjects, getReviewProjects } = selectors;
@@ -86,4 +87,14 @@ test("media path validation rejects traversal, missing files and invalid dimensi
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test("owner-approved launch content is available in every production locale", () => {
+  const expected = ["flowmerce", "sipandu", "m-natsir", "edutalent", "marketplace-kampus"];
+  for (const locale of localeCodes) {
+    assert.deepEqual(getSelectedProjects(locale).map(p => p.slug), expected);
+    assert.deepEqual(getPublishedProjects(locale).filter(p => p.featured).map(p => p.slug), ["flowmerce"]);
+    assert(career.careerReviewedLocales.includes(locale));
+  }
+  assert.equal(projectCatalog.find(p => p.slug === "pda-portfolio").status, "draft");
 });
