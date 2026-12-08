@@ -56,7 +56,9 @@ try {
     assert.equal(response.headers.get("x-frame-options"), "DENY");
     assert.equal(response.headers.get("x-powered-by"), null);
     assert.match(response.headers.get("content-security-policy") ?? "", /frame-ancestors 'none'/);
-    assert.match(response.headers.get("content-security-policy") ?? "", /form-action 'self' https:\/\/formsubmit\.co/);
+    assert.match(response.headers.get("content-security-policy") ?? "", /form-action 'self' https:\/\/formspree\.io/);
+    assert.match(response.headers.get("content-security-policy") ?? "", /connect-src 'self' https:\/\/formspree\.io/);
+    assert(!response.headers.get("content-security-policy")?.includes("formsubmit.co"));
     assert(!response.headers.get("content-security-policy")?.includes("unsafe-eval"));
     assert.match(response.headers.get("x-robots-tag") ?? "", /noindex/);
     const html = await response.text();

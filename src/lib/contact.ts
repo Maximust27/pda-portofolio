@@ -1,16 +1,23 @@
 import { profile } from "../content/profile";
 
-// Existing public portfolio recipient, reused at the owner's request.
-// This is a public address, not a secret. Prefer the provider's opaque form ID
-// when one has been issued; the ID must be intentionally public.
+// Owner-provided public form identifier. This is not an API key.
+// The optional build-time override lets previews use a separate test form.
 export const CONTACT_EMAIL = profile.contactEmail;
-const configuredId = process.env.NEXT_PUBLIC_FORMSUBMIT_ID?.trim();
-if (configuredId && !/^[a-zA-Z0-9_-]{1,128}$/.test(configuredId)) throw new Error("Invalid public FormSubmit ID");
-const recipient = configuredId || CONTACT_EMAIL;
-
-export const CONTACT_ACTION = `https://formsubmit.co/${recipient}`;
-export const CONTACT_AJAX_ACTION = `https://formsubmit.co/ajax/${recipient}`;
+export function formspreeAction(value: string | undefined) {
+  const id = value?.trim() || "xwlbpqed";
+  if (!/^[a-zA-Z0-9_-]{1,128}$/.test(id)) throw new Error("Invalid public Formspree ID");
+  return `https://formspree.io/f/${id}`;
+}
+export const CONTACT_ACTION = formspreeAction(process.env.NEXT_PUBLIC_FORMSPREE_ID);
 export const CONTACT_SUBJECT = "New message from PDA. Portfolio";
+
+// Formspree documents HTTP 2xx as success with Accept: application/json.
+// Reject malformed JSON and explicit error payloads as well; acceptance by
+// the provider does not establish email delivery.
+export function validContactResponse(value: unknown) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+  return !("error" in value) && !("errors" in value) && !("ok" in value && value.ok !== true);
+}
 
 const hasControl = (value: string) => [...value].some(character => { const code = character.charCodeAt(0); return code < 32 || code === 127; });
 export const CONTACT_LIMITS = { name: 120, email: 254, message: 4000 } as const;

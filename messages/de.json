@@ -67,11 +67,11 @@
     "send": "Nachricht senden",
     "sending": "Wird gesendet…",
     "accepted": "Der Formulardienst hat Ihre Nachricht angenommen. Vielen Dank.",
-    "failed": "Der Versand konnte nicht bestätigt werden. Ihre Eingaben bleiben erhalten. Versuchen Sie es erneut, nutzen Sie die Verifizierungsseite oder schreiben Sie direkt per E-Mail.",
+    "failed": "Der Versand konnte nicht bestätigt werden. Ihre Eingaben bleiben erhalten. Sie können es erneut versuchen, die Formularseite des Anbieters nutzen oder direkt per E-Mail schreiben. Ein erneuter Versuch kann zu einer doppelten Nachricht führen.",
     "invalid": "Bitte geben Sie einen Namen, eine gültige E-Mail-Adresse und eine Nachricht ein.",
-    "privacy": "Name, E-Mail-Adresse und Nachricht werden an FormSubmit zur Weiterleitung an mein Postfach übermittelt. Der Dienst kann Einsendungen 30 Tage speichern. Bitte keine sensiblen Informationen senden.",
-    "providerDetails": "Über FormSubmit",
-    "verification": "Über die Verifizierungsseite senden",
+    "privacy": "Name, E-Mail-Adresse und Nachricht werden von Formspree verarbeitet und können gespeichert werden, um Ihre Anfrage an mein Postfach weiterzuleiten. Bitte keine sensiblen Informationen senden.",
+    "providerDetails": "Datenschutzerklärung von Formspree",
+    "verification": "Über Formspree senden",
     "directEmail": "Direkte E-Mail"
   },
   "signatureHero": {

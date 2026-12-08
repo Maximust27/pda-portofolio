@@ -7,12 +7,12 @@ export function securityHeaders({ development, indexable }: { development: boole
     "object-src 'none'",
     "frame-ancestors 'none'",
     "frame-src 'none'",
-    "form-action 'self' https://formsubmit.co",
+    "form-action 'self' https://formspree.io",
     `script-src 'self' 'unsafe-inline'${development ? " 'unsafe-eval'" : ""}`,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
-    `connect-src 'self' https://formsubmit.co${development ? " ws: wss:" : ""}`,
+    `connect-src 'self' https://formspree.io${development ? " ws: wss:" : ""}`,
     "worker-src 'self' blob:",
   ];
   return [
