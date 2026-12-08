@@ -38,18 +38,25 @@ jobs:
       - name: Lint, types, unit tests and content
         run: npm run check
       - name: Production build
+        id: production_build
         run: npm run build
       - name: Production route smoke tests
         run: npm run test:smoke
       - name: Install desktop and mobile browser engines
-        run: npm exec -- playwright install --with-deps chromium firefox webkit
+        id: browser_setup
+        # A failed HTTP assertion should not prevent independent browser QA.
+        if: ${{ !cancelled() && steps.production_build.outcome == 'success' }}
+        run: |
+          npm exec -- playwright install --with-deps chromium firefox webkit
+          node --input-type=module -e 'import { chromium, firefox, webkit } from "@playwright/test"; for (const engine of [chromium, firefox, webkit]) { const browser = await engine.launch(); console.log(engine.name() + " ready"); await browser.close(); }'
       - name: Production browser regression
+        if: ${{ !cancelled() && steps.production_build.outcome == 'success' && steps.browser_setup.outcome == 'success' }}
         run: npm run test:e2e
       - name: Development review regression
-        if: success() || failure()
+        if: ${{ !cancelled() && steps.production_build.outcome == 'success' && steps.browser_setup.outcome == 'success' }}
         run: npm run test:e2e:review
       - name: Production Lighthouse baseline
-        if: success() || failure()
+        if: ${{ !cancelled() && steps.production_build.outcome == 'success' && steps.browser_setup.outcome == 'success' }}
         shell: bash
         run: |
           mkdir -p qa-reports
@@ -67,7 +74,7 @@ jobs:
           npm exec -- lighthouse http://127.0.0.1:4313/en --quiet --chrome-flags="--headless --no-sandbox" --preset=desktop --output=json --output-path=qa-reports/lighthouse-desktop.json
           node scripts/report-performance.mjs
       - name: Preview indexing isolation
-        if: success() || failure()
+        if: ${{ !cancelled() && steps.production_build.outcome == 'success' }}
         env:
           VERCEL_ENV: "preview"
         run: |

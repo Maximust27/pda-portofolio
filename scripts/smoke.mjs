@@ -113,8 +113,10 @@ try {
   await visit("/zz", 404);
   const robots = await visit("/robots.txt", 200);
   const robotsText = await robots.text();
-  assert.match(robotsText, /User-agent: \*\s+Allow: \//);
-  assert.match(robotsText, /User-agent: GPTBot\s+Disallow: \//);
+  // Robots field names and user-agent tokens are case-insensitive.
+  // Keep the actual allow/disallow paths exact and in the expected groups.
+  assert.match(robotsText, /^User-agent:[ \t]*\*[ \t]*\r?\nAllow:[ \t]*\/[ \t]*\r?$/im);
+  assert.match(robotsText, /^User-agent:[ \t]*GPTBot[ \t]*\r?\nDisallow:[ \t]*\/[ \t]*\r?$/im);
   const sitemap = await visit("/sitemap.xml", 200);
   const sitemapText = await sitemap.text();
   if (indexable) {
